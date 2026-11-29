@@ -78,7 +78,8 @@ A static site with no build step: `index.html`, `css/` and ES modules in `js/`.
 | `js/atlas/dynasties.js`, `styles.js`, `battles.js`, `art.js` | Rulers and dynasties, architecture styles and the glossary, battles, schools of sculpture and painting |
 | `js/atlas/routes.js`, `tours.js` | Travellers and trade routes; the guided tours |
 | `js/atlas/sources.js`, `search.js` | The sources page, and the search index |
-| `js/timeline-map.js` | Generated: land, rivers, every era's borders |
+| `js/timeline-map.js` | Generated: land, rivers, India's boundary today, and which file holds each older border |
+| `data/borders/*.json` | Generated: the borders drawn for the eras before 1939, one file per date, fetched when needed |
 | `data/units/*.json` | Generated: the provinces and states of 1939, 1947 and every date of the Republic, fetched when needed |
 | `data/plates/*.json` | Generated: the snapshots traced from Joppen's plates, fetched when needed |
 | `tools/plates/` | The traced plates and the tools that fit and check them ([how](tools/plates/README.md)) |

@@ -142,40 +142,42 @@ const mapsOf = (e) => e.maps || (e.map ? [e.map] : []);
 const mapAt = (e, year) => mapsOf(e).reduce((cur, m) => ((m.from ?? e.start) <= year ? m : cur), null);
 const keyG = $('tl-key');
 
-// Sets of shapes fetched the first time they are needed: the provinces and states of 1939 onwards
-// (`units`, data/units/) and the snapshots traced from Joppen's plates (`plate`, data/plates/).
-const unitSets = {};
+// Shapes fetched the first time a map needs them: the older eras' borders (data/borders/; which file
+// holds each shape is in TMAP.borderFiles), the provinces and states of 1939 onwards (`units`,
+// data/units/) and the snapshots traced from Joppen's plates (`plate`, data/plates/).
+const sets = {};
 const setOf = (map) => (map.units ? `units/${map.units}` : map.plate ? `plates/${map.plate}` : null);
-function unitsOf(path) {
-  if (Array.isArray(unitSets[path])) return unitSets[path];
-  unitSets[path] ??= fetch(`data/${path}.json`).then((r) => r.json()).then((d) => {
-    Object.assign(TMAP.shapes, d.shapes);
-    unitSets[path] = d.units;
-    if (shownMap && setOf(shownMap) === path) { const m = shownMap; shownMap = undefined; drawMap(m); }
-  });
-  return null;
+const filesOf = (map) => [...new Set([...(map.fills || []).map(([s]) => TMAP.borderFiles[s] && `borders/${TMAP.borderFiles[s]}`), setOf(map)].filter(Boolean))];
+const whenLoaded = [];          // redraws to run when a set arrives
+function fetchSets(map) {
+  for (const path of filesOf(map)) {
+    sets[path] ??= fetch(`data/${path}.json`).then((r) => r.json()).then((d) => {
+      Object.assign(TMAP.shapes, d.shapes);
+      sets[path] = d.units || [];
+      for (const redraw of whenLoaded) redraw(path);
+    }).catch(() => { delete sets[path]; });       // tried again the next time the map is drawn
+  }
 }
 
-let shownMap;
-function drawMap(map) {
-  if (map === shownMap) return;
-  shownMap = map;
-  fillsG.replaceChildren();
-  labelsG.replaceChildren();
-  keyG.replaceChildren();
-  keyG.hidden = !(map && map.key);
+// Draws a map's borders, labels and key into a target: the main map, or one side of the compare view.
+function paint(to, map) {
+  to.fills.replaceChildren();
+  to.labels.replaceChildren();
+  if (to.key) { to.key.replaceChildren(); to.key.hidden = !(map && map.key); }
   // India's boundary today stays as a dashed reference, unless the map is drawn from it.
-  todayPath.style.display = map && (map.units || (map.fills || []).some(([s]) => s === 'india')) ? 'none' : '';
+  to.today.style.display = map && (map.units || (map.fills || []).some(([s]) => s === 'india')) ? 'none' : '';
   if (!map) return;
+  fetchSets(map);
   // `units` or `plate` names a set of shapes, each with its label point.
-  const set = setOf(map), units = set ? unitsOf(set) || [] : [];
+  const set = setOf(map), units = set && Array.isArray(sets[set]) ? sets[set] : [];
   const fills = [...(map.fills || []), ...units.map(([shape, cls, name, note]) => [shape, cls, note && note !== name && note !== 'main' ? `${name} (${note})` : name])];
   for (const [shape, cls, name] of fills) {
+    if (!TMAP.shapes[shape]) continue;            // still on its way
     const g = el('g', { class: `polity ${cls}` });
     g.appendChild(el('path', { class: 'tint', d: TMAP.shapes[shape] }));
     g.appendChild(el('path', { class: 'hatched', d: TMAP.shapes[shape], fill: `url(#hatch-${cls})` }));
     g.appendChild(el('title', {}, name));
-    fillsG.appendChild(g);
+    to.fills.appendChild(g);
   }
   const unitLabels = units.filter((u) => u.length > 4 && !(map.unlabelled || []).includes(u[2]))
     .map(([, cls, name, note, lat, lng]) => [name, lat, lng, map.plate ? (note === 'main' ? 'main' : 'in') : (map.unitKinds || {})[cls] || 'unit']);
@@ -183,8 +185,8 @@ function drawMap(map) {
     const [x, y] = project(lat, lng);
     if (kind.startsWith('city')) {
       const left = kind === 'city-left';
-      labelsG.appendChild(el('rect', { class: 'city-dot', x: x - 2.2, y: y - 2.2, width: 4.4, height: 4.4 }));
-      labelsG.appendChild(el('text', { class: 'lab city', x: x + (left ? -5.5 : 5.5), y: y + 3.4, 'text-anchor': left ? 'end' : 'start' }, name));
+      to.labels.appendChild(el('rect', { class: 'city-dot', x: x - 2.2, y: y - 2.2, width: 4.4, height: 4.4 }));
+      to.labels.appendChild(el('text', { class: 'lab city', x: x + (left ? -5.5 : 5.5), y: y + 3.4, 'text-anchor': left ? 'end' : 'start' }, name));
       continue;
     }
     // A long name breaks into two lines.
@@ -195,14 +197,23 @@ function drawMap(map) {
       t.appendChild(el('tspan', { x, dy: '-0.55em' }, words.slice(0, half).join(' ')));
       t.appendChild(el('tspan', { x, dy: '1.15em' }, words.slice(half).join(' ')));
     } else t.textContent = name;
-    labelsG.appendChild(t);
+    to.labels.appendChild(t);
   }
-  for (const [cls, text] of map.key || []) {
+  if (to.key) for (const [cls, text] of map.key || []) {
     const li = document.createElement('li');
     li.innerHTML = `<span class="swatch ${cls}"></span>${esc(text)}`;
-    keyG.appendChild(li);
+    to.key.appendChild(li);
   }
 }
+
+let shownMap;
+const mainMap = { fills: fillsG, labels: labelsG, key: keyG, today: todayPath };
+function drawMap(map) {
+  if (map === shownMap) return;
+  shownMap = map;
+  paint(mainMap, map);
+}
+whenLoaded.push((path) => { if (shownMap && filesOf(shownMap).includes(path)) { const m = shownMap; shownMap = undefined; drawMap(m); } });
 
 function drawPins(year, era) {
   const frag = document.createDocumentFragment();

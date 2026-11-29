@@ -1,5 +1,8 @@
-// Checks the atlas's data: dynasties and rulers, styles and glossary, battles, schools of art, travellers, trade routes and tours. Exits 1 on a problem.
+// Checks the atlas's data: dynasties and rulers, styles and glossary, battles, schools of art, travellers, trade routes, tours and the eras' maps. Exits 1 on a problem.
 //   node tools/check-atlas.mjs
+import { readFileSync } from 'node:fs';
+import { ERAS } from '../js/timeline-data.js';
+import { TMAP } from '../js/timeline-map.js';
 import { DYNASTIES, LANES } from '../js/atlas/dynasties.js';
 import { STYLES, FAMILIES, TERMS } from '../js/atlas/styles.js';
 import { BATTLES } from '../js/atlas/battles.js';
@@ -122,8 +125,22 @@ for (const t of TOURS) {
   });
 }
 
+// Every era's map draws shapes that exist: an older border in its data/borders/ file, a set of
+// provinces and states (data/units/) or a plate traced from Joppen (data/plates/).
+const borderSets = {};
+const borderSet = (f) => {
+  try { return (borderSets[f] ??= JSON.parse(readFileSync(new URL(`../data/borders/${f}.json`, import.meta.url), 'utf8')).shapes); } catch { return {}; }
+};
+let mapCount = 0;
+for (const e of ERAS) for (const m of e.maps || (e.map ? [e.map] : [])) {
+  mapCount++;
+  for (const [s] of m.fills || []) { const f = TMAP.borderFiles[s]; if (!f || !(s in borderSet(f))) bad(`era ${e.id}: no shape ${s} in data/borders/`); }
+  if (m.units && !TMAP.unitSets.includes(m.units)) bad(`era ${e.id}: no provinces and states of ${m.units}`);
+  if (m.plate && !TMAP.plateSets.includes(m.plate)) bad(`era ${e.id}: no plate ${m.plate}`);
+}
+
 const rulers = DYNASTIES.reduce((n, d) => n + d.rulers.length, 0);
-console.log(`${DYNASTIES.length} dynasties, ${rulers} rulers, ${STYLES.length} styles, ${TERMS.length} terms, ${BATTLES.length} battles, ${ART.length} schools of art, ${TRAVELLERS.length} travellers, ${ROUTES.length} trade routes, ${TOURS.length} tours, ${sourceCount} sources`);
+console.log(`${DYNASTIES.length} dynasties, ${rulers} rulers, ${STYLES.length} styles, ${TERMS.length} terms, ${BATTLES.length} battles, ${ART.length} schools of art, ${TRAVELLERS.length} travellers, ${ROUTES.length} trade routes, ${TOURS.length} tours, ${sourceCount} sources, ${mapCount} era maps`);
 if (problems.length) {
   console.log(problems.map((p) => `  ${p}`).join('\n'));
   process.exit(1);
