@@ -33,31 +33,34 @@
 
 <div class="tl">
   <header class="tl-head">
-    <div class="brand">
+    <a class="brand" href="#home" aria-label="Home" data-t-attr="aria-label">
       <img class="logo" src="img/logo/mark.svg" alt="" width="40" height="40">
       <div class="brand-text">
-        <h1 id="atlas-title">Historical Atlas of India</h1>
+        <p class="brand-name" id="atlas-title">Historical Atlas of India</p>
         <p class="hi" id="atlas-subtitle" lang="hi">भारत का ऐतिहासिक एटलस</p>
       </div>
-    </div>
+    </a>
     <div class="search" role="search">
       <label class="visually-hidden" for="q" data-t>Search the atlas</label>
       <input id="q" type="search" data-t-attr="placeholder" placeholder="Search rulers, places, styles, years…" autocomplete="off" spellcheck="false"
         role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
       <ul id="q-list" class="q-list" role="listbox" aria-label="Results" data-t-attr="aria-label" hidden></ul>
     </div>
-    <nav class="tl-nav" aria-label="Atlas" data-t-attr="aria-label">
-      <button class="btn" id="nav-chart" type="button" aria-pressed="false" aria-controls="tl-chart"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#dynasty"/></svg><span data-t>Dynasties</span></button>
-      <a class="btn" href="#styles"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#styles"/></svg><span data-t>Styles</span></a>
-      <a class="btn" href="#glossary"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#book"/></svg><span data-t>Glossary</span></a>
-      <a class="btn" href="#art"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#art"/></svg><span data-t>Art</span></a>
-      <a class="btn" href="#tours"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#tours"/></svg><span data-t>Tours</span></a>
-      <a class="btn" href="#compare"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#compare"/></svg><span data-t>Compare</span></a>
-      <a class="btn" href="#sources"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#sources"/></svg><span data-t>Sources</span></a>
-      <a class="btn btn-3d" href="https://monuments-of-india-nu.vercel.app"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#cube"/></svg><span data-t>Monuments in 3D</span></a>
+    <nav class="tl-nav" aria-label="Sections" data-t-attr="aria-label">
+      <a class="btn" href="#map" data-section="map"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#map"/></svg><span data-t>Map</span></a>
+      <a class="btn" href="#dynasties" data-section="dynasties"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#dynasty"/></svg><span data-t>Dynasties</span></a>
+      <a class="btn" href="#styles" data-section="styles"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#styles"/></svg><span data-t>Styles</span></a>
+      <a class="btn" href="#monuments" data-section="monuments"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#monument"/></svg><span data-t>Monuments</span></a>
+      <a class="btn" href="#battles" data-section="battles"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#battle"/></svg><span data-t>Battles</span></a>
+      <a class="btn" href="#art" data-section="art"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#art"/></svg><span data-t>Art</span></a>
+      <a class="btn" href="#tours" data-section="tours"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#tours"/></svg><span data-t>Tours</span></a>
+      <a class="btn" href="#sources" data-section="sources"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#sources"/></svg><span data-t>Sources</span></a>
       <a class="btn btn-lang" id="nav-lang" href="?lang=hi" lang="hi" hreflang="hi" aria-label="हिन्दी में पढ़ें">हिन्दी</a>
     </nav>
   </header>
+
+  <!-- The homepage and the section pages (#home, #dynasties, #styles, …), drawn by js/timeline.js; the map and its card below are the #map view. -->
+  <div class="page" id="page" hidden></div>
 
   <main class="tl-stage">
     <svg id="tl-map" class="tl-map" role="group" aria-label="Map of the Indian subcontinent for the chosen year" data-t-attr="aria-label" preserveAspectRatio="xMidYMid meet"></svg>
@@ -100,6 +103,10 @@
       <p class="today-note"><span class="swatch-today"></span><span data-t>India’s boundary today</span></p>
     </details>
     <div class="maptip" id="tl-tip" role="tooltip" hidden></div>
+    <div class="tl-tools">
+      <button class="btn" id="nav-chart" type="button" aria-pressed="false" aria-controls="tl-chart"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#dynasty"/></svg><span data-t>Dynasty chart</span></button>
+      <a class="btn" href="#compare"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#compare"/></svg><span data-t>Compare</span></a>
+    </div>
   </main>
 
   <section class="tl-chart" id="tl-chart" aria-label="Dynasties of the era" data-t-attr="aria-label" hidden>
