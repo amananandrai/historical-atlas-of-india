@@ -42,7 +42,7 @@ Every monument pin opens that monument's 3D model on the
   all 225 monuments of the monuments site, from Dholavira and Lothal to the New Pamban Bridge.
 - **Rulers and dynasties:** 132 dynasties and 1,821 rulers, from the Haryankas to the Prime Ministers
   of the Republic, each with a card (reign, capitals, the monuments built in their time, their battles).
-  194 rulers are written up with a note; the rest, with their reigns and titles, come from the
+  371 rulers have a note; the rest, with their reigns and titles, come from the
   BharatRajya list of kings (`tools/import-rulers.py`). The era card lists who ruled in the chosen year,
   region by region, and a **dynasty chart** shows every region's dynasties across the era.
 - **Coins** (`#coins`): 15 coins of the Mauryas, Indo-Greeks, Kushans, Guptas and Mughals, from
