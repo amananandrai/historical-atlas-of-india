@@ -451,7 +451,7 @@ const journeyList = ({ travellers, routes }, title) => (travellers.length || rou
   ...travellers.map((t) => `<li><a href="#traveller/${t.id}">${esc(t.name)}</a> <span>${esc(t.from)} · ${esc(spanText(t.start, t.end, t.c))}</span></li>`),
   ...routes.map((r) => `<li><a href="#route/${r.id}">${esc(r.name)}</a> <span>${r.kind === 'sea' ? T('Sea route') : T('Road')} · ${esc(spanText(r.start, r.end, r.c))}</span></li>`)].join('')}</ul>` : '');
 const artList = (as, kind = true) => `<ul class="built">${as.map((a) => artItem(a, kind)).join('')}</ul>`;
-const thumb = (m) => `<a class="thumb" href="${MONUMENTS_SITE}/#${m.id}"><img src="${MONUMENTS_SITE}/assets/views/${m.id}.png" alt="" width="800" height="450" loading="lazy"><span><strong>${esc(m.name)}</strong> ${esc(m.built)}</span></a>`;
+const thumb = (m) => `<a class="thumb" href="${MONUMENTS_SITE}/#${m.id}"><img src="img/monuments/${m.id}.webp" alt="" width="800" height="450" loading="lazy"><span><strong>${esc(m.name)}</strong> ${esc(m.built)}</span></a>`;
 let cardEra = -1;
 function drawCard(i) {
   if (i === cardEra) return;
@@ -467,7 +467,7 @@ function drawCard(i) {
   const leadStyle = lead && styleOf(lead.id);
   $('c-lead').innerHTML = lead
     ? `<a class="lead" href="${MONUMENTS_SITE}/#${lead.id}">
-         <img src="${MONUMENTS_SITE}/assets/views/${lead.id}.png" alt="" width="800" height="450" loading="lazy">
+         <img src="img/monuments/${lead.id}.webp" alt="" width="800" height="450" loading="lazy">
          <span class="lead-text"><strong>${esc(lead.name)}</strong><span>${esc(lead.place)} · ${esc(lead.built)}</span><span class="go">${T('Open the 3D model →')}</span></span>
        </a>${leadStyle ? `<p class="lead-style">${T('Style:')} <a href="#style/${leadStyle.id}">${esc(leadStyle.name)}</a></p>` : ''}`
     : `<p class="lead-none">${esc(e.leadNote || '')}</p>`;
@@ -525,7 +525,9 @@ const builtList = (ids) => {
   return ms.length ? `<div class="thumbs">${ms.map(thumb).join('')}</div>` : '';
 };
 const capitalsText = (d) => d.capitals.map(([n, , , from, to]) => `${esc(n)}${from != null ? ` <span class="muted">(${esc(spanText(from, to))})</span>` : ''}`).join(', ');
-const termGrid = (terms) => `<div class="terms">${terms.map((t) => `<div class="term${t.img ? '' : ' text-only'}" id="term-${t.id}">${t.img ? `<img src="${MONUMENTS_SITE}/img/${t.img}.jpg" alt="" loading="lazy">` : ''}<p><strong>${esc(t.name)}</strong> ${esc(t.def)}</p></div>`).join('')}</div>`;
+// A glossary term's picture: one of the monuments site's 3D parts, or a screenshot of a monument that shows it.
+const termPic = (t) => (t.img ? `img/parts/${t.img}.jpg` : t.view ? `img/monuments/${t.view}.webp` : '');
+const termGrid = (terms) => `<div class="terms">${terms.map((t) => { const pic = termPic(t); return `<div class="term${pic ? '' : ' text-only'}" id="term-${t.id}">${pic ? `<img src="${pic}" alt="" loading="lazy">` : ''}<p><strong>${esc(t.name)}</strong> ${esc(t.def)}</p></div>`; }).join('')}</div>`;
 
 const CARDS = {
   ruler(r) {
@@ -628,7 +630,7 @@ CARDS.monument = (m) => {
   const st = styleOf(m.id), by = builder.get(m.id);
   return `${back()}<p class="eyebrow">${T('Monument')} · ${esc(TYPES[m.type])}</p>
     <h2>${esc(m.name)}</h2><p class="span">${esc(m.built)}</p><p class="muted">${esc(m.place)}</p>
-    <a class="lead" href="${MONUMENTS_SITE}/#${m.id}"><img src="${MONUMENTS_SITE}/assets/views/${m.id}.png" alt="" width="800" height="450" loading="lazy"><span class="lead-text"><span class="go">${T('Open the 3D model →')}</span></span></a>
+    <a class="lead" href="${MONUMENTS_SITE}/#${m.id}"><img src="img/monuments/${m.id}.webp" alt="" width="800" height="450" loading="lazy"><span class="lead-text"><span class="go">${T('Open the 3D model →')}</span></span></a>
     ${st ? `<h3>${T('Style')}</h3><p><a href="#style/${st.id}">${esc(st.name)}</a></p>` : ''}
     ${by ? `<h3>${T('Built under')}</h3><p>${by.ruler ? `<a href="#ruler/${by.ruler.id}">${esc(by.ruler.name)}</a>, ` : ''}<a href="#dynasty/${by.dynasty.id}">${esc(by.dynasty.name)}</a></p>` : ''}`;
 };
