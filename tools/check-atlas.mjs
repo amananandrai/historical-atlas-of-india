@@ -189,7 +189,7 @@ for (const e of ERAS) {
 // Hindi descriptions (js/i18n/hi-text.js): every English description has its Hindi, field for field,
 // and the Hindi names nothing that is not there.
 const FIELDS = {
-  dynasty: ['summary'], ruler: ['note'], lane: ['note'], style: ['region', 'summary'], term: ['name', 'def'],
+  dynasty: ['summary', 'builtAs'], ruler: ['note'], lane: ['note'], style: ['region', 'summary'], term: ['name', 'def'],
   battle: ['name', 'sides', 'result'], art: ['name', 'region', 'summary', 'look'], traveller: ['name', 'from', 'account', 'summary'],
   route: ['name', 'summary', 'goods'], tour: ['name', 'summary'], monument: ['place', 'built'], coin: ['name', 'date', 'about'],
 };

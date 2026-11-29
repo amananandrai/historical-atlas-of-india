@@ -651,6 +651,7 @@ export const DYNASTIES = [
     id: 'mughal', name: 'Mughal', lane: 'north', start: 1526, end: 1857,
     capitals: [['Agra', 27.18, 78.01, 1526, 1571], ['Fatehpur Sikri', 27.09, 77.66, 1571, 1585], ['Lahore', 31.55, 74.34, 1585, 1598], ['Agra', 27.18, 78.01, 1598, 1648], ['Delhi (Shahjahanabad)', 28.66, 77.24, 1648, 1857]],
     summary: 'The empire that ruled most of the subcontinent in the 17th century, and its finest builders.',
+    built: ['sheikh-chilli-tomb', 'gurudwara-bangla-sahib'],
     rulers: [
       { id: 'babur', name: 'Babur', start: 1526, end: 1530, note: 'Won at Panipat and Khanwa with guns and cavalry; wrote his memoirs, the Baburnama.' },
       { id: 'humayun', name: 'Humayun', start: 1530, end: 1556, note: 'Lost the empire to Sher Shah in 1540 and won it back in 1555.' },
@@ -683,6 +684,7 @@ export const DYNASTIES = [
     id: 'awadh', name: 'Nawabs of Awadh', lane: 'north', start: 1722, end: 1856,
     capitals: [['Faizabad', 26.78, 82.14, 1722, 1775], ['Lucknow', 26.85, 80.95, 1775, 1856]],
     summary: 'Governors of Awadh who became rulers in their own right, patrons of Lucknow’s architecture and culture.',
+    built: ['la-martiniere-lucknow'],
     rulers: [
       { id: 'shuja-ud-daula', name: 'Shuja-ud-Daula', start: 1754, end: 1775, note: 'Built his father Safdarjung’s tomb in Delhi; beaten by the Company at Buxar.', built: ['safdarjung-tomb'] },
       { id: 'asaf-ud-daula', name: 'Asaf-ud-Daula', start: 1775, end: 1797, note: 'Moved the capital to Lucknow and built the Bara Imambara during the famine of 1784.', built: ['bara-imambara', 'rumi-darwaza'] },
@@ -693,6 +695,7 @@ export const DYNASTIES = [
     id: 'nizam', name: 'Nizams of Hyderabad', lane: 'deccan', start: 1724, end: 1948,
     capitals: [['Aurangabad', 19.88, 75.34, 1724, 1763], ['Hyderabad', 17.36, 78.47, 1763, 1948]],
     summary: 'The Mughal governors of the Deccan who founded the largest princely state.',
+    built: ['falaknuma-palace'],
     rulers: [
       { id: 'asaf-jah-i', name: 'Asaf Jah I', start: 1724, end: 1748, note: 'Founder of the dynasty.' },
       { id: 'mir-osman-ali-khan', name: 'Mir Osman Ali Khan', start: 1911, end: 1948, note: 'The last Nizam, in his time one of the richest men in the world; built the High Court on the Musi.', built: ['telangana-high-court'] },
@@ -702,6 +705,7 @@ export const DYNASTIES = [
     id: 'mysore', name: 'Mysore', lane: 'south', start: 1399, end: 1950,
     capitals: [['Mysore', 12.31, 76.65, 1399, 1610], ['Srirangapatna', 12.42, 76.68, 1610, 1799], ['Mysore', 12.31, 76.65, 1799, 1950]],
     summary: 'The Wadiyar kingdom, ruled for a time by Haidar Ali and Tipu Sultan.',
+    built: ['iisc-bangalore'],
     rulers: [
       { id: 'haidar-ali', name: 'Haidar Ali', start: 1761, end: 1782, note: 'Soldier who took power in Mysore and fought the Company twice.' },
       { id: 'tipu-sultan', name: 'Tipu Sultan', start: 1782, end: 1799, note: 'The Tiger of Mysore; built his parents’ tomb and died defending Srirangapatna.', built: ['tipu-sultan-gumbaz'] },
@@ -815,6 +819,7 @@ export const DYNASTIES = [
     id: 'pandya', name: 'Pandya', lane: 'south', start: 590, end: 1650, c: true,
     capitals: [['Madurai', 9.92, 78.12, 590, 1335], ['Tenkasi', 8.96, 77.3, 1335, 1650]],
     summary: 'The ancient kings of Madurai, rivals of the Pallavas and the Cholas and the strongest power of the south in the 13th century, when Marco Polo came; a later line ruled at Tenkasi.',
+    built: ['ramanathaswamy-temple'],
     rulers: [],
   },
   {
@@ -989,6 +994,7 @@ export const DYNASTIES = [
     id: 'sikkim', name: 'Namgyal of Sikkim', lane: 'east', start: 1642, end: 1975,
     capitals: [['Yuksom', 27.37, 88.22, 1642, 1670], ['Rabdentse', 27.29, 88.27, 1670, 1793], ['Tumlong', 27.4, 88.58, 1793, 1894], ['Gangtok', 27.33, 88.61, 1894, 1975]],
     summary: 'The Chogyals of Sikkim, consecrated at Yuksom in 1642, under British and then Indian protection until Sikkim became India’s twenty-second state in 1975.',
+    built: ['rumtek-monastery'],
     rulers: [],
   },
   {
@@ -1086,7 +1092,7 @@ export const DYNASTIES = [
     id: 'east-india-company', name: 'East India Company', lane: 'east', start: 1757, end: 1858,
     capitals: [['Calcutta', 22.57, 88.36]],
     summary: 'The trading company that became a ruling power, from Plassey to the revolt of 1857.',
-    built: ['writers-building', 'asiatic-society-town-hall', 'iit-roorkee'],
+    built: ['writers-building', 'asiatic-society-town-hall', 'iit-roorkee', 'fort-st-george', 'shaheed-minar', 'wadiaji-atash-behram', 'st-pauls-cathedral-kolkata', 'dakshineswar-kali-temple', 'christ-church-shimla'],
     rulers: [
       { id: 'warren-hastings', name: 'Warren Hastings', start: 1773, end: 1785, note: 'The first Governor-General.' },
       { id: 'wellesley', name: 'Lord Wellesley', start: 1798, end: 1805, note: 'Destroyed Tipu, bound the princes by subsidiary alliances and broke the Marathas; built Government House in Calcutta.', built: ['raj-bhavan-kolkata'] },
@@ -1095,11 +1101,10 @@ export const DYNASTIES = [
   },
   {
     id: 'british-raj', name: 'British Crown', lane: 'east', start: 1858, end: 1947,
+    builtAs: 'British Empire',
     capitals: [['Calcutta', 22.57, 88.36, 1858, 1911], ['New Delhi', 28.61, 77.21, 1911, 1947]],
     summary: 'India ruled by the Crown through a Viceroy, beside some 565 princely states.',
-    built: ['kolkata-gpo', 'calcutta-high-court', 'bombay-high-court', 'csmt', 'madras-high-court', 'cellular-jail',
-      'mumbai-gpo', 'allahabad-high-court', 'gateway-of-india', 'old-parliament-house', 'secretariat-new-delhi', 'rashtrapati-bhavan',
-      'forest-research-institute', 'india-gate'],
+    built: ['kolkata-gpo', 'calcutta-high-court', 'bombay-high-court', 'csmt', 'madras-high-court', 'cellular-jail', 'mumbai-gpo', 'allahabad-high-court', 'gateway-of-india', 'old-parliament-house', 'secretariat-new-delhi', 'rashtrapati-bhavan', 'forest-research-institute', 'india-gate', 'karnataka-high-court', 'chennai-central', 'rajabai-clock-tower', 'senate-house-chennai', 'knesseth-eliyahoo-synagogue', 'bmc-building', 'soniji-ki-nasiyan', 'san-thome-basilica', 'howrah-station', 'ripon-building', 'charbagh-station', 'eros-cinema', 'st-stephens-college', 'howrah-bridge', 'kohima-war-cemetery', 'takht-sri-keshgarh-sahib'],
     rulers: [
       { id: 'canning', name: 'Lord Canning', start: 1858, end: 1862, note: 'The first Viceroy, after the revolt of 1857.' },
       { id: 'dufferin', name: 'Lord Dufferin', start: 1884, end: 1888, note: 'Viceroy when the Indian National Congress first met, in 1885; the Viceregal Lodge at Shimla was built for him.', built: ['viceregal-lodge-shimla'] },
@@ -1110,10 +1115,10 @@ export const DYNASTIES = [
   },
   {
     id: 'republic-india', name: 'Republic of India', lane: 'north', start: 1947, end: new Date().getFullYear(),
+    builtAs: 'Government of India',
     capitals: [['New Delhi', 28.61, 77.21]],
     summary: 'India since independence, a republic from 26 January 1950; its rulers here are its Prime Ministers.',
-    built: ['vidhana-soudha', 'supreme-court-of-india', 'capitol-complex', 'satish-dhawan-space-centre', 'kargil-war-memorial', 'national-war-memorial',
-      'statue-of-unity', 'chenab-rail-bridge', 'new-parliament-house', 'new-pamban-bridge'],
+    built: ['vidhana-soudha', 'supreme-court-of-india', 'capitol-complex', 'satish-dhawan-space-centre', 'kargil-war-memorial', 'national-war-memorial', 'statue-of-unity', 'chenab-rail-bridge', 'new-parliament-house', 'new-pamban-bridge', 'kirti-mandir', 'somnath-temple', 'takht-sri-patna-sahib', 'jallianwala-bagh', 'hemkund-sahib', 'vivekananda-rock-memorial', 'iim-ahmedabad', 'hazratbal-shrine', 'lotus-temple', 'nageshwar-temple', 'iskcon-temple-bangalore', 'namdroling-monastery', 'akshardham', 'matrimandir', 'bandra-worli-sea-link', 'prem-mandir', 'mumbai-airport-t2', 'adiyogi', 'solomons-temple-aizawl', 'bengaluru-airport-t2', 'statue-of-equality', 'ram-mandir'],
     rulers: [],
   },
 ];

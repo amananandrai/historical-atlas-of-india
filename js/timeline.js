@@ -171,7 +171,7 @@ const pins = MONUMENTS.map((m) => {
   a.appendChild(el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 3 }));
   const st = styleOf(m.id), by = builder.get(m.id);
   withTip(a, () => `<strong>${esc(m.name)}</strong><span>${esc(m.place)} · ${esc(m.built)}</span>`
-    + `<span>${esc(st ? st.name : TYPES[m.type])}${by ? ` · ${esc(by.ruler ? T('under {ruler}', { ruler: by.ruler.name }) : by.dynasty.name)}` : ''}</span><span>${T('Open in 3D')}</span>`);
+    + `<span>${esc(st ? st.name : TYPES[m.type])}${by ? ` · ${esc(by.ruler ? T('under {ruler}', { ruler: by.ruler.name }) : by.dynasty.builtAs || by.dynasty.name)}` : ''}</span><span>${T('Open in 3D')}</span>`);
   return { m, a, circle: a.firstChild, style: st && st.id };
 }).sort((p, q) => p.m.year - q.m.year);
 
@@ -671,7 +671,7 @@ CARDS.monument = (m) => {
     <h2>${esc(m.name)}</h2><p class="span">${esc(m.built)}</p><p class="muted">${esc(m.place)}</p>
     <a class="lead" href="${MONUMENTS_SITE}/#${m.id}"><img src="img/monuments/${m.id}.webp" alt="" width="800" height="450" loading="lazy"><span class="lead-text"><span class="go">${T('Open the 3D model →')}</span></span></a>
     ${st ? `<h3>${T('Style')}</h3><p><a href="#style/${st.id}">${esc(st.name)}</a></p>` : ''}
-    ${by ? `<h3>${T('Built under')}</h3><p>${by.ruler ? `<a href="#ruler/${by.ruler.id}">${esc(by.ruler.name)}</a>, ` : ''}<a href="#dynasty/${by.dynasty.id}">${esc(by.dynasty.name)}</a></p>` : ''}`;
+    ${by ? `<h3>${T('Built under')}</h3><p>${by.ruler ? `<a href="#ruler/${by.ruler.id}">${esc(by.ruler.name)}</a>, ` : ''}<a href="#dynasty/${by.dynasty.id}">${esc(by.dynasty.builtAs || by.dynasty.name)}</a></p>` : ''}`;
 };
 
 // Pairs of years worth comparing, for the compare card.
