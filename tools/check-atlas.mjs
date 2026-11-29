@@ -8,6 +8,7 @@ import { STYLES, FAMILIES, TERMS } from '../js/atlas/styles.js';
 import { BATTLES } from '../js/atlas/battles.js';
 import { ART, ART_KINDS } from '../js/atlas/art.js';
 import { COINS } from '../js/atlas/coins.js';
+import { PORTRAITS } from '../js/atlas/portraits.js';
 import { NOTES } from '../js/atlas/ruler-notes.js';
 import { TRAVELLERS, ROUTES } from '../js/atlas/routes.js';
 import { TOURS } from '../js/atlas/tours.js';
@@ -101,6 +102,16 @@ for (const [id, note] of Object.entries(NOTES)) {
   if (!note || note.length > 260) bad(`ruler note for ${id}: empty or too long`);
 }
 
+// Rulers in paintings: each of a ruler who is there, its picture CC0 or public domain, with its record.
+const rulerIds = new Set(DYNASTIES.flatMap((d) => d.rulers.map((r) => r.id)));
+for (const p of PORTRAITS) {
+  unique('portrait', p.id);
+  if (!rulerIds.has(p.ruler)) bad(`portrait ${p.id}: no ruler ${p.ruler}`);
+  if (!p.name || !p.date || !p.where) bad(`portrait ${p.id}: lacks its name, date or museum`);
+  if (!(OPEN.includes(p.licence) && p.credit && /^https:\/\//.test(p.from || '') && /^https:\/\//.test(p.record || ''))) bad(`portrait ${p.id}: needs its source picture, a credit, its museum record and a CC0 or public-domain licence`);
+  if (p.img !== `img/portraits/${p.id}.webp` || !file(p.img)) bad(`portrait ${p.id}: no ${p.img} (tools/sync-portrait-images.py)`);
+}
+
 // Coins: each in a known dynasty, within its span; its ruler of that dynasty; its picture under an open
 // licence, with its museum record.
 for (const c of COINS) {
@@ -110,7 +121,9 @@ for (const c of COINS) {
   if (!(c.year >= d.start - 30 && c.year <= d.end)) bad(`coin ${c.id}: year ${c.year} outside the ${d.id} (${d.start}–${d.end})`);
   if (c.ruler && !d.rulers.some((r) => r.id === c.ruler)) bad(`coin ${c.id}: no ruler ${c.ruler} in the ${d.id}`);
   if (!c.name || !c.date || !c.about || !c.where) bad(`coin ${c.id}: lacks its name, date, note or museum`);
-  if (!(OPEN.includes(c.licence) && c.credit && /^https:\/\//.test(c.img || '') && /^https:\/\//.test(c.record || ''))) bad(`coin ${c.id}: needs an https picture, a credit, its museum record and a CC0 or public-domain licence`);
+  // Wikimedia Commons pictures may also be CC BY or CC BY-SA, which need the author's name and a link to the licence.
+  const attributed = /^CC BY(-SA)? [0-9.]+$/.test(c.licence) && /^https:\/\/creativecommons\.org\//.test(c.licenceUrl || '') && c.where === 'Wikimedia Commons';
+  if (!((OPEN.includes(c.licence) || attributed) && c.credit && /^https:\/\//.test(c.img || '') && /^https:\/\//.test(c.record || ''))) bad(`coin ${c.id}: needs an https picture, a credit, its record and an open licence (CC0, public domain, or CC BY / CC BY-SA with its link)`);
 }
 
 // Travellers and trade routes: dates, places in the frame, links.
@@ -199,7 +212,7 @@ for (const e of ERAS) {
 const FIELDS = {
   dynasty: ['summary', 'builtAs'], ruler: ['note'], lane: ['note'], style: ['region', 'summary'], term: ['name', 'def'],
   battle: ['name', 'sides', 'result'], art: ['name', 'region', 'summary', 'look'], traveller: ['name', 'from', 'account', 'summary'],
-  route: ['name', 'summary', 'goods'], tour: ['name', 'summary'], monument: ['place', 'built'], coin: ['name', 'date', 'about'],
+  route: ['name', 'summary', 'goods'], tour: ['name', 'summary'], monument: ['place', 'built'], coin: ['name', 'date', 'about'], portrait: ['name', 'date', 'artist'],
 };
 const LISTS = { art: ['works', ['name', 'date', 'where']], tour: ['steps', ['title', 'text']] };
 function hindiText(kind, items) {
@@ -227,6 +240,7 @@ hindiText('route', ROUTES);
 hindiText('tour', TOURS);
 hindiText('monument', MONUMENTS);
 hindiText('coin', COINS);
+hindiText('portrait', PORTRAITS);
 if ((TEXT.sourceGroup || []).length !== SOURCES.length) bad(`hindi text: ${(TEXT.sourceGroup || []).length} source groups, not ${SOURCES.length}`);
 SOURCES.forEach((g, i) => {
   const t = (TEXT.sourceGroup || [])[i] || {};
@@ -248,7 +262,7 @@ for (const w of words) if (!(w in UI)) bad(`hindi: no interface word for “${w}
 for (const w of Object.keys(UI)) if (!words.has(w)) bad(`hindi: the interface word “${w}” is not used`);
 
 const rulers = DYNASTIES.reduce((n, d) => n + d.rulers.length, 0);
-console.log(`${DYNASTIES.length} dynasties, ${rulers} rulers, ${STYLES.length} styles, ${TERMS.length} terms, ${BATTLES.length} battles, ${ART.length} schools of art, ${COINS.length} coins, ${TRAVELLERS.length} travellers, ${ROUTES.length} trade routes, ${TOURS.length} tours, ${sourceCount} sources, ${mapCount} era maps`);
+console.log(`${DYNASTIES.length} dynasties, ${rulers} rulers, ${STYLES.length} styles, ${TERMS.length} terms, ${BATTLES.length} battles, ${ART.length} schools of art, ${COINS.length} coins, ${PORTRAITS.length} paintings of rulers, ${TRAVELLERS.length} travellers, ${ROUTES.length} trade routes, ${TOURS.length} tours, ${sourceCount} sources, ${mapCount} era maps`);
 // exitCode rather than exit(), so that a long report is not cut off when piped.
 if (problems.length) {
   console.log(problems.map((p) => `  ${p}`).join('\n'));

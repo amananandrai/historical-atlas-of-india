@@ -1,6 +1,7 @@
-// Coins of the dynasties, for their cards and the coins page. Every picture is from an open-access
-// museum collection, the Cleveland Museum of Art (CC0) or the Metropolitan Museum of Art (public domain),
-// and links to the museum's record; the name, date and mint are the museum's. `year` places a coin in
+// Coins of the dynasties, for their cards and the coins page. Every picture is open: from the Cleveland
+// Museum of Art (CC0) or the Metropolitan Museum of Art (public domain), linked to the museum's record;
+// or from Wikimedia Commons under the licence its author chose (CC BY or CC BY-SA, credited by name with a
+// link to the licence, or public domain), linked to the file's page. The museums' names and dates are theirs. `year` places a coin in
 // time, for order and for the check that it falls in its dynasty's span; `ruler` is the ruler who
 // struck it, where the atlas has that ruler.
 const CMA = (acc) => ({
@@ -11,6 +12,9 @@ const MET = (id, acc, file) => ({
   where: 'The Metropolitan Museum of Art, New York', img: `https://images.metmuseum.org/CRDImages/${file}`,
   credit: `The Metropolitan Museum of Art, ${acc}`, licence: 'Public domain', record: `https://www.metmuseum.org/art/collection/search/${id}`,
 });
+
+// A picture from Wikimedia Commons: its file page, its author as Commons credits them, and its licence.
+const WMC = (img, page, credit, licence, licenceUrl) => ({ where: 'Wikimedia Commons', img, credit, licence, ...(licenceUrl ? { licenceUrl } : {}), record: page });
 
 export const COINS = [
   { id: 'maurya-punch-marked', dynasty: 'maurya', name: 'Punch-marked coin, silver', date: '400–300 BCE', year: -300,
