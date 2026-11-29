@@ -6,6 +6,7 @@
 // #dynasty/chola, #style/mughal, #battle/plassey, #art/pahari, #traveller/xuanzang, #route/silk-road,
 // #styles, #glossary, #art, #tours. Guided tours step through the map at #tour/<id>/<step>.
 import { MONUMENTS, MONUMENTS_SITE } from './monuments.js';
+import { icon } from './icons.js';
 import { ERAS } from './timeline-data.js';
 import { TMAP, project } from './timeline-map.js';
 import { DYNASTIES, LANES, RULERS, reigningAt, capitalsAt } from './atlas/dynasties.js';
@@ -533,7 +534,7 @@ const CARDS = {
   ruler(r) {
     const d = r.dynasty;
     const others = d.rulers.filter((o) => o !== r);
-    return `${back()}<p class="eyebrow">${T('Ruler')} · <a href="#dynasty/${d.id}">${esc(d.name)}</a></p>
+    return `${back()}<p class="eyebrow">${icon('crown')}${T('Ruler')} · <a href="#dynasty/${d.id}">${esc(d.name)}</a></p>
       <h2>${esc(r.name)}</h2><p class="span">${esc(T('Reigned {span}', { span: spanText(r.start, r.end, r.c) }))}</p>
       ${enOnly()}<p>${esc(r.note)}</p>
       ${(r.built || []).length ? `<h3>${T('Built in this reign')}</h3>${builtList(r.built)}` : ''}
@@ -543,7 +544,7 @@ const CARDS = {
     const lane = LANES.find((l) => l.id === d.lane);
     const built = [...new Set([...(d.built || []), ...d.rulers.flatMap((r) => r.built || [])])];
     const battles = BATTLES.filter((b) => (b.dynasties || []).includes(d.id));
-    return `${back()}<p class="eyebrow">${T('Dynasty')} · ${esc(lane.name)}</p>
+    return `${back()}<p class="eyebrow">${icon('dynasty')}${T('Dynasty')} · ${esc(lane.name)}</p>
       <h2>${esc(d.name)}</h2><p class="span">${esc(spanText(d.start, d.end, d.c))}</p>
       ${enOnly()}<p>${esc(d.summary)}</p>
       <h3>${d.capitals.length > 1 ? T('Capitals') : T('Capital')}</h3><p>${capitalsText(d)}</p>
@@ -554,7 +555,7 @@ const CARDS = {
       ${journeyList(routesOf(d.id), esc(T('Travellers and trade under the {dynasty}', { dynasty: d.name })))}`;
   },
   battle(b) {
-    return `${back()}<p class="eyebrow">${T('Battle')}</p>
+    return `${back()}<p class="eyebrow">${icon('battle')}${T('Battle')}</p>
       <h2>${esc(b.name)}</h2><p class="span">${b.c ? T('c. ') : ''}${esc(formatYear(b.year))}</p>
       ${enOnly()}<h3>${T('Who fought')}</h3><p>${esc(b.sides)}</p>
       <h3>${T('What it decided')}</h3><p>${esc(b.result)}</p>
@@ -563,7 +564,7 @@ const CARDS = {
   style(s) {
     const fam = FAMILIES.find((f) => f.id === s.family);
     const kin = STYLES.filter((o) => o.family === s.family && o !== s);
-    return `${back()}<p class="eyebrow">${T('Architecture')} · ${esc(fam.name)}</p>
+    return `${back()}<p class="eyebrow">${icon('styles')}${T('Architecture')} · ${esc(fam.name)}</p>
       <h2>${esc(s.name)}</h2><p class="span">${esc(spanText(s.start, s.end))}</p>
       ${enOnly()}<p>${esc(s.summary)}</p><p class="muted">${esc(s.region)}</p>
       <p class="filter-note">${T('The map shows only this style’s monuments.')} <button type="button" class="linkish" data-clear-style>${T('Show all')}</button></p>
@@ -575,7 +576,7 @@ const CARDS = {
   traveller(t) {
     const places = [...new Set(t.stops.filter(([n]) => !isSea(n)).map(([n]) => n))];
     const others = TRAVELLERS.filter((o) => o !== t).sort((p, q) => p.start - q.start);
-    return `${back()}<p class="eyebrow">${T('Traveller')} · ${esc(t.from)}</p>
+    return `${back()}<p class="eyebrow">${icon('traveller')}${T('Traveller')} · ${esc(t.from)}</p>
       <h2>${esc(t.name)}</h2><p class="span">${esc(T('In India {span}', { span: spanText(t.start, t.end, t.c) }))}</p>
       ${enOnly()}<p>${esc(t.summary)}</p>
       <h3>${T('Account')}</h3><p>${esc(t.account)}</p>
@@ -586,7 +587,7 @@ const CARDS = {
   route(r) {
     const places = r.paths.map((p) => p.filter(([n]) => !isSea(n) || n.startsWith('to ')).map(([n]) => esc(n)).join(' → '));
     const kin = ROUTES.filter((o) => o !== r && o.start < r.end && o.end > r.start);
-    return `${back()}<p class="eyebrow">${T('Trade route')} · ${r.kind === 'sea' ? T('By sea') : T('By land')}</p>
+    return `${back()}<p class="eyebrow">${icon('trade')}${T('Trade route')} · ${r.kind === 'sea' ? T('By sea') : T('By land')}</p>
       <h2>${esc(r.name)}</h2><p class="span">${esc(T('In use {span}', { span: spanText(r.start, r.end, r.c) }))}</p>
       ${enOnly()}<p>${esc(r.summary)}</p>
       <h3>${T('Goods')}</h3><p>${esc(r.goods)}</p>
@@ -598,7 +599,7 @@ const CARDS = {
     const st = t.steps[n], last = n === t.steps.length - 1;
     const [k, id] = (st.open || '').split('/');
     const target = st.open && ({ ruler: rulerById, dynasty: dynastyById, battle: battleById, style: styleById, art: artById, traveller: travellerById, route: routeById, monument: byId }[k] || new Map()).get(id);
-    return `<p class="eyebrow">${T('Tour')} · ${esc(t.name)} · ${T('{n} of {total}', { n: n + 1, total: t.steps.length })}</p>
+    return `<p class="eyebrow">${icon('tours')}${T('Tour')} · ${esc(t.name)} · ${T('{n} of {total}', { n: n + 1, total: t.steps.length })}</p>
       <h2>${esc(st.title)}</h2><p class="span">${esc(formatYear(st.year))}</p>
       ${enOnly()}<p>${esc(st.text)}</p>
       ${target ? `<p><a href="#${st.open}">${esc(T('More on {name} →', { name: target.name }))}</a></p>` : ''}
@@ -614,7 +615,7 @@ const CARDS = {
     const kin = ART.filter((o) => o !== a && o.start < a.end && o.end > a.start).sort((p, q) => p.start - q.start);
     const work = (w) => `<li class="work">${w.img ? `<figure><img src="${esc(w.img)}" alt="${esc(w.name)}" loading="lazy"><figcaption>${w.record ? `<a href="${esc(w.record)}" rel="noopener" target="_blank">${esc(w.credit)}</a>` : esc(w.credit)} · ${esc(w.licence)}</figcaption></figure>` : ''}
       <p><strong>${esc(w.name)}</strong> <span class="muted">${esc(w.date)}</span></p><p class="muted">${esc(w.where)}</p></li>`;
-    return `${back()}<p class="eyebrow">${T('Art')} · ${esc(kind.name)}</p>
+    return `${back()}<p class="eyebrow">${icon('art')}${T('Art')} · ${esc(kind.name)}</p>
       <h2>${esc(a.name)}</h2><p class="span">${esc(spanText(a.start, a.end, a.c))}</p>
       ${enOnly()}<p>${esc(a.summary)}</p><p class="muted">${esc(a.region)}</p>
       <h3>${T('What to look for')}</h3><p>${esc(a.look)}</p>
@@ -628,7 +629,7 @@ const CARDS = {
 };
 CARDS.monument = (m) => {
   const st = styleOf(m.id), by = builder.get(m.id);
-  return `${back()}<p class="eyebrow">${T('Monument')} · ${esc(TYPES[m.type])}</p>
+  return `${back()}<p class="eyebrow">${icon('monument')}${T('Monument')} · ${esc(TYPES[m.type])}</p>
     <h2>${esc(m.name)}</h2><p class="span">${esc(m.built)}</p><p class="muted">${esc(m.place)}</p>
     <a class="lead" href="${MONUMENTS_SITE}/#${m.id}"><img src="img/monuments/${m.id}.webp" alt="" width="800" height="450" loading="lazy"><span class="lead-text"><span class="go">${T('Open the 3D model →')}</span></span></a>
     ${st ? `<h3>${T('Style')}</h3><p><a href="#style/${st.id}">${esc(st.name)}</a></p>` : ''}
@@ -656,7 +657,7 @@ CARDS.compare = (a, b) => {
   const CAP = 30;
   const built = MONUMENTS.filter((m) => m.year > lo && m.year <= hi).sort((p, q) => p.year - q.year);
   const fought = BATTLES.filter((x) => x.year > lo && x.year <= hi).sort((p, q) => p.year - q.year);
-  return `<p class="eyebrow">${T('Compare two years')}</p>
+  return `<p class="eyebrow">${icon('compare')}${T('Compare two years')}</p>
     <h2>${T('{a} and {b}', { a: y(a), b: y(b) })}</h2>
     <p class="muted">${T('The left map is {a}: move the slider to change it. The right map stays at {b}.', { a: y(a), b: y(b) })}</p>
     <form class="compare-form">
@@ -700,24 +701,24 @@ const srcItem = (it) => `<li class="source"><p>${esc(it.cite)}${it.url ? ` <a hr
   ${it.terms ? `<p class="muted">${esc(it.terms)}</p>` : ''}${it.use ? `<p>${esc(it.use)}</p>` : ''}
   ${(it.at || []).length ? `<p class="src-at">${T('Seen at')} ${it.at.map(([h, t]) => `<a href="#${h}">${esc(t)}</a>`).join(', ')}</p>` : ''}</li>`;
 const PAGES = {
-  styles: () => `${back()}<p class="eyebrow">${T('Architecture')}</p><h2>${T('Styles')}</h2>
+  styles: () => `${back()}<p class="eyebrow">${icon('styles')}${T('Architecture')}</p><h2>${T('Styles')}</h2>
     <p>${T('Every monument on the map belongs to one style. A style opens with what to look for and its monuments, and the map then shows only those. See also the {glossary} of building parts.', { glossary: `<a href="#glossary">${T('glossary')}</a>` })}</p>
     ${FAMILIES.map((f) => `<h3>${esc(f.name)}</h3><ul class="built">${STYLES.filter((s) => s.family === f.id).map((s) => `<li><a href="#style/${s.id}">${esc(s.name)}</a> <span>${esc(spanText(s.start, s.end))} · ${s.monuments.length}</span></li>`).join('')}</ul>`).join('')}`,
-  art: () => `${back()}<p class="eyebrow">${T('Art')}</p><h2>${T('Sculpture and painting')}</h2>
+  art: () => `${back()}<p class="eyebrow">${icon('art')}${T('Art')}</p><h2>${T('Sculpture and painting')}</h2>
     <p>${T('{n} schools of Indian art, from the Indus seals to the Progressive Artists of 1947. Each opens with what to look for, its centres and some of its best-known works and where to see them. Switch on the {layer} layer to see the centres at work in the chosen year.', { n: ART.length, layer: `<strong>${T('Art')}</strong>` })}</p>
     ${ART_KINDS.map((k) => `<h3>${esc(k.name)}</h3>${artList(ART.filter((a) => a.kind === k.id).sort((p, q) => p.start - q.start), false)}`).join('')}`,
-  tours: () => `${back()}<p class="eyebrow">${T('Stories')}</p><h2>${T('Tours and journeys')}</h2>${enOnly()}
+  tours: () => `${back()}<p class="eyebrow">${icon('tours')}${T('Stories')}</p><h2>${T('Tours and journeys')}</h2>${enOnly()}
     <h3>${T('Guided tours')}</h3><ul class="tours">${TOURS.map((t) => `<li><a href="#tour/${t.id}/1"><strong>${esc(t.name)}</strong></a> <span class="muted">${T('{n} steps · {a} to {b}', { n: t.steps.length, a: esc(formatYear(t.steps[0].year)), b: esc(formatYear(t.steps.at(-1).year)) })}</span><p>${esc(t.summary)}</p></li>`).join('')}</ul>
     <h3>${T('Travellers')}</h3><p class="muted">${T('Switch on the {layer} layer to see who was on the road in the chosen year.', { layer: `<strong>${T('Travellers')}</strong>` })}</p>
     <ul class="built">${[...TRAVELLERS].sort((p, q) => p.start - q.start).map((t) => `<li><a href="#traveller/${t.id}">${esc(t.name)}</a> <span>${esc(t.from)} · ${esc(spanText(t.start, t.end, t.c))}</span></li>`).join('')}</ul>
     <h3>${T('Trade routes')}</h3><p class="muted">${T('Switch on the {layer} layer to see the roads and sea lanes in use.', { layer: `<strong>${T('Trade routes')}</strong>` })}</p>
     <ul class="built">${[...ROUTES].sort((p, q) => p.start - q.start).map((r) => `<li><a href="#route/${r.id}">${esc(r.name)}</a> <span>${r.kind === 'sea' ? T('Sea') : T('Land')} · ${esc(spanText(r.start, r.end, r.c))}</span></li>`).join('')}</ul>`,
-  sources: () => `${back()}<p class="eyebrow">${T('About the atlas')}</p><h2>${T('Sources')}</h2>
+  sources: () => `${back()}<p class="eyebrow">${icon('sources')}${T('About the atlas')}</p><h2>${T('Sources')}</h2>
     <p>${T('Every border on the atlas is approximate, and each map’s note says how it was drawn and how sure it is. These are the works it rests on.')}</p>${enOnly()}
     ${SOURCES.map((g) => `<h3>${esc(g.group)}</h3>${g.note ? `<p class="muted">${esc(g.note)}</p>` : ''}<ul class="sources">${g.items.map(srcItem).join('')}</ul>`).join('')}
     <h3>${T('Not yet consulted')}</h3><ul class="sources">${NOT_YET.map((t) => `<li class="source"><p>${esc(t)}</p></li>`).join('')}</ul>
     <h3>${T('Found a mistake?')}</h3><p>${T('Tell us in the atlas’s {tracker}, with the source that says otherwise.', { tracker: `<a href="${ISSUES}" rel="noopener" target="_blank">${T('issue tracker')}</a>` })}</p>`,
-  glossary: () => `${back()}<p class="eyebrow">${T('Architecture')}</p><h2>${T('Glossary')}</h2>
+  glossary: () => `${back()}<p class="eyebrow">${icon('book')}${T('Architecture')}</p><h2>${T('Glossary')}</h2>
     <p>${T('The parts of a building that tell the styles apart. The pictures are from the 3D models of the {site}.', { site: `<a href="${MONUMENTS_SITE}">${T('monuments site')}</a>` })}</p>${enOnly()}
     ${termGrid(TERMS)}`,
 };
@@ -863,7 +864,7 @@ function drawResults() {
   if (y != null) results.unshift({ kind: T('Year'), label: formatYear(clampYear(y)), detail: ERAS[eraAt(posOf(y))].name, href: `#${clampYear(y)}` });
   sel = results.length ? 0 : -1;
   qList.innerHTML = results.length
-    ? results.map((r, i) => `<li role="option" id="q-${i}" aria-selected="${i === sel}"><a href="${r.href}" tabindex="-1"><span class="q-kind">${esc(r.kind)}</span><span class="q-label">${esc(r.label)}</span><span class="q-detail">${esc(r.detail)}</span></a></li>`).join('')
+    ? results.map((r, i) => `<li role="option" id="q-${i}" aria-selected="${i === sel}"><a href="${r.href}" tabindex="-1"><span class="q-kind">${icon(r.icon)}${esc(r.kind)}</span><span class="q-label">${esc(r.label)}</span><span class="q-detail">${esc(r.detail)}</span></a></li>`).join('')
     : (text ? `<li class="q-none">${T('Nothing found. Try a ruler, a place, a style or a year such as 1605 or 250 BCE.')}</li>` : '');
   const open = !!text;
   qList.hidden = !open;

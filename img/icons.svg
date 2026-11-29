@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- The atlas's section icons, one <symbol> each, drawn on a 24-pixel grid in strokes of currentColor.
+       Use one as <svg class="ic"><use href="img/icons.svg#crown"/></svg>, or icon('crown') in js/icons.js. -->
+  <defs>
+    <!-- Rulers -->
+    <symbol id="crown" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 18 3 8l5 4 4-6.5L16 12l5-4-1 10Z"/>
+        <path d="M4 21h16"/>
+        <circle cx="12" cy="3.6" r="1.1" fill="currentColor" stroke="none"/>
+        <circle cx="3" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>
+        <circle cx="21" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+    <!-- Dynasties: a family tree -->
+    <symbol id="dynasty" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 2 2 2.5-2 2.5-2-2.5Z"/>
+        <path d="M12 7v4M5.5 11h13M5.5 11v4.5M18.5 11v4.5M12 11v4.5"/>
+        <circle cx="5.5" cy="18.5" r="2.5"/>
+        <circle cx="12" cy="18.5" r="2.5"/>
+        <circle cx="18.5" cy="18.5" r="2.5"/>
+      </g>
+    </symbol>
+    <!-- Architecture styles: a domed pavilion with an arched door -->
+    <symbol id="styles" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2v2"/>
+        <path d="M7 10c0-3 2.4-4.8 5-6 2.6 1.2 5 3 5 6Z"/>
+        <path d="M5.5 10h13v11h-13Z"/>
+        <path d="M10 21v-4a2 2 0 0 1 4 0v4"/>
+        <path d="M3 21h18"/>
+      </g>
+    </symbol>
+    <!-- A monument: a temple with its tower -->
+    <symbol id="monument" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 1.8v1.4M10.6 3.6h2.8"/>
+        <path d="M8 21v-8.5C8 8.5 10 5.6 12 3.6c2 2 4 4.9 4 8.9V21"/>
+        <path d="M9.5 9h5M8.6 12h6.8"/>
+        <path d="M11 21v-3.5h2V21"/>
+        <path d="M4 21h16M5 21v-4h3M19 21v-4h-3"/>
+      </g>
+    </symbol>
+    <!-- 3D models -->
+    <symbol id="cube" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7Z"/>
+        <path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/>
+      </g>
+    </symbol>
+    <!-- The glossary: an open book -->
+    <symbol id="book" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5Z"/>
+        <path d="M12 6.5v14"/>
+        <path d="M6 9h3M6 12h3M15 9h3M15 12h3"/>
+      </g>
+    </symbol>
+    <!-- Sculpture and painting: a palette -->
+    <symbol id="art" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.9-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z"/>
+        <circle cx="7.5" cy="11.5" r="1.2" fill="currentColor" stroke="none"/>
+        <circle cx="9.5" cy="7.3" r="1.2" fill="currentColor" stroke="none"/>
+        <circle cx="14.5" cy="7.3" r="1.2" fill="currentColor" stroke="none"/>
+        <circle cx="17.3" cy="10.8" r="1.2" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+    <!-- Guided tours: a signpost -->
+    <symbol id="tours" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.5v19M8 21.5h8"/>
+        <path d="M12 4.5h6.5L21 7l-2.5 2.5H12"/>
+        <path d="M12 11.5H5.5L3 14l2.5 2.5H12"/>
+      </g>
+    </symbol>
+    <!-- Battles: crossed swords -->
+    <symbol id="battle" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 3.5 15 15" stroke-width="2.3"/>
+        <path d="M12.5 18l5.5-5.5M16.5 16.5l3 3"/>
+        <circle cx="20.3" cy="20.3" r="1"/>
+        <path d="M20.5 3.5 9 15" stroke-width="2.3"/>
+        <path d="M11.5 18 6 12.5M7.5 16.5l-3 3"/>
+        <circle cx="3.7" cy="20.3" r="1"/>
+      </g>
+    </symbol>
+    <!-- Capitals: a fort -->
+    <symbol id="capital" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 21V9H6v2h2.5V9H11v2h2V9h2.5v2H18V9h2.5v12Z"/>
+        <path d="M10 21v-4a2 2 0 0 1 4 0v4"/>
+        <path d="M12 9V3.5l3.5 1.2L12 6"/>
+      </g>
+    </symbol>
+    <!-- Travellers: footprints -->
+    <symbol id="traveller" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7.4 3.5c1.7 0 2.6 1.7 2.6 3.8 0 1.8-.9 3-1.3 4.5H6.1C5.7 10.3 4.8 9.1 4.8 7.3c0-2.1.9-3.8 2.6-3.8Z"/>
+        <path d="M6.2 14.3h2.4v1a1.2 1.2 0 0 1-2.4 0Z"/>
+        <path d="M16.6 7.5c1.7 0 2.6 1.7 2.6 3.8 0 1.8-.9 3-1.3 4.5h-2.6c-.4-1.5-1.3-2.7-1.3-4.5 0-2.1.9-3.8 2.6-3.8Z"/>
+        <path d="M15.4 18.3h2.4v1a1.2 1.2 0 0 1-2.4 0Z"/>
+      </g>
+    </symbol>
+    <!-- Trade routes: a dhow under sail -->
+    <symbol id="trade" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2.5 15.5h19L19 19.5H5Z"/>
+        <path d="M11.5 15.5V2.5"/>
+        <path d="M11.5 3.5c4 2.2 6.8 6.2 7.8 9.5h-7.8"/>
+        <path d="M11.5 6.5C9 8.3 7.3 10.8 6.6 13h4.9"/>
+        <path d="M3 22c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0"/>
+      </g>
+    </symbol>
+    <!-- Borders and the map -->
+    <symbol id="map" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m3 6 6-2.5 6 2.5 6-2.5v14.5L15 20.5 9 18l-6 2.5Z"/>
+        <path d="M9 3.5V18M15 6v14.5"/>
+      </g>
+    </symbol>
+    <!-- Key dates -->
+    <symbol id="calendar" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2"/>
+        <path d="M3.5 10h17M8 3v4M16 3v4"/>
+        <path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17h2M11 17h2"/>
+      </g>
+    </symbol>
+    <!-- Compare two years: two maps side by side -->
+    <symbol id="compare" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="4.5" width="8" height="15" rx="1.5"/>
+        <rect x="13.5" y="4.5" width="8" height="15" rx="1.5"/>
+        <path d="M5 15c1-2.5 2-3.5 3-2.5M16 14.5c.8-3 2.2-4.5 3-3"/>
+        <path d="M12 2v20" stroke-dasharray="1.5 2.5"/>
+      </g>
+    </symbol>
+    <!-- Sources: a scroll -->
+    <symbol id="sources" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5.5 3h12a2 2 0 0 1 0 4h-12a2 2 0 0 1 0-4Z"/>
+        <path d="M6.5 7v10M17 7v10"/>
+        <path d="M6.5 17h12a2 2 0 0 1 0 4h-12a2 2 0 0 1 0-4Z"/>
+        <path d="M9.5 10.5h5M9.5 13.5h3.5"/>
+      </g>
+    </symbol>
+    <!-- Eras and time -->
+    <symbol id="era" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2.5h12M6 21.5h12"/>
+        <path d="M7 2.5c0 4.5 5 5.5 5 9.5s-5 5-5 9.5M17 2.5c0 4.5-5 5.5-5 9.5s5 5 5 9.5"/>
+        <path d="M9.5 19.5c.8-1.5 1.7-2.2 2.5-2.2s1.7.7 2.5 2.2Z" fill="currentColor"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
