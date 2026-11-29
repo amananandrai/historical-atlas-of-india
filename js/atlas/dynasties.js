@@ -113,6 +113,15 @@ export const DYNASTIES = [
     ],
   },
   {
+    id: 'kalachuri', name: 'Kalachuri of Mahishmati', lane: 'west', start: 550, end: 610, c: true,
+    capitals: [['Mahishmati', 22.18, 75.59]],
+    summary: 'The early Kalachuris, who ruled Malwa, Gujarat and the northern Konkan from the Narmada until the Chalukyas drove them out.',
+    rulers: [
+      { id: 'krishnaraja-kalachuri', name: 'Krishnaraja', start: 550, end: 575, c: true, note: 'A devotee of Shiva whose silver coins passed across the western Deccan; the cave temples of Elephanta are thought to have been cut in his time.', built: ['elephanta-caves'] },
+      { id: 'buddharaja', name: 'Buddharaja', start: 600, end: 610, c: true, note: 'Lost the kingdom to the Chalukya Mangalesha in about 601.' },
+    ],
+  },
+  {
     id: 'pallava', name: 'Pallava', lane: 'south', start: 275, end: 897, c: true,
     capitals: [['Kanchipuram', 12.83, 79.7]],
     summary: 'Kings of Kanchi who began building in stone in the Tamil country, at Mamallapuram and Kanchi.',
@@ -126,9 +135,10 @@ export const DYNASTIES = [
     id: 'badami-chalukya', name: 'Chalukya of Badami', lane: 'deccan', start: 543, end: 753,
     capitals: [['Vatapi (Badami)', 15.92, 75.68]],
     summary: 'Masters of the Deccan whose temples at Badami, Aihole and Pattadakal mix northern and southern forms.',
-    built: ['durga-temple-aihole', 'pattadakal-temples'],
+    built: ['durga-temple-aihole'],
     rulers: [
       { id: 'pulakeshin-ii', name: 'Pulakeshin II', start: 610, end: 642, c: true, note: 'Stopped Harsha at the Narmada; died when the Pallavas took Vatapi.' },
+      { id: 'vikramaditya-ii', name: 'Vikramaditya II', start: 733, end: 746, c: true, note: 'Took Kanchi from the Pallavas and spared its temples; his queen Lokamahadevi built the Virupaksha at Pattadakal to mark the victory.', built: ['pattadakal-temples'] },
     ],
   },
   {
@@ -137,6 +147,14 @@ export const DYNASTIES = [
     summary: 'The house of Harsha, the last king to rule most of the north before the Turkish conquests.',
     rulers: [
       { id: 'harsha', name: 'Harsha', start: 606, end: 647, note: 'Ruled the north from Kannauj; the pilgrim Xuanzang and the poet Banabhatta wrote of his court.' },
+    ],
+  },
+  {
+    id: 'panduvamshi', name: 'Panduvamshi of Dakshina Kosala', lane: 'east', start: 590, end: 700, c: true,
+    capitals: [['Shripura (Sirpur)', 21.35, 82.18]],
+    summary: 'Kings of the upper Mahanadi, in what is now Chhattisgarh, whose capital at Sirpur was a centre of Buddhist and Hindu learning.',
+    rulers: [
+      { id: 'mahashivagupta-balarjuna', name: 'Mahashivagupta Balarjuna', start: 595, end: 655, c: true, note: 'Ruled for about sixty years; his mother, Queen Vasata, built the brick Lakshmana temple at Sirpur in memory of his father Harshagupta.', built: ['laxman-temple-sirpur'] },
     ],
   },
   {
@@ -178,6 +196,15 @@ export const DYNASTIES = [
     ],
   },
   {
+    id: 'somavamshi', name: 'Somavamshi', lane: 'east', start: 882, end: 1110, c: true,
+    capitals: [['Suvarnapura (Sonepur)', 20.84, 83.91, 882, 950], ['Jajpur', 20.85, 86.34, 950, 1110]],
+    summary: 'Kings who came down from Kosala on the upper Mahanadi to rule Odisha and began the great temples of Bhubaneswar, until the Eastern Gangas took their lands.',
+    built: ['mukteswara-temple', 'lingaraja-temple'],
+    rulers: [
+      { id: 'yayati-ii', name: 'Yayati II', start: 1025, end: 1040, c: true, note: 'Reunited Kosala and the Odisha coast; remembered as Jajati Keshari, to whom tradition gives the Lingaraja temple.' },
+    ],
+  },
+  {
     id: 'western-ganga', name: 'Western Ganga', lane: 'south', start: 350, end: 1000, c: true,
     capitals: [['Talakad', 12.18, 77.03]],
     summary: 'Kings of southern Karnataka for six centuries, patrons of the Jains.',
@@ -199,12 +226,12 @@ export const DYNASTIES = [
     id: 'chola', name: 'Chola', lane: 'south', start: 848, end: 1279,
     capitals: [['Thanjavur', 10.79, 79.14, 848, 1025], ['Gangaikonda Cholapuram', 11.21, 79.45, 1025, 1279]],
     summary: 'The great sea power of the south, whose armies reached the Ganga and whose fleets reached Southeast Asia.',
-    built: ['airavatesvara-temple'],
     rulers: [
       { id: 'vijayalaya', name: 'Vijayalaya', start: 848, end: 871, c: true, note: 'Took Thanjavur and refounded the dynasty.' },
       { id: 'rajaraja-i', name: 'Rajaraja I', start: 985, end: 1014, note: 'Conquered the south, the Maldives and northern Sri Lanka; built the Brihadeeswara temple.', built: ['brihadeeswara-temple'] },
       { id: 'rajendra-i', name: 'Rajendra I', start: 1014, end: 1044, note: 'Led his army to the Ganga and a fleet against Srivijaya; built a new capital, Gangaikonda Cholapuram.', built: ['gangaikonda-cholapuram'] },
       { id: 'kulottunga-i', name: 'Kulottunga I', start: 1070, end: 1122, note: 'United the Chola and Eastern Chalukya crowns.' },
+      { id: 'rajaraja-ii', name: 'Rajaraja II', start: 1146, end: 1173, note: 'Built the Airavatesvara temple at Darasuram.', built: ['airavatesvara-temple'] },
     ],
   },
   {
@@ -307,9 +334,9 @@ export const DYNASTIES = [
   {
     id: 'tughlaq', name: 'Tughlaq', lane: 'north', start: 1320, end: 1414,
     capitals: [['Delhi', 28.61, 77.21, 1320, 1327], ['Daulatabad', 19.94, 75.21, 1327, 1335], ['Delhi', 28.61, 77.21, 1335, 1414]],
-    summary: 'The Delhi Sultanate at its widest, and then its break-up. Its founder, Ghiyas-ud-din, built Tughlaqabad.',
-    built: ['tughlaqabad-fort'],
+    summary: 'The Delhi Sultanate at its widest, and then its break-up.',
     rulers: [
+      { id: 'ghiyas-ud-din-tughlaq', name: 'Ghiyas-ud-din Tughlaq', start: 1320, end: 1325, note: 'Founded the dynasty and built Tughlaqabad, the third city of Delhi; he died when a pavilion fell on him in 1325.', built: ['tughlaqabad-fort'] },
       { id: 'muhammad-bin-tughluq', name: 'Muhammad bin Tughluq', start: 1325, end: 1351, note: 'Moved his capital to Daulatabad and back, and tried a token copper coinage; Ibn Battuta served him.', built: ['daulatabad-fort'] },
       { id: 'firuz-shah-tughlaq', name: 'Firuz Shah Tughlaq', start: 1351, end: 1388, note: 'Builder of canals and towns; rebuilt the top of the Qutub Minar.' },
     ],
@@ -337,11 +364,12 @@ export const DYNASTIES = [
     id: 'vijayanagara', name: 'Vijayanagara', lane: 'south', start: 1336, end: 1646,
     capitals: [['Vijayanagara (Hampi)', 15.33, 76.46, 1336, 1565], ['Penukonda', 14.08, 77.59, 1565, 1592], ['Chandragiri', 13.59, 79.32, 1592, 1646]],
     summary: 'The empire of the south for two centuries, its capital at Hampi one of the great cities of the world.',
-    built: ['mallikarjuna-temple', 'lotus-mahal-hampi', 'lepakshi-temple'],
+    built: ['mallikarjuna-temple', 'lotus-mahal-hampi'],
     rulers: [
       { id: 'harihara-bukka', name: 'Harihara I and Bukka I', start: 1336, end: 1377, note: 'The brothers who founded the empire on the Tungabhadra.' },
       { id: 'deva-raya-ii', name: 'Deva Raya II', start: 1424, end: 1446, note: 'Brought Turkish archers into his army; the Persian envoy Abdur Razzaq described his court.' },
       { id: 'krishnadevaraya', name: 'Krishnadevaraya', start: 1509, end: 1529, note: 'The empire at its height; poet in Telugu and patron of the Vittala temple, and added the great hall of the Virupaksha for his coronation.', built: ['virupaksha-temple-hampi', 'vittala-temple-hampi'] },
+      { id: 'achyuta-deva-raya', name: 'Achyuta Deva Raya', start: 1529, end: 1542, note: 'Krishnadevaraya’s brother; his governors Virupanna and Viranna built the Veerabhadra temple at Lepakshi.', built: ['lepakshi-temple'] },
       { id: 'aliya-rama-raya', name: 'Aliya Rama Raya', start: 1542, end: 1565, note: 'Regent who fell at Talikota, after which Hampi was sacked.' },
     ],
   },
@@ -373,13 +401,23 @@ export const DYNASTIES = [
       { id: 'mahmud-begada', name: 'Mahmud Begada', start: 1458, end: 1511, note: 'Took Pavagadh and Junagadh; fought the Portuguese at sea; finished the stepwell at Adalaj.', built: ['adalaj-stepwell'] },
     ],
   },
+  {
+    id: 'malwa-sultanate', name: 'Sultanate of Malwa', lane: 'west', start: 1392, end: 1562,
+    capitals: [['Dhar', 22.6, 75.3, 1392, 1406], ['Mandu', 22.35, 75.4, 1406, 1562]],
+    summary: 'Sultans of the Malwa plateau, first Ghuri and then Khalji, who built their capital on the hill of Mandu.',
+    rulers: [
+      { id: 'hoshang-shah', name: 'Hoshang Shah', start: 1406, end: 1435, note: 'Moved the capital to Mandu; Shah Jahan’s architects came to study his marble tomb there.' },
+      { id: 'ghiyas-ud-din-khalji', name: 'Ghiyas-ud-din Khalji', start: 1469, end: 1500, note: 'Left war to his son and spent his reign at Mandu, where the Jahaz Mahal was built for his harem.', built: ['jahaz-mahal'] },
+      { id: 'baz-bahadur', name: 'Baz Bahadur', start: 1555, end: 1562, note: 'The poet-musician of the ballads of Rupmati, who lost Malwa to Akbar’s generals in 1561.' },
+    ],
+  },
   // ---------- Rajput and regional houses ----------
   {
     id: 'sisodia', name: 'Sisodia of Mewar', lane: 'west', start: 1326, end: 1949,
     capitals: [['Chittor', 24.89, 74.65, 1326, 1568], ['Udaipur', 24.58, 73.68, 1568, 1949]],
     summary: 'The Ranas of Mewar, the senior Rajput house, who longest refused the Mughals.',
     rulers: [
-      { id: 'rana-kumbha', name: 'Rana Kumbha', start: 1433, end: 1468, note: 'Raised the Vijay Stambh at Chittor and built the fort of Kumbhalgarh.', built: ['chittorgarh-fort', 'kumbhalgarh-fort'] },
+      { id: 'rana-kumbha', name: 'Rana Kumbha', start: 1433, end: 1468, note: 'Raised the Vijay Stambh at Chittor and built the fort of Kumbhalgarh; the merchant Dharna Shah began the Jain temple at Ranakpur in his reign.', built: ['chittorgarh-fort', 'kumbhalgarh-fort', 'ranakpur-jain-temple'] },
       { id: 'rana-sanga', name: 'Rana Sanga', start: 1508, end: 1528, note: 'Led the Rajput alliance against Babur at Khanwa.' },
       { id: 'udai-singh-ii', name: 'Udai Singh II', start: 1540, end: 1572, note: 'Founded Udaipur after Akbar took Chittor.', built: ['city-palace-udaipur'] },
       { id: 'maharana-pratap', name: 'Maharana Pratap', start: 1572, end: 1597, note: 'Fought Akbar’s army at Haldighati in 1576 and held out in the hills.' },
@@ -389,9 +427,9 @@ export const DYNASTIES = [
     id: 'rathore', name: 'Rathore of Marwar', lane: 'west', start: 1438, end: 1949,
     capitals: [['Jodhpur', 26.3, 73.02, 1459, 1949]],
     summary: 'Rajput rulers of Marwar in the Thar.',
-    built: ['umaid-bhawan-palace'],
     rulers: [
       { id: 'rao-jodha', name: 'Rao Jodha', start: 1438, end: 1489, note: 'Founded Jodhpur and its fort, Mehrangarh, in 1459.', built: ['mehrangarh-fort'] },
+      { id: 'umaid-singh', name: 'Umaid Singh', start: 1918, end: 1947, note: 'Built the Umaid Bhawan Palace in 1929–43, partly to give his people work in a time of famine.', built: ['umaid-bhawan-palace'] },
     ],
   },
   {
@@ -421,13 +459,40 @@ export const DYNASTIES = [
     ],
   },
   {
+    id: 'bundela', name: 'Bundela of Orchha', lane: 'north', start: 1501, end: 1948,
+    capitals: [['Orchha', 25.35, 78.64, 1531, 1783], ['Tikamgarh', 24.74, 78.83, 1783, 1948]],
+    summary: 'Rajput kings of Bundelkhand, which takes its name from them, who built the palace-city of Orchha on the Betwa.',
+    rulers: [
+      { id: 'rudra-pratap-bundela', name: 'Rudra Pratap Singh', start: 1501, end: 1531, note: 'Founded Orchha on the Betwa in 1531.' },
+      { id: 'vir-singh-deo', name: 'Vir Singh Deo', start: 1605, end: 1627, note: 'Prince Salim’s ally, who had Akbar’s minister Abul Fazl killed in 1602; as Jahangir’s favourite he built the Jahangir Mahal at Orchha and the palace at Datia.', built: ['jahangir-mahal-orchha'] },
+    ],
+  },
+  {
+    id: 'katoch', name: 'Katoch of Kangra', lane: 'northwest', start: 1000, end: 1828, c: true,
+    capitals: [['Kangra (Nagarkot)', 32.1, 76.27, 1000, 1620], ['Sujanpur Tira', 31.83, 76.5, 1758, 1828]],
+    summary: 'Rulers of Trigarta, said to be the oldest royal house of the Punjab hills, whose fort at Kangra was fought over by Ghazni, Delhi, the Mughals, the Sikhs and the Gurkhas.',
+    built: ['kangra-fort'],
+    rulers: [
+      { id: 'sansar-chand', name: 'Sansar Chand', start: 1775, end: 1823, note: 'Won back Kangra fort in 1786 and made his court the centre of Kangra painting; to drive off the Gurkhas in 1809 he had to give the fort to Ranjit Singh.' },
+    ],
+  },
+  {
+    id: 'namgyal', name: 'Namgyal of Ladakh', lane: 'northwest', start: 1460, end: 1842, c: true,
+    capitals: [['Basgo', 34.22, 77.27, 1460, 1600], ['Leh', 34.16, 77.58, 1600, 1842]],
+    summary: 'Buddhist kings of Ladakh on the trade road from Kashmir to Tibet, until the Dogras of Jammu took the kingdom in 1834–42.',
+    rulers: [
+      { id: 'sengge-namgyal', name: 'Sengge Namgyal', start: 1616, end: 1642, c: true, note: 'The lion king, who carried Ladakh into western Tibet; he built the palace at Leh and founded the monastery of Hemis.', built: ['leh-palace'] },
+    ],
+  },
+  {
     id: 'ahom', name: 'Ahom', lane: 'east', start: 1228, end: 1826,
     capitals: [['Charaideo', 26.94, 94.83, 1228, 1540], ['Garhgaon', 26.95, 94.73, 1540, 1707], ['Rangpur', 26.98, 94.63, 1707, 1826]],
     summary: 'Kings of the Brahmaputra valley for six centuries, who beat back the Mughals.',
-    built: ['rang-ghar', 'talatal-ghar'],
     rulers: [
       { id: 'sukaphaa', name: 'Sukaphaa', start: 1228, end: 1268, note: 'Led the Tai Ahom over the Patkai hills and founded the kingdom.' },
       { id: 'rudra-singha', name: 'Rudra Singha', start: 1696, end: 1714, note: 'The kingdom at its height.' },
+      { id: 'pramatta-singha', name: 'Pramatta Singha', start: 1744, end: 1751, note: 'Built the Rang Ghar, the royal pavilion at Rangpur, for the games of Rongali Bihu.', built: ['rang-ghar'] },
+      { id: 'rajeswar-singha', name: 'Rajeswar Singha', start: 1751, end: 1769, note: 'Rebuilt the palace at Rangpur in brick as the Talatal Ghar, and sent an army to help Bhagyachandra of Manipur against the Burmese.', built: ['talatal-ghar'] },
     ],
   },
   {
@@ -440,12 +505,42 @@ export const DYNASTIES = [
     ],
   },
   {
+    id: 'manikya', name: 'Manikya of Tripura', lane: 'east', start: 1400, end: 1949, c: true,
+    capitals: [['Udaipur (Rangamati)', 23.53, 91.48, 1400, 1760], ['Agartala', 23.84, 91.28, 1760, 1949]],
+    summary: 'Kings of the hill state of Tripura for five and a half centuries, until it joined India in 1949.',
+    rulers: [
+      { id: 'bir-chandra-manikya', name: 'Bir Chandra Manikya', start: 1862, end: 1896, note: 'Poet, painter and photographer, and an early patron of the young Rabindranath Tagore.' },
+      { id: 'radha-kishore-manikya', name: 'Radha Kishore Manikya', start: 1896, end: 1909, note: 'Built a new palace at Agartala after the earthquake of 1897; Tagore gave it the name Ujjayanta.', built: ['ujjayanta-palace'] },
+    ],
+  },
+  {
+    id: 'meitei', name: 'Ningthouja kings of Manipur', lane: 'east', start: 1100, end: 1949, c: true,
+    capitals: [['Kangla (Imphal)', 24.81, 93.94]],
+    summary: 'The Meitei royal house of the Manipur valley, whose chronicle begins in the 1st century; it ruled from Kangla until the British war of 1891, and as a princely state until 1949.',
+    built: ['kangla-fort'],
+    rulers: [
+      { id: 'pamheiba', name: 'Pamheiba (Garib Niwaz)', start: 1709, end: 1748, note: 'Made Vaishnavism the faith of the court and raided Burma as far as the Irrawaddy.' },
+      { id: 'bhagyachandra', name: 'Bhagyachandra', start: 1759, end: 1798, c: true, note: 'Won back his throne from the Burmese with Ahom help, and created the Ras Lila dance of Manipur.' },
+    ],
+  },
+  {
+    id: 'malla-bishnupur', name: 'Malla of Bishnupur', lane: 'east', start: 1586, end: 1806, c: true,
+    capitals: [['Bishnupur', 23.07, 87.32]],
+    summary: 'Kings of Mallabhum in western Bengal, whose line goes back by tradition to the 7th century; from Bir Hambir on, Vaishnava patrons who covered their capital with terracotta temples.',
+    built: ['bishnupur-temples'],
+    rulers: [
+      { id: 'bir-hambir', name: 'Bir Hambir', start: 1586, end: 1621, c: true, note: 'Turned Vaishnava under the teacher Srinivasa Acharya and built the Rasmancha at Bishnupur in 1600.' },
+      { id: 'raghunath-singha', name: 'Raghunath Singha I', start: 1626, end: 1656, c: true, note: 'Built the Shyam Rai temple (1643) and the Jor Bangla (1655) at Bishnupur.' },
+    ],
+  },
+  {
     id: 'deccan-sultanates', name: 'Deccan sultanates', lane: 'deccan', start: 1490, end: 1687,
     capitals: [['Bijapur', 16.83, 75.71], ['Golconda', 17.38, 78.4], ['Ahmadnagar', 19.09, 74.74, 1490, 1636]],
     summary: 'The five kingdoms that followed the Bahmanis: Bijapur, Golconda, Ahmadnagar, Berar and Bidar.',
-    built: ['golconda-fort', 'qutb-shahi-tombs', 'ibrahim-rauza', 'mecca-masjid-hyderabad'],
+    built: ['golconda-fort', 'qutb-shahi-tombs', 'mecca-masjid-hyderabad'],
     rulers: [
       { id: 'muhammad-quli-qutb-shah', name: 'Muhammad Quli Qutb Shah', start: 1580, end: 1612, note: 'Sultan of Golconda; founded Hyderabad and built the Charminar.', built: ['charminar'] },
+      { id: 'ibrahim-adil-shah-ii', name: 'Ibrahim Adil Shah II', start: 1580, end: 1627, note: 'Sultan of Bijapur, a musician and the author of the songs of the Kitab-i-Nauras; his tomb is the Ibrahim Rauza.', built: ['ibrahim-rauza'] },
       { id: 'malik-ambar', name: 'Malik Ambar (regent)', start: 1600, end: 1626, note: 'Ethiopian-born regent of Ahmadnagar who held the Mughals off for a generation.' },
       { id: 'muhammad-adil-shah', name: 'Muhammad Adil Shah', start: 1627, end: 1656, note: 'Sultan of Bijapur, whose tomb is the Gol Gumbaz.', built: ['gol-gumbaz'] },
     ],
@@ -546,11 +641,63 @@ export const DYNASTIES = [
     ],
   },
   {
+    id: 'bengal-nawabs', name: 'Nawabs of Bengal', lane: 'east', start: 1717, end: 1880,
+    capitals: [['Murshidabad', 24.18, 88.27]],
+    summary: 'Mughal governors who ruled Bengal, Bihar and Orissa as their own until Plassey, and after it were Nawabs Nazim under the Company.',
+    rulers: [
+      { id: 'murshid-quli-khan', name: 'Murshid Quli Khan', start: 1717, end: 1727, note: 'Aurangzeb’s revenue minister in Bengal, who moved its government to the town he named Murshidabad and became its first Nawab.' },
+      { id: 'alivardi-khan', name: 'Alivardi Khan', start: 1740, end: 1756, note: 'Seized Bengal in 1740 and spent his reign fighting off the Maratha raids.' },
+      { id: 'siraj-ud-daula', name: 'Siraj-ud-Daula', start: 1756, end: 1757, note: 'Took Calcutta from the Company in 1756 and lost Bengal to Clive at Plassey the next year.' },
+      { id: 'humayun-jah', name: 'Humayun Jah', start: 1824, end: 1838, note: 'Nawab Nazim under the Company, for whom the Hazarduari palace was built.', built: ['hazarduari-palace'] },
+    ],
+  },
+  {
+    id: 'scindia', name: 'Scindia of Gwalior', lane: 'north', start: 1731, end: 1948,
+    capitals: [['Ujjain', 23.18, 75.78, 1731, 1810], ['Gwalior (Lashkar)', 26.2, 78.15, 1810, 1948]],
+    summary: 'A Maratha house that rose under the Peshwas to rule Malwa and the north, from Ujjain and then Gwalior.',
+    rulers: [
+      { id: 'ranoji-scindia', name: 'Ranoji Scindia', start: 1731, end: 1745, note: 'A commander of Bajirao I who founded the house at Ujjain, where the Mahakaleshwar temple was rebuilt in his time, in 1734.', built: ['mahakaleshwar-temple'] },
+      { id: 'mahadji-scindia', name: 'Mahadji Scindia', start: 1768, end: 1794, note: 'Brought the emperor Shah Alam II back to Delhi in 1772 and later ruled in his name as regent of the empire.' },
+    ],
+  },
+  {
+    id: 'bhopal', name: 'Nawabs and Begums of Bhopal', lane: 'west', start: 1707, end: 1949,
+    capitals: [['Bhopal', 23.26, 77.4]],
+    summary: 'The Muslim state of Malwa founded by an Afghan soldier of the Mughals, ruled for more than a century by four women in turn.',
+    rulers: [
+      { id: 'dost-mohammad-khan', name: 'Dost Mohammad Khan', start: 1707, end: 1728, note: 'An Afghan officer of Aurangzeb’s army who carved out the state and founded the city of Bhopal.' },
+      { id: 'qudsia-begum', name: 'Qudsia Begum', start: 1819, end: 1837, note: 'The first of the four begums, who ruled for her daughter.' },
+      { id: 'shah-jahan-begum', name: 'Shah Jahan Begum', start: 1868, end: 1901, note: 'Built new quarters of Bhopal and began the Taj-ul-Masajid, which stood unfinished for a century.', built: ['taj-ul-masajid'] },
+    ],
+  },
+  {
     id: 'sikh-empire', name: 'Sikh Empire', lane: 'northwest', start: 1799, end: 1849,
     capitals: [['Lahore', 31.55, 74.34]],
     summary: 'The kingdom of the Punjab under Ranjit Singh and his heirs.',
     rulers: [
       { id: 'ranjit-singh', name: 'Ranjit Singh', start: 1801, end: 1839, note: 'United the Punjab, took Multan, Kashmir and Peshawar, gilded the Harmandir Sahib and raised the shrine at Nanded.', built: ['takht-sri-hazur-sahib'] },
+    ],
+  },
+  // ---------- the European powers ----------
+  {
+    id: 'portuguese-india', name: 'Portuguese India', lane: 'deccan', start: 1505, end: 1961,
+    capitals: [['Cochin', 9.97, 76.24, 1505, 1530], ['Goa', 15.5, 73.91, 1530, 1843], ['Panaji (Nova Goa)', 15.49, 73.83, 1843, 1961]],
+    summary: 'The Estado da Índia, the first European power in India and the last to leave: Goa was Portuguese for 451 years, with Daman and Diu.',
+    built: ['st-francis-church-kochi', 'mattancherry-palace', 'moti-daman-fort', 'basilica-of-bom-jesus', 'fort-aguada', 'se-cathedral', 'immaculate-conception-panaji'],
+    rulers: [
+      { id: 'francisco-de-almeida', name: 'Francisco de Almeida', start: 1505, end: 1509, note: 'The first viceroy; broke the fleets of the Mamluks and of Gujarat off Diu in 1509.' },
+      { id: 'afonso-de-albuquerque', name: 'Afonso de Albuquerque', start: 1509, end: 1515, note: 'Took Goa from Bijapur in 1510, and Malacca and Hormuz, to command the sea routes of the Indian Ocean.' },
+      { id: 'vassalo-e-silva', name: 'Manuel António Vassalo e Silva', start: 1958, end: 1961, note: 'The last governor-general, who surrendered Goa to the Indian army in December 1961.' },
+    ],
+  },
+  {
+    id: 'french-india', name: 'French India', lane: 'south', start: 1674, end: 1954,
+    capitals: [['Pondicherry', 11.93, 79.83]],
+    summary: 'The French company’s and then France’s towns on the coasts: Pondicherry, Karaikal, Mahé, Yanam and Chandernagore, handed to India in 1950 and 1954.',
+    built: ['aayi-mandapam'],
+    rulers: [
+      { id: 'francois-martin', name: 'François Martin', start: 1674, end: 1706, note: 'Founded Pondicherry in 1674; the Dutch took it in 1693 and handed it back in 1699.' },
+      { id: 'dupleix', name: 'Joseph-François Dupleix', start: 1742, end: 1754, note: 'Made the French a power in the Carnatic and the Deccan by setting his own candidates on their thrones, until he was recalled.' },
     ],
   },
   // ---------- the British ----------
@@ -569,11 +716,12 @@ export const DYNASTIES = [
     id: 'british-raj', name: 'British Crown', lane: 'east', start: 1858, end: 1947,
     capitals: [['Calcutta', 22.57, 88.36, 1858, 1911], ['New Delhi', 28.61, 77.21, 1911, 1947]],
     summary: 'India ruled by the Crown through a Viceroy, beside some 565 princely states.',
-    built: ['kolkata-gpo', 'calcutta-high-court', 'bombay-high-court', 'csmt', 'viceregal-lodge-shimla', 'madras-high-court', 'cellular-jail',
+    built: ['kolkata-gpo', 'calcutta-high-court', 'bombay-high-court', 'csmt', 'madras-high-court', 'cellular-jail',
       'mumbai-gpo', 'allahabad-high-court', 'gateway-of-india', 'old-parliament-house', 'secretariat-new-delhi', 'rashtrapati-bhavan',
       'forest-research-institute', 'india-gate'],
     rulers: [
       { id: 'canning', name: 'Lord Canning', start: 1858, end: 1862, note: 'The first Viceroy, after the revolt of 1857.' },
+      { id: 'dufferin', name: 'Lord Dufferin', start: 1884, end: 1888, note: 'Viceroy when the Indian National Congress first met, in 1885; the Viceregal Lodge at Shimla was built for him.', built: ['viceregal-lodge-shimla'] },
       { id: 'curzon', name: 'Lord Curzon', start: 1899, end: 1905, note: 'Partitioned Bengal and proposed the Victoria Memorial; restored the Taj Mahal.', built: ['victoria-memorial'] },
       { id: 'hardinge', name: 'Lord Hardinge', start: 1910, end: 1916, note: 'Moved the capital from Calcutta to Delhi in 1911; laid the stone of the Patna High Court and opened it.', built: ['patna-high-court'] },
       { id: 'mountbatten', name: 'Lord Mountbatten', start: 1947, end: 1947, note: 'The last Viceroy, who brought forward the date of independence.' },

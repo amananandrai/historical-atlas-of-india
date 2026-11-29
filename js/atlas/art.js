@@ -317,6 +317,7 @@ export const ART = [
       { name: 'Portraits of Raja Balwant Singh of Jasrota by Nainsukh', date: 'c. 1740–60', where: 'Various collections' },
       { name: 'Bhagavata Purana for Sansar Chand of Kangra', date: 'c. 1780', where: 'Various collections' },
     ],
+    dynasties: ['katoch'],
     styles: ['himalayan'],
   },
   {

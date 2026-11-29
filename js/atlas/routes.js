@@ -159,7 +159,7 @@ export const ROUTES = [
       [['to the Cape', 6.0, 58.3], ['Goa', 15.5, 73.83], ['Surat', 21.17, 72.83]],
       [['to the Cape', 6.0, 58.3], ['off Sri Lanka', 5.5, 80.5], ['off Sri Lanka', 7.0, 82.3], ['Madras', 13.08, 80.29], ['Calcutta', 22.57, 88.36]],
     ],
-    dynasties: ['east-india-company'],
+    dynasties: ['portuguese-india', 'east-india-company', 'french-india'],
   },
   {
     id: 'grand-trunk-road', name: 'Grand Trunk Road', kind: 'land', start: 1540, end: 2026,
