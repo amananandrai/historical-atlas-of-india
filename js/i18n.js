@@ -1,0 +1,55 @@
+// The atlas in English or in Hindi (हिन्दी). Hindi covers the interface, the thirteen eras and the
+// names of the monuments, dynasties, rulers and styles (js/i18n/hi.js); the rest is still in English.
+// ?lang=hi or ?lang=en in the address chooses, and the choice is remembered in the browser.
+import { UI, NAMES, MAP_WORDS, ERAS as ERAS_HI } from './i18n/hi.js';
+
+function chosen() {
+  try {
+    const asked = new URLSearchParams(location.search).get('lang');
+    if (asked === 'hi' || asked === 'en') { localStorage.setItem('atlas-lang', asked); return asked; }
+    return localStorage.getItem('atlas-lang') === 'hi' ? 'hi' : 'en';
+  } catch (e) { return 'en'; }          // a private window, or no browser at all
+}
+export const LANG = typeof location === 'undefined' ? 'en' : chosen();
+export const HI = LANG === 'hi';
+
+// The interface's words. The English is the key; {name} in it is filled in from `vars`.
+export const T = (en, vars = {}) => ((HI && UI[en]) || en).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+
+// A year as a reader expects it: "250 BCE" or "250 ई.पू.", "400 CE" or "400 ई.", "1605".
+export const yearText = (y) => (y < 0 ? `${-y} ${T('BCE')}` : y < 1000 ? `${y} ${T('CE')}` : `${y}`);
+
+// In Hindi, the names of monuments, dynasties, rulers, styles and lanes, and the eras' text, take the
+// place of the English, which is kept as `en` so that search still finds the English names.
+export function localise({ monuments, dynasties, rulers, styles, families, lanes, artKinds, eras, mapsOf }) {
+  if (!HI) return;
+  const rename = (items, names) => { for (const x of items) if (names[x.id]) { x.en = x.name; x.name = names[x.id]; } };
+  rename(monuments, NAMES.monument);
+  rename(dynasties, NAMES.dynasty);
+  rename(dynasties.flatMap((d) => d.rulers), NAMES.ruler);
+  rename(rulers, NAMES.ruler);
+  rename(styles, NAMES.style);
+  rename(families, NAMES.family);
+  rename(lanes, NAMES.lane);
+  for (const k of artKinds) k.name = T(k.name);
+  for (const e of eras) {
+    const h = ERAS_HI[e.id];
+    if (!h) continue;
+    e.en = e.name;
+    for (const f of ['name', 'short', 'span', 'powers', 'change', 'dates', 'leadNote']) if (h[f]) e[f] = h[f];
+    mapsOf(e).forEach((m, i) => {
+      if (h.maps[i]) Object.assign(m, h.maps[i]);
+      for (const k of m.key || []) k[1] = MAP_WORDS[k[1]] || k[1];
+      for (const f of m.fills || []) if (f[2]) f[2] = MAP_WORDS[f[2]] || f[2];
+    });
+  }
+}
+
+// The page's own words: elements marked data-t have their text, and data-t-attr the attributes it
+// names, put into Hindi.
+export function localisePage(doc) {
+  if (!HI) return;
+  doc.documentElement.lang = 'hi';
+  for (const n of doc.querySelectorAll('[data-t]')) n.textContent = T(n.textContent.trim());
+  for (const n of doc.querySelectorAll('[data-t-attr]')) for (const a of n.dataset.tAttr.split(' ')) n.setAttribute(a, T(n.getAttribute(a)));
+}

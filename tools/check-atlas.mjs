@@ -11,6 +11,7 @@ import { TRAVELLERS, ROUTES } from '../js/atlas/routes.js';
 import { TOURS } from '../js/atlas/tours.js';
 import { SOURCES } from '../js/atlas/sources.js';
 import { MONUMENTS } from '../js/monuments.js';
+import { UI, NAMES, MAP_WORDS, ERAS as ERAS_HI } from '../js/i18n/hi.js';
 
 const problems = [];
 const bad = (msg) => problems.push(msg);
@@ -138,6 +139,40 @@ for (const e of ERAS) for (const m of e.maps || (e.map ? [e.map] : [])) {
   if (m.units && !TMAP.unitSets.includes(m.units)) bad(`era ${e.id}: no provinces and states of ${m.units}`);
   if (m.plate && !TMAP.plateSets.includes(m.plate)) bad(`era ${e.id}: no plate ${m.plate}`);
 }
+
+// The Hindi covers every name and era, and every word of the interface that the page asks for; and
+// nothing in it is left over.
+const hindiNames = (what, items, names) => {
+  const ids = new Set(items.map((x) => x.id));
+  for (const id of ids) if (!names[id]) bad(`hindi: no name for the ${what} ${id}`);
+  for (const id of Object.keys(names)) if (!ids.has(id)) bad(`hindi: a name for an unknown ${what} ${id}`);
+};
+hindiNames('monument', MONUMENTS, NAMES.monument);
+hindiNames('dynasty', DYNASTIES, NAMES.dynasty);
+hindiNames('ruler', DYNASTIES.flatMap((d) => d.rulers), NAMES.ruler);
+hindiNames('style', STYLES, NAMES.style);
+hindiNames('family', FAMILIES, NAMES.family);
+hindiNames('lane', LANES, NAMES.lane);
+for (const e of ERAS) {
+  const h = ERAS_HI[e.id], maps = e.maps || (e.map ? [e.map] : []);
+  if (!h) { bad(`hindi: no era ${e.id}`); continue; }
+  for (const f of ['name', 'short', 'span', 'powers', 'change']) if (!h[f]) bad(`hindi: era ${e.id} has no ${f}`);
+  if (h.dates.length !== e.dates.length) bad(`hindi: era ${e.id} has ${h.dates.length} dates, not ${e.dates.length}`);
+  if (!!h.leadNote !== !!e.leadNote) bad(`hindi: era ${e.id}'s note on its monument`);
+  if (h.maps.length !== maps.length) bad(`hindi: era ${e.id} has ${h.maps.length} maps, not ${maps.length}`);
+  h.maps.forEach((m, i) => { if (!m.title || !m.certainty) bad(`hindi: era ${e.id} map ${i + 1} lacks its title or note`); });
+  for (const m of maps) for (const w of [...(m.key || []).map(([, k]) => k), ...(m.fills || []).map(([, , n]) => n).filter(Boolean)]) if (!MAP_WORDS[w]) bad(`hindi: no map word for “${w}”`);
+}
+const words = new Set(ART_KINDS.map((k) => k.name));
+const unescape = (s) => s.replace(/\\'/g, "'").replace(/&amp;/g, '&');
+for (const f of ['../js/timeline.js', '../js/atlas/search.js', '../js/i18n.js']) {
+  for (const m of readFileSync(new URL(f, import.meta.url), 'utf8').matchAll(/\bT\(\s*'((?:[^'\\]|\\.)*)'/g)) words.add(unescape(m[1]));
+}
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+for (const m of html.matchAll(/<[^>]*\sdata-t(?=[\s>])[^>]*>([^<]*)</g)) words.add(unescape(m[1].trim()));
+for (const m of html.matchAll(/<[^>]*data-t-attr="([^"]+)"[^>]*>/g)) for (const a of m[1].split(' ')) { const v = m[0].match(new RegExp(`\\s${a}="([^"]*)"`)); if (v) words.add(unescape(v[1])); }
+for (const w of words) if (!(w in UI)) bad(`hindi: no interface word for “${w}”`);
+for (const w of Object.keys(UI)) if (!words.has(w)) bad(`hindi: the interface word “${w}” is not used`);
 
 const rulers = DYNASTIES.reduce((n, d) => n + d.rulers.length, 0);
 console.log(`${DYNASTIES.length} dynasties, ${rulers} rulers, ${STYLES.length} styles, ${TERMS.length} terms, ${BATTLES.length} battles, ${ART.length} schools of art, ${TRAVELLERS.length} travellers, ${ROUTES.length} trade routes, ${TOURS.length} tours, ${sourceCount} sources, ${mapCount} era maps`);

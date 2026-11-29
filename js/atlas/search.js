@@ -7,10 +7,12 @@ import { BATTLES } from './battles.js';
 import { ART } from './art.js';
 import { TRAVELLERS, ROUTES } from './routes.js';
 import { TOURS } from './tours.js';
+import { T } from '../i18n.js';
 
 // Lower case, without accents or punctuation, so "Rajendra" finds "Rājendra" and "Asoka" finds "Ashoka".
-export const fold = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-  .replace(/[’'`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// Devanagari is kept, without the nukta and with candrabindu as anusvara, so "कुतुब" finds "क़ुतुब".
+export const fold = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f\u093c]/g, '').replace(/\u0901/g, '\u0902').toLowerCase()
+  .replace(/[’'`]/g, '').replace(/[^a-z0-9\u0900-\u097f]+/g, ' ').trim();
 // Common alternative spellings of Indian names.
 const variants = (s) => [s, s.replace(/sh/g, 's'), s.replace(/ph/g, 'p'), s.replace(/aa/g, 'a'), s.replace(/w/g, 'v')];
 
@@ -20,37 +22,39 @@ export function buildIndex({ monuments, eras, formatYear, spanText }) {
     const keys = [...new Set(variants(fold(`${label} ${extra}`)))];
     items.push({ kind, label, detail, href, keys, name: fold(label) });
   };
-  for (const d of DYNASTIES) add('Dynasty', d.name, spanText(d.start, d.end, d.c), `#dynasty/${d.id}`);
-  for (const r of RULERS) add('Ruler', r.name, `${r.dynasty.name}, ${spanText(r.start, r.end, r.c)}`, `#ruler/${r.id}`);
+  for (const d of DYNASTIES) add(T('Dynasty'), d.name, spanText(d.start, d.end, d.c), `#dynasty/${d.id}`, d.en);
+  for (const r of RULERS) add(T('Ruler'), r.name, `${r.dynasty.name}, ${spanText(r.start, r.end, r.c)}`, `#ruler/${r.id}`, r.en);
   const capitals = new Map();
   for (const d of DYNASTIES) for (const [name] of d.capitals) {
     if (!capitals.has(name)) capitals.set(name, []);
     capitals.get(name).push(d);
   }
   for (const [name, ds] of capitals) {
-    add('Capital', name, `of the ${ds.map((d) => d.name).join(', ')}`, `#dynasty/${ds[0].id}`);
+    add(T('Capital'), name, T('of the {list}', { list: ds.map((d) => d.name).join(', ') }), `#dynasty/${ds[0].id}`);
   }
-  for (const s of STYLES) add('Style', s.name, `${spanText(s.start, s.end)} · ${s.region}`, `#style/${s.id}`, FAMILIES.find((f) => f.id === s.family).name);
-  for (const f of FAMILIES) add('Styles', f.name, STYLES.filter((s) => s.family === f.id).map((s) => s.name).join(', '), '#styles');
-  for (const t of TERMS) add('Glossary', t.name, t.def, `#term/${t.id}`);
-  for (const b of BATTLES) add('Battle', b.name, `${b.c ? 'c. ' : ''}${formatYear(b.year)} · ${b.sides}`, `#battle/${b.id}`);
+  for (const s of STYLES) add(T('Style'), s.name, `${spanText(s.start, s.end)} · ${s.region}`, `#style/${s.id}`, `${FAMILIES.find((f) => f.id === s.family).name} ${s.en || ''}`);
+  for (const f of FAMILIES) add(T('Styles'), f.name, STYLES.filter((s) => s.family === f.id).map((s) => s.name).join(', '), '#styles');
+  for (const t of TERMS) add(T('Glossary'), t.name, t.def, `#term/${t.id}`);
+  for (const b of BATTLES) add(T('Battle'), b.name, `${b.c ? T('c. ') : ''}${formatYear(b.year)} · ${b.sides}`, `#battle/${b.id}`);
   for (const a of ART) {
-    add('Art', a.name, `${a.kind === 'sculpture' ? 'Sculpture' : 'Painting'}, ${spanText(a.start, a.end, a.c)} · ${a.region}`, `#art/${a.id}`, `${a.kind} ${a.centres.map(([n]) => n).join(' ')}`);
-    for (const w of a.works) add('Artwork', w.name, `${a.name} · ${w.date} · ${w.where}`, `#art/${a.id}`);
+    add(T('Art'), a.name, `${a.kind === 'sculpture' ? T('Sculpture') : T('Painting')}, ${spanText(a.start, a.end, a.c)} · ${a.region}`, `#art/${a.id}`, `${a.kind} ${a.centres.map(([n]) => n).join(' ')}`);
+    for (const w of a.works) add(T('Artwork'), w.name, `${a.name} · ${w.date} · ${w.where}`, `#art/${a.id}`);
   }
-  add('Art', 'Sculpture and painting', `${ART.length} schools of Indian art`, '#art', 'art painting sculpture bronze');
-  for (const t of TRAVELLERS) add('Traveller', t.name, `${t.from}, in India ${spanText(t.start, t.end, t.c)}`, `#traveller/${t.id}`, `${t.account} ${t.stops.map(([n]) => n).join(' ')}`);
-  for (const r of ROUTES) add('Trade route', r.name, `${r.kind === 'sea' ? 'By sea' : 'By land'}, ${spanText(r.start, r.end, r.c)}`, `#route/${r.id}`, `trade ${r.goods} ${r.paths.flat().map(([n]) => n).join(' ')}`);
-  for (const t of TOURS) add('Tour', t.name, t.summary, `#tour/${t.id}/1`, 'tour');
-  add('Tours', 'Tours and journeys', 'Guided tours, travellers and trade routes', '#tours', 'tour travellers trade routes');
-  for (const m of monuments) add('Monument', m.name, `${m.place} · ${m.built}`, `#monument/${m.id}`, m.place);
-  for (const e of eras) add('Era', e.name, e.span, `#${Math.min(e.end, e.start + Math.round((e.end - e.start) * 0.6))}`, e.short);
+  add(T('Art'), T('Sculpture and painting'), T('{n} schools of Indian art', { n: ART.length }), '#art', 'art painting sculpture bronze');
+  for (const t of TRAVELLERS) add(T('Traveller'), t.name, `${t.from}, ${T('in India {span}', { span: spanText(t.start, t.end, t.c) })}`, `#traveller/${t.id}`, `${t.account} ${t.stops.map(([n]) => n).join(' ')}`);
+  for (const r of ROUTES) add(T('Trade route'), r.name, `${r.kind === 'sea' ? T('By sea') : T('By land')}, ${spanText(r.start, r.end, r.c)}`, `#route/${r.id}`, `trade ${r.goods} ${r.paths.flat().map(([n]) => n).join(' ')}`);
+  for (const t of TOURS) add(T('Tour'), t.name, t.summary, `#tour/${t.id}/1`, 'tour');
+  add(T('Tours'), T('Tours and journeys'), T('Guided tours, travellers and trade routes'), '#tours', 'tour travellers trade routes');
+  for (const m of monuments) add(T('Monument'), m.name, `${m.place} · ${m.built}`, `#monument/${m.id}`, `${m.place} ${m.en || ''}`);
+  for (const e of eras) add(T('Era'), e.name, e.span, `#${Math.min(e.end, e.start + Math.round((e.end - e.start) * 0.6))}`, `${e.short} ${e.en || ''}`);
   return items;
 }
 
 // A year typed as a number, with BCE/BC/CE/AD or a minus sign.
 export function parseYear(q) {
-  const raw = String(q).trim();
+  // Hindi years too: Devanagari digits, and ई.पू. (BCE) or ई. (CE) after the number.
+  const raw = String(q).trim().replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x966))
+    .replace(/ईसा\s*पूर्व|ई\.?\s*पू\.?/g, ' bce').replace(/ईस्वी|ई\./g, ' ce');
   if (/^-\d{1,4}$/.test(raw)) return parseInt(raw, 10);
   const m = fold(raw).match(/^(\d{1,4})\s*(bce|bc|ce|ad)?$/);
   if (!m) return null;

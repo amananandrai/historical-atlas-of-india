@@ -379,3 +379,12 @@
   .tl-stage.comparing .tl-legend { bottom: calc(50% + 10px); }
   .tl-stage.comparing .tl-year { font-size: 22px; }
 }
+
+/* ---------- Hindi ---------- */
+/* Letter-spacing breaks Devanagari's headline, and capitals do not apply, so the small headings
+   are set plainly and a little larger. The map's names, still English, keep their spacing. */
+:root:lang(hi) .tl-card .eyebrow, :root:lang(hi) .tl-card h3, :root:lang(hi) .tl-legend summary,
+:root:lang(hi) .ruling .lane-tag, :root:lang(hi) .q-kind, :root:lang(hi) .tl-chart .lane { letter-spacing: 0; }
+:root:lang(hi) .tl-card h3 { font-size: 13.5px; }
+:root:lang(hi) .tl-card .eyebrow { font-size: 13px; }
+.en-only { font-size: 12.5px; }
