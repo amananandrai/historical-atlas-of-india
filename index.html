@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="A historical atlas of India: a map of the subcontinent from the Indus cities to the Republic, with the borders, history and monuments of each era.">
-<title>Historical Atlas of India</title>
+<meta name="description" data-t-attr="content" content="A historical atlas of India: a map of the subcontinent from the Indus cities to the Republic, with the borders, history and monuments of each era.">
+<title data-t>Historical Atlas of India</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Rozha+One&display=swap">
@@ -20,65 +20,73 @@
 <div class="tl">
   <header class="tl-head">
     <div>
-      <h1>Historical Atlas of India</h1>
-      <p class="hi" lang="hi">भारत का ऐतिहासिक एटलस</p>
+      <h1 id="atlas-title">Historical Atlas of India</h1>
+      <p class="hi" id="atlas-subtitle" lang="hi">भारत का ऐतिहासिक एटलस</p>
     </div>
     <div class="search" role="search">
-      <label class="visually-hidden" for="q">Search the atlas</label>
-      <input id="q" type="search" placeholder="Search rulers, places, styles, years…" autocomplete="off" spellcheck="false"
+      <label class="visually-hidden" for="q" data-t>Search the atlas</label>
+      <input id="q" type="search" data-t-attr="placeholder" placeholder="Search rulers, places, styles, years…" autocomplete="off" spellcheck="false"
         role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
-      <ul id="q-list" class="q-list" role="listbox" aria-label="Results" hidden></ul>
+      <ul id="q-list" class="q-list" role="listbox" aria-label="Results" data-t-attr="aria-label" hidden></ul>
     </div>
-    <nav class="tl-nav" aria-label="Atlas">
-      <button class="btn" id="nav-chart" type="button" aria-pressed="false" aria-controls="tl-chart">Dynasties</button>
-      <a class="btn" href="#styles">Styles</a>
-      <a class="btn" href="#glossary">Glossary</a>
-      <a class="btn" href="#art">Art</a>
-      <a class="btn" href="#tours">Tours</a>
-      <a class="btn" href="#sources">Sources</a>
-      <a class="btn btn-3d" href="https://monuments-of-india-nu.vercel.app">Monuments in 3D</a>
+    <nav class="tl-nav" aria-label="Atlas" data-t-attr="aria-label">
+      <button class="btn" id="nav-chart" type="button" aria-pressed="false" aria-controls="tl-chart" data-t>Dynasties</button>
+      <a class="btn" href="#styles" data-t>Styles</a>
+      <a class="btn" href="#glossary" data-t>Glossary</a>
+      <a class="btn" href="#art" data-t>Art</a>
+      <a class="btn" href="#tours" data-t>Tours</a>
+      <a class="btn" href="#compare" data-t>Compare</a>
+      <a class="btn" href="#sources" data-t>Sources</a>
+      <a class="btn btn-3d" href="https://monuments-of-india-nu.vercel.app" data-t>Monuments in 3D</a>
+      <a class="btn btn-lang" id="nav-lang" href="?lang=hi" lang="hi" hreflang="hi" aria-label="हिन्दी में पढ़ें">हिन्दी</a>
     </nav>
   </header>
 
   <main class="tl-stage">
-    <svg id="tl-map" class="tl-map" role="group" aria-label="Map of the Indian subcontinent for the chosen year" preserveAspectRatio="xMidYMid meet"></svg>
+    <svg id="tl-map" class="tl-map" role="group" aria-label="Map of the Indian subcontinent for the chosen year" data-t-attr="aria-label" preserveAspectRatio="xMidYMid meet"></svg>
     <div class="tl-now" aria-live="polite">
       <p class="tl-year" id="tl-year"></p>
       <p class="tl-era" id="tl-era"></p>
       <p class="tl-standing" id="tl-standing"></p>
     </div>
-    <ul class="tl-key" id="tl-key" aria-label="Map key" hidden></ul>
+    <svg id="tl-map-b" class="tl-map tl-map-b" role="group" aria-label="Map of the year compared" data-t-attr="aria-label" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="tl-now tl-now-b" aria-live="polite">
+      <p class="tl-year" id="tl-year-b"></p>
+      <p class="tl-era" id="tl-era-b"></p>
+      <p class="tl-standing" id="tl-standing-b"></p>
+    </div>
+    <ul class="tl-key" id="tl-key" aria-label="Map key" data-t-attr="aria-label" hidden></ul>
     <details class="tl-legend" id="tl-layers" open>
-      <summary>Map layers</summary>
-      <label><input type="checkbox" data-layer="borders" checked> Borders and names</label>
-      <label><input type="checkbox" data-layer="monuments" checked> Monuments</label>
+      <summary data-t>Map layers</summary>
+      <label><input type="checkbox" data-layer="borders" checked> <span data-t>Borders and names</span></label>
+      <label><input type="checkbox" data-layer="monuments" checked> <span data-t>Monuments</span></label>
       <ul class="types">
-        <li><span class="dot t-sacred"></span>Temples &amp; shrines</li>
-        <li><span class="dot t-fort"></span>Forts &amp; palaces</li>
-        <li><span class="dot t-memorial"></span>Tombs &amp; memorials</li>
-        <li><span class="dot t-civic"></span>Civic &amp; engineering</li>
+        <li><span class="dot t-sacred"></span><span data-t>Temples &amp; shrines</span></li>
+        <li><span class="dot t-fort"></span><span data-t>Forts &amp; palaces</span></li>
+        <li><span class="dot t-memorial"></span><span data-t>Tombs &amp; memorials</span></li>
+        <li><span class="dot t-civic"></span><span data-t>Civic &amp; engineering</span></li>
       </ul>
       <p class="filter" id="tl-filter" hidden></p>
-      <label><input type="checkbox" data-layer="capitals"> <span class="sym-capital"></span>Capitals</label>
-      <label><input type="checkbox" data-layer="battles" checked> <span class="sym-battle"></span>Battles</label>
-      <label><input type="checkbox" data-layer="art"> <span class="sym-art"></span>Art</label>
+      <label><input type="checkbox" data-layer="capitals"> <span class="sym-capital"></span><span data-t>Capitals</span></label>
+      <label><input type="checkbox" data-layer="battles" checked> <span class="sym-battle"></span><span data-t>Battles</span></label>
+      <label><input type="checkbox" data-layer="art"> <span class="sym-art"></span><span data-t>Art</span></label>
       <ul class="types">
-        <li><span class="sym-art"></span>Sculpture</li>
-        <li><span class="sym-art open"></span>Painting</li>
+        <li><span class="sym-art"></span><span data-t>Sculpture</span></li>
+        <li><span class="sym-art open"></span><span data-t>Painting</span></li>
       </ul>
-      <label><input type="checkbox" data-layer="travellers"> <span class="sym-journey"></span>Travellers</label>
-      <label><input type="checkbox" data-layer="trade"> <span class="sym-route"></span>Trade routes</label>
+      <label><input type="checkbox" data-layer="travellers"> <span class="sym-journey"></span><span data-t>Travellers</span></label>
+      <label><input type="checkbox" data-layer="trade"> <span class="sym-route"></span><span data-t>Trade routes</span></label>
       <ul class="types">
-        <li><span class="sym-route"></span>By land</li>
-        <li><span class="sym-route sea"></span>By sea</li>
+        <li><span class="sym-route"></span><span data-t>By land</span></li>
+        <li><span class="sym-route sea"></span><span data-t>By sea</span></li>
       </ul>
-      <p class="today-note"><span class="swatch-today"></span>India’s boundary today</p>
+      <p class="today-note"><span class="swatch-today"></span><span data-t>India’s boundary today</span></p>
     </details>
     <div class="maptip" id="tl-tip" role="tooltip" hidden></div>
   </main>
 
-  <section class="tl-chart" id="tl-chart" aria-label="Dynasties of the era" hidden>
-    <svg id="chart-svg" role="group" aria-label="Dynasties by region over time"></svg>
+  <section class="tl-chart" id="tl-chart" aria-label="Dynasties of the era" data-t-attr="aria-label" hidden>
+    <svg id="chart-svg" role="group" aria-label="Dynasties by region over time" data-t-attr="aria-label"></svg>
   </section>
 
   <aside class="tl-card" id="tl-card" aria-live="polite">
@@ -87,33 +95,33 @@
     <p class="eyebrow" id="c-count"></p>
     <h2 id="c-name"></h2>
     <p class="span" id="c-span"></p>
-    <h3>Who held power</h3>
+    <h3 data-t>Who held power</h3>
     <p id="c-powers"></p>
-    <h3>What changed on the map</h3>
+    <h3 data-t>What changed on the map</h3>
     <p id="c-change"></p>
-    <h3>Key dates</h3>
+    <h3 data-t>Key dates</h3>
     <ul class="dates" id="c-dates"></ul>
     <div id="c-ruling-wrap">
       <h3 id="c-ruling-title"></h3>
       <ul class="ruling" id="c-ruling"></ul>
     </div>
     <p class="mapnote" id="c-map"></p>
-    <h3>Monument of the era</h3>
+    <h3 data-t>Monument of the era</h3>
     <div id="c-lead"></div>
     <div id="c-built-wrap">
       <h3 id="c-built-title"></h3>
       <ul class="built" id="c-built"></ul>
     </div>
     <div id="c-battles-wrap">
-      <h3>Battles of the era</h3>
+      <h3 data-t>Battles of the era</h3>
       <ul class="built" id="c-battles"></ul>
     </div>
     <div id="c-journeys-wrap">
-      <h3>Travellers and trade</h3>
+      <h3 data-t>Travellers and trade</h3>
       <ul class="built" id="c-journeys"></ul>
     </div>
     <div id="c-art-wrap">
-      <h3>Art of the era</h3>
+      <h3 data-t>Art of the era</h3>
       <ul class="built" id="c-art"></ul>
     </div>
     </div>
@@ -121,13 +129,13 @@
 
   <footer class="tl-bar">
     <div class="tl-controls">
-      <button class="btn" id="tl-prev" type="button" aria-label="Previous era">←</button>
-      <button class="btn" id="tl-play" type="button" aria-pressed="false"><span class="tl-label">Play</span></button>
-      <button class="btn" id="tl-next" type="button" aria-label="Next era">→</button>
+      <button class="btn" id="tl-prev" type="button" aria-label="Previous era" data-t-attr="aria-label">←</button>
+      <button class="btn" id="tl-play" type="button" aria-pressed="false"><span class="tl-label" data-t>Play</span></button>
+      <button class="btn" id="tl-next" type="button" aria-label="Next era" data-t-attr="aria-label">→</button>
     </div>
     <div class="tl-track">
-      <input id="tl-range" type="range" min="0" max="1300" step="1" value="0" aria-label="Year">
-      <div class="tl-bands" id="tl-bands" aria-label="Eras"></div>
+      <input id="tl-range" type="range" min="0" max="1300" step="1" value="0" aria-label="Year" data-t-attr="aria-label">
+      <div class="tl-bands" id="tl-bands" aria-label="Eras" data-t-attr="aria-label"></div>
     </div>
   </footer>
 </div>

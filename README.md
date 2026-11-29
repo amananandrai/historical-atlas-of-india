@@ -45,7 +45,9 @@ Every monument pin opens that monument's 3D model on the
 - **Sculpture and painting:** 26 schools of Indian art, from the Harappan seals, Gandhara and Mathura to
   Chola bronzes, Mughal, Rajasthani and Pahari painting, the Bengal School and the Progressive Artists
   of 1947. Each has its centres, what to look for, some of its best-known works and where they are
-  now, and links to its patrons, the architecture of the same world and its monuments. The **art
+  now, and links to its patrons, the architecture of the same world and its monuments. Twenty schools
+  show a picture of a work, each from the open-access collection of the Cleveland Museum of Art (CC0)
+  or the Metropolitan Museum of Art (public domain) and linked to the museum's record. The **art
   layer** marks the centres at work in the chosen year.
 - **Travellers and trade:** 11 travellers' journeys, from Megasthenes, Faxian and Xuanzang to Ibn
   Battuta, Roe and Bernier, each through the places they wrote about; and 8 trade routes by land and
@@ -54,18 +56,26 @@ Every monument pin opens that monument's 3D model on the
   ringing the monuments they visit: cities, caves and pillars; the first empire; pilgrims' India;
   houses of many faiths; the temple builders of the south; the kingdoms of the North-East; the
   Mughals to the Company; and the cities of the Raj.
+- **Compare two years** (`#compare/1605/1805`): two maps side by side, the slider moving the first,
+  and a card of what changed between them: the dynasties gone, new and lasting, and the monuments
+  built and battles fought in between.
 - **Map layers** to switch on and off: borders, monuments, capitals, 30 battles, the schools of art,
   travellers and trade routes.
 - **Search** across rulers, dynasties, capitals, styles, glossary terms, battles, schools of art and
   their works, travellers, trade routes, tours, monuments, eras and
   years (`1605`, `250 BCE`); press `/` to start typing.
+- **In Hindi** (हिन्दी, the button in the header, or `?lang=hi`): the interface, the thirteen eras with
+  their maps' notes, and the names of the monuments, dynasties, rulers and styles. Rulers' notes, styles,
+  art, battles, tours and the sources are still in English, and their cards say so. Search finds names in
+  either script, and years such as `250 ई.पू.`. The Hindi is all in `js/i18n/hi.js`, for a Hindi reader to
+  review.
 - **A sources page** (`#sources`) listing every map, inscription and history the atlas rests on, what
   each is used for and under what terms, with links to where it shows; each map's note links to it.
 - **Direct links** to everything: a year (`#1605`), a ruler (`#ruler/akbar`), a dynasty
   (`#dynasty/chola`), a style (`#style/mughal`), a battle (`#battle/plassey`), a school of art
   (`#art/pahari`), a traveller (`#traveller/xuanzang`), a trade route (`#route/silk-road`), a tour
   step (`#tour/first-empire/3`), a monument (`#monument/taj-mahal`), a glossary term (`#term/jali`),
-  and the `#styles`, `#glossary`, `#art`, `#tours`, `#sources` and `#dynasties` views.
+  two years compared (`#compare/1605/1805`), and the `#styles`, `#glossary`, `#art`, `#tours`, `#sources` and `#dynasties` views.
 
 ## How it is built
 
@@ -78,7 +88,9 @@ A static site with no build step: `index.html`, `css/` and ES modules in `js/`.
 | `js/atlas/dynasties.js`, `styles.js`, `battles.js`, `art.js` | Rulers and dynasties, architecture styles and the glossary, battles, schools of sculpture and painting |
 | `js/atlas/routes.js`, `tours.js` | Travellers and trade routes; the guided tours |
 | `js/atlas/sources.js`, `search.js` | The sources page, and the search index |
-| `js/timeline-map.js` | Generated: land, rivers, every era's borders |
+| `js/i18n.js`, `js/i18n/hi.js` | The choice of English or Hindi, and the Hindi |
+| `js/timeline-map.js` | Generated: land, rivers, India's boundary today, and which file holds each older border |
+| `data/borders/*.json` | Generated: the borders drawn for the eras before 1939, one file per date, fetched when needed |
 | `data/units/*.json` | Generated: the provinces and states of 1939, 1947 and every date of the Republic, fetched when needed |
 | `data/plates/*.json` | Generated: the snapshots traced from Joppen's plates, fetched when needed |
 | `tools/plates/` | The traced plates and the tools that fit and check them ([how](tools/plates/README.md)) |
@@ -86,7 +98,7 @@ A static site with no build step: `index.html`, `css/` and ES modules in `js/`.
 | `css/base.css`, `css/timeline.css` | The shared look (matching the monuments site) and the page layout |
 
 The generated files are made by the scripts in [`tools/`](tools/README.md); `node tools/check-atlas.mjs`
-checks the dynasties, styles, battles, schools of art, travellers, trade routes and tours (dates, places, links, and that any picture of a work is CC0 or public domain).
+checks the dynasties, styles, battles, schools of art, travellers, trade routes, tours and era maps (dates, places, links, that any picture of a work is CC0 or public domain, and that the Hindi covers everything the page asks for).
 
 ## Sources
 

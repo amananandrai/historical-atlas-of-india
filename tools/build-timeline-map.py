@@ -389,12 +389,29 @@ for snap, us in units.items():
 for k in used:          # a shape can serve several dates, so they leave the main file only now
     del shapes[k]
 
+# The borders of the older eras go to files of their own as well, data/borders/<date>.json, one per
+# snapshot, fetched the first time a map draws one of their shapes; `borderFiles` says which file holds
+# each shape. Only the outline of India today, the dashed reference on every map, stays in the main file.
+def border_file(name):
+    if name in ('india', 'pakistan', 'bangladesh'):
+        return 'modern'
+    if name in ('rigvedic', 'later-vedic'):
+        return 'vedic'
+    return name.rsplit('-', 1)[1]       # maurya-250bce -> 250bce, mughal-1605 -> 1605
+borders_dir = os.path.join(os.path.dirname(out), '..', 'data', 'borders')
+os.makedirs(borders_dir, exist_ok=True)
+border_files = {k: border_file(k) for k in shapes}
+for name in sorted(set(border_files.values())):
+    with open(os.path.join(borders_dir, f'{name}.json'), 'w') as f:
+        json.dump({'shapes': {k: v for k, v in shapes.items() if border_files[k] == name}}, f, separators=(',', ':'))
+
 data = {
     'width': round(W, 1), 'height': round(H, 1), 'lon0': LON0, 'lat1': LAT1, 'kx': round(KX, 5), 'k': K,
     'land': poly_d(land, 0.05, 0.05),
     'rivers': line_d(rivers),
     'indiaToday': shapes['india'],
-    'shapes': shapes,
+    'shapes': {},
+    'borderFiles': border_files,
     'unitSets': sorted(units),
     'plateSets': plate_sets,
 }
@@ -404,4 +421,5 @@ with open(out, 'w') as f:
             '// Historical borders: approximate, drawn by eye after the sources named in that script.\n'
             'export const TMAP = ' + json.dumps(data, separators=(',', ':')) + ';\n\n'
             'export const project = (lat, lng) => [(lng - TMAP.lon0) * TMAP.kx, (TMAP.lat1 - lat) * TMAP.k];\n')
-print('wrote', os.path.normpath(out), os.path.getsize(out), 'bytes;', {k: len(v) for k, v in shapes.items()})
+print('wrote', os.path.normpath(out), os.path.getsize(out), 'bytes; data/borders/:',
+      {n: sum(len(v) for k, v in shapes.items() if border_files[k] == n) for n in sorted(set(border_files.values()))})

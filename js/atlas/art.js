@@ -4,8 +4,9 @@
 // and `styles` link to js/atlas/dynasties.js, js/monuments.js and js/atlas/styles.js.
 //
 // A work may carry a picture (`img`, a full URL) only with `licence` 'CC0' or 'Public domain' and a
-// `credit` naming the holder; `node tools/check-atlas.mjs` refuses any other. None is set yet: each
-// picture is to be checked against its museum's open-access record before it is added.
+// `credit` naming the holder and `record`, the museum's page for the object, where its licence can be
+// checked; `node tools/check-atlas.mjs` refuses any other. The pictures are from the open-access records
+// of the Cleveland Museum of Art (CC0) and the Metropolitan Museum of Art (public domain).
 //
 // Sources: J. C. Harle, The Art and Architecture of the Indian Subcontinent (1994); Vidya Dehejia,
 // Indian Art (1997); B. N. Goswamy, The Spirit of Indian Painting (2014); and the museums' own records.
@@ -27,6 +28,7 @@ export const ART = [
       { name: '“Dancing Girl”, bronze', date: 'c. 2500 BCE', where: 'National Museum, New Delhi' },
       { name: '“Priest-King”, steatite bust', date: 'c. 2200 BCE', where: 'National Museum of Pakistan, Karachi' },
       { name: 'Pashupati seal', date: 'c. 2200 BCE', where: 'National Museum, New Delhi' },
+      { name: 'Seal with a unicorn and an inscription, steatite', date: 'c. 2000 BCE', where: 'Cleveland Museum of Art', img: 'https://openaccess-cdn.clevelandart.org/1973.161/1973.161_web.jpg', credit: 'Cleveland Museum of Art, 1973.161', licence: 'CC0', record: 'https://clevelandart.org/art/1973.161' },
     ],
     monuments: ['dholavira', 'lothal'],
     styles: ['harappan'],
@@ -41,6 +43,7 @@ export const ART = [
       { name: 'Lion Capital of Ashoka, India’s national emblem', date: 'c. 250 BCE', where: 'Sarnath Museum' },
       { name: 'Rampurva bull capital', date: 'c. 250 BCE', where: 'Rashtrapati Bhavan, New Delhi' },
       { name: 'Didarganj Yakshi, a chauri-bearer (its date is argued: Mauryan or a century or two later)', date: 'c. 3rd–1st century BCE', where: 'Bihar Museum, Patna' },
+      { name: 'Standing female deity, terracotta', date: '3rd–2nd century BCE', where: 'The Metropolitan Museum of Art, New York', img: 'https://images.metmuseum.org/CRDImages/as/web-large/DP251647.jpg', credit: 'The Metropolitan Museum of Art, 1978.539', licence: 'Public domain', record: 'https://www.metmuseum.org/art/collection/search/38431' },
     ],
     dynasties: ['maurya'],
     monuments: ['barabar-caves', 'ashokan-pillar-vaishali'],
@@ -55,6 +58,7 @@ export const ART = [
     works: [
       { name: 'Bharhut railing and gateway, with labelled jataka panels', date: 'c. 100 BCE', where: 'Indian Museum, Kolkata' },
       { name: 'The four gateways (toranas) of the Great Stupa', date: '1st century BCE – 1st century CE', where: 'In place at Sanchi' },
+      { name: 'Section of a coping rail from Bharhut, sandstone', date: 'c. 150 BCE', where: 'Cleveland Museum of Art', img: 'https://openaccess-cdn.clevelandart.org/1972.366/1972.366_web.jpg', credit: 'Cleveland Museum of Art, 1972.366', licence: 'CC0', record: 'https://clevelandart.org/art/1972.366' },
     ],
     dynasties: ['shunga', 'satavahana'],
     monuments: ['sanchi-stupa'],
@@ -70,6 +74,7 @@ export const ART = [
       { name: 'Fasting Siddhartha, from Sikri', date: '2nd–3rd century', where: 'Lahore Museum' },
       { name: 'Standing bodhisattvas and Buddhas in schist', date: '2nd–3rd century', where: 'Peshawar Museum; Indian Museum, Kolkata' },
       { name: 'Bimaran reliquary, gold set with garnets', date: '1st century', where: 'British Museum, London' },
+      { name: 'Standing Buddha, schist', date: '150–200 CE', where: 'Cleveland Museum of Art', img: 'https://openaccess-cdn.clevelandart.org/1972.43/1972.43_web.jpg', credit: 'Cleveland Museum of Art, 1972.43', licence: 'CC0', record: 'https://clevelandart.org/art/1972.43' },
     ],
     dynasties: ['indo-greek', 'kushan'],
   },
@@ -82,6 +87,7 @@ export const ART = [
     works: [
       { name: 'Headless statue of Kanishka', date: 'c. 130', where: 'Government Museum, Mathura' },
       { name: 'Seated Buddha from the Katra mound', date: '2nd century', where: 'Government Museum, Mathura' },
+      { name: 'Seated Shakyamuni Buddha, red sandstone', date: 'c. 120 CE', where: 'Cleveland Museum of Art', img: 'https://openaccess-cdn.clevelandart.org/1970.63/1970.63_web.jpg', credit: 'Cleveland Museum of Art, 1970.63', licence: 'CC0', record: 'https://clevelandart.org/art/1970.63' },
     ],
     dynasties: ['kushan'],
   },
@@ -94,6 +100,7 @@ export const ART = [
     works: [
       { name: 'Reliefs from the Great Stupa of Amaravati', date: '1st century BCE – 3rd century', where: 'Government Museum, Chennai; British Museum, London' },
       { name: 'Reliefs from the stupas of Nagarjunakonda', date: '3rd century', where: 'Nagarjunakonda Museum' },
+      { name: 'The Buddha’s past life as a woodpecker, a jataka relief in limestone, possibly from Amaravati', date: 'c. 175–225 CE', where: 'Cleveland Museum of Art', img: 'https://openaccess-cdn.clevelandart.org/1970.350/1970.350_web.jpg', credit: 'Cleveland Museum of Art, 1970.350', licence: 'CC0', record: 'https://clevelandart.org/art/1970.350' },
     ],
     dynasties: ['satavahana'],
     styles: ['stupa-cave'],
@@ -109,6 +116,7 @@ export const ART = [
       { name: 'Standing Buddha from the Jamalpur mound', date: '5th century', where: 'Government Museum, Mathura' },
       { name: 'Varaha rescuing the Earth, cave 5', date: 'c. 401', where: 'In place at Udayagiri, near Vidisha' },
       { name: 'Vishnu on the serpent Ananta, Dashavatara temple', date: 'early 6th century', where: 'In place at Deogarh' },
+      { name: 'Seated Buddha, red sandstone, from Mathura', date: '400–430 CE', where: 'Cleveland Museum of Art', img: 'https://openaccess-cdn.clevelandart.org/1973.214/1973.214_web.jpg', credit: 'Cleveland Museum of Art, 1973.214', licence: 'CC0', record: 'https://clevelandart.org/art/1973.214' },
     ],
     dynasties: ['gupta', 'vakataka'],
     monuments: ['dhamek-stupa'],
@@ -139,6 +147,7 @@ export const ART = [
       { name: 'Descent of the Ganga (Arjuna’s Penance), an open-air relief', date: '7th century', where: 'In place at Mamallapuram' },
       { name: 'Durga fighting the buffalo demon, Mahishasuramardini cave', date: '7th century', where: 'In place at Mamallapuram' },
       { name: 'Somaskanda panels, Kailasanatha temple', date: 'early 8th century', where: 'In place at Kanchipuram' },
+      { name: 'Vishnu, copper alloy', date: 'first half of the 9th century', where: 'The Metropolitan Museum of Art, New York', img: 'https://images.metmuseum.org/CRDImages/as/web-large/DP702270.jpg', credit: 'The Metropolitan Museum of Art, 2015.147', licence: 'Public domain', record: 'https://www.metmuseum.org/art/collection/search/654871' },
     ],
     dynasties: ['pallava'],
     monuments: ['pancha-rathas', 'kailasanathar-temple', 'shore-temple'],
@@ -154,6 +163,7 @@ export const ART = [
       { name: 'The Kurkihar hoard of bronzes', date: '9th–12th century', where: 'Patna Museum' },
       { name: 'Bronzes and stone images from the monastery', date: '9th–12th century', where: 'Nalanda Archaeological Museum' },
       { name: 'Palm-leaf manuscripts of the Perfection of Wisdom (Prajnaparamita)', date: '11th–12th century', where: 'Asiatic Society, Kolkata; and many collections abroad' },
+      { name: 'Akshobhya, the Buddha of the East, from Kurkihar: bronze inlaid with silver and copper', date: 'late 9th century', where: 'Cleveland Museum of Art', img: 'https://openaccess-cdn.clevelandart.org/1970.10/1970.10_web.jpg', credit: 'Cleveland Museum of Art, 1970.10', licence: 'CC0', record: 'https://clevelandart.org/art/1970.10' },
     ],
     dynasties: ['pala'],
     monuments: ['nalanda-mahavihara', 'mahabodhi-temple', 'vikramshila-mahavihara'],
@@ -168,6 +178,7 @@ export const ART = [
     works: [
       { name: 'Sculpture of the Lakshmana temple', date: '954', where: 'In place at Khajuraho' },
       { name: 'The 800-odd figures of the Kandariya Mahadeva temple', date: 'c. 1030', where: 'In place at Khajuraho' },
+      { name: 'Lovers (mithuna), sandstone', date: '11th century', where: 'Cleveland Museum of Art', img: 'https://openaccess-cdn.clevelandart.org/1982.64/1982.64_web.jpg', credit: 'Cleveland Museum of Art, 1982.64', licence: 'CC0', record: 'https://clevelandart.org/art/1982.64' },
     ],
     dynasties: ['chandela'],
     monuments: ['kandariya-mahadeva', 'parshvanath-temple-khajuraho'],
@@ -183,6 +194,7 @@ export const ART = [
       { name: 'Shiva Nataraja and other temple bronzes', date: '10th–12th century', where: 'Government Museum, Chennai; Thanjavur Art Gallery' },
       { name: 'Ardhanarishvara, Shiva as half woman', date: '11th century', where: 'Government Museum, Chennai' },
       { name: 'Wall paintings in the passage around the sanctum, Brihadeeswara', date: 'c. 1010', where: 'In place at Thanjavur' },
+      { name: 'Shiva Nataraja, bronze', date: '11th century', where: 'Cleveland Museum of Art', img: 'https://openaccess-cdn.clevelandart.org/1930.331/1930.331_web.jpg', credit: 'Cleveland Museum of Art, 1930.331', licence: 'CC0', record: 'https://clevelandart.org/art/1930.331' },
     ],
     dynasties: ['chola'],
     monuments: ['brihadeeswara-temple', 'gangaikonda-cholapuram', 'airavatesvara-temple'],
@@ -197,6 +209,7 @@ export const ART = [
     works: [
       { name: 'Mukteshvara and Rajarani temples', date: '10th–11th century', where: 'In place at Bhubaneswar' },
       { name: 'Wheels, horses and musicians of the Sun temple', date: 'c. 1250', where: 'In place at Konark; some in the National Museum, New Delhi' },
+      { name: 'Preening celestial deity, from Bhubaneswar', date: '11th–12th century', where: 'The Metropolitan Museum of Art, New York', img: 'https://images.metmuseum.org/CRDImages/as/web-large/264792.jpg', credit: 'The Metropolitan Museum of Art, 1984.494.5', licence: 'Public domain', record: 'https://www.metmuseum.org/art/collection/search/38139' },
     ],
     dynasties: ['eastern-ganga'],
     monuments: ['mukteswara-temple', 'lingaraja-temple', 'konark-sun-temple'],
@@ -211,6 +224,7 @@ export const ART = [
     works: [
       { name: 'Madanika bracket figures, Chennakeshava temple', date: '1117', where: 'In place at Belur' },
       { name: 'Friezes of the Hoysaleswara temple', date: '12th century', where: 'In place at Halebidu' },
+      { name: 'Vishnu as Keshava, by Dasoja of Balligrama, probably from Belur', date: 'early 12th century', where: 'The Metropolitan Museum of Art, New York', img: 'https://images.metmuseum.org/CRDImages/as/web-large/DT5252.jpg', credit: 'The Metropolitan Museum of Art, 18.41', licence: 'Public domain', record: 'https://www.metmuseum.org/art/collection/search/38517' },
     ],
     dynasties: ['hoysala'],
     monuments: ['hoysaleswara-temple', 'chennakesava-temple'],
@@ -241,6 +255,7 @@ export const ART = [
     look: 'Flat red and gold grounds; angular figures in three-quarter view, the farther eye jutting out beyond the face.',
     works: [
       { name: 'Kalpasutra and Kalakacharya-katha manuscripts', date: '14th–16th century', where: 'Jain bhandars of Patan; CSMVS, Mumbai' },
+      { name: 'The birth of Mahavira, a folio from a Kalpasutra', date: '15th century', where: 'The Metropolitan Museum of Art, New York', img: 'https://images.metmuseum.org/CRDImages/as/web-large/55_121_38_10_d.JPG', credit: 'The Metropolitan Museum of Art, 55.121.38.10', licence: 'Public domain', record: 'https://www.metmuseum.org/art/collection/search/74985' },
     ],
     dynasties: ['chaulukya', 'gujarat-sultanate'],
     monuments: ['dilwara-temples'],
@@ -271,6 +286,7 @@ export const ART = [
       { name: 'Akbarnama, the history of Akbar’s reign', date: 'c. 1590–95', where: 'V&A, London' },
       { name: 'Birds and animals by Ustad Mansur for Jahangir', date: 'c. 1610–25', where: 'Various collections' },
       { name: 'Padshahnama, the history of Shah Jahan', date: 'c. 1630–57', where: 'Royal Collection, Windsor' },
+      { name: 'Akbar watching the capture of wild elephants in Malwa in 1564, from an Akbarnama; by Farukh Chela, Govardhan and Dhanraj', date: 'c. 1602–3', where: 'Cleveland Museum of Art', img: 'https://openaccess-cdn.clevelandart.org/2013.309/2013.309_web.jpg', credit: 'Cleveland Museum of Art, 2013.309', licence: 'CC0', record: 'https://clevelandart.org/art/2013.309' },
     ],
     dynasties: ['mughal'],
     monuments: ['panch-mahal', 'buland-darwaza'],
@@ -285,6 +301,7 @@ export const ART = [
     works: [
       { name: 'Tarif-i Husain Shahi, in praise of Husain Nizam Shah', date: 'c. 1565', where: 'Bharata Itihasa Samshodhaka Mandala, Pune' },
       { name: 'Nujum al-Ulum, the Stars of the Sciences', date: '1570', where: 'Chester Beatty Library, Dublin' },
+      { name: 'Sultan Abdullah Qutb Shah of Golconda on horseback', date: 'c. 1635', where: 'Cleveland Museum of Art', img: 'https://openaccess-cdn.clevelandart.org/2013.287/2013.287_web.jpg', credit: 'Cleveland Museum of Art, 2013.287', licence: 'CC0', record: 'https://clevelandart.org/art/2013.287' },
     ],
     dynasties: ['deccan-sultanates'],
     monuments: ['gol-gumbaz', 'golconda-fort'],
@@ -300,6 +317,7 @@ export const ART = [
       { name: 'Ragamala by Sahibdin of Mewar', date: '1628', where: 'Various collections' },
       { name: 'The Mewar Ramayana of Jagat Singh', date: '1649–53', where: 'British Library, London; CSMVS, Mumbai' },
       { name: 'Bani Thani, by Nihal Chand of Kishangarh', date: 'c. 1750', where: 'Kishangarh royal collection' },
+      { name: 'Shri Raga, from a Ragamala of Mewar', date: 'c. 1695', where: 'Cleveland Museum of Art', img: 'https://openaccess-cdn.clevelandart.org/1931.451/1931.451_web.jpg', credit: 'Cleveland Museum of Art, 1931.451', licence: 'CC0', record: 'https://clevelandart.org/art/1931.451' },
     ],
     dynasties: ['sisodia', 'rathore', 'kachwaha'],
     monuments: ['city-palace-udaipur', 'mehrangarh-fort', 'amber-fort'],
@@ -316,6 +334,7 @@ export const ART = [
       { name: 'Gita Govinda by Manaku of Guler', date: '1730', where: 'Various collections' },
       { name: 'Portraits of Raja Balwant Singh of Jasrota by Nainsukh', date: 'c. 1740–60', where: 'Various collections' },
       { name: 'Bhagavata Purana for Sansar Chand of Kangra', date: 'c. 1780', where: 'Various collections' },
+      { name: 'Raja Sansar Chand attacking Kangra fort, on cotton cloth', date: 'after 1782', where: 'Cleveland Museum of Art', img: 'https://openaccess-cdn.clevelandart.org/2018.120/2018.120_web.jpg', credit: 'Cleveland Museum of Art, 2018.120', licence: 'CC0', record: 'https://clevelandart.org/art/2018.120' },
     ],
     dynasties: ['katoch'],
     styles: ['himalayan'],
@@ -329,6 +348,7 @@ export const ART = [
     works: [
       { name: 'The Impey album of birds and animals, by Shaikh Zain al-Din and others', date: '1777–83', where: 'Various collections' },
       { name: 'The Fraser album of Delhi people', date: '1815–19', where: 'Various collections' },
+      { name: 'Hoopoe on a citrus branch, Calcutta', date: 'c. 1800', where: 'Cleveland Museum of Art', img: 'https://openaccess-cdn.clevelandart.org/1990.67/1990.67_web.jpg', credit: 'Cleveland Museum of Art, 1990.67', licence: 'CC0', record: 'https://clevelandart.org/art/1990.67' },
     ],
     dynasties: ['east-india-company'],
   },
@@ -338,7 +358,10 @@ export const ART = [
     centres: [['Kalighat', 22.52, 88.34]],
     summary: 'Quick, cheap paintings sold to pilgrims at the Kali temple: gods, and witty scenes of the babus and their wives of new Calcutta.',
     look: 'Broad sweeping outlines in watercolour on mill paper; plain backgrounds; silver for jewellery; satire of the new city.',
-    works: [{ name: 'Kalighat paintings of gods and of city life', date: '19th century', where: 'V&A, London; Indian Museum, Kolkata' }],
+    works: [
+      { name: 'Kalighat paintings of gods and of city life', date: '19th century', where: 'V&A, London; Indian Museum, Kolkata' },
+      { name: 'Shiva carrying the corpse of Sati', date: 'c. 1865–75', where: 'The Metropolitan Museum of Art, New York', img: 'https://images.metmuseum.org/CRDImages/as/web-large/DP-43062-001.jpg', credit: 'The Metropolitan Museum of Art, 2000.313', licence: 'Public domain', record: 'https://www.metmuseum.org/art/collection/search/55034' }
+    ],
     dynasties: ['east-india-company', 'british-raj'],
   },
   {
