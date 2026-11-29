@@ -81,7 +81,7 @@ export const TOURS = [
       { year: 1750, title: 'The games of Bihu', text: 'At Rangpur, Pramatta Singha builds the Rang Ghar, a pavilion roofed like an upturned royal boat, to watch the buffalo fights of Rongali Bihu.', open: 'monument/rang-ghar' },
       { year: 1850, title: 'Bridges that grow', text: 'In the Khasi hills, villagers train the roots of rubber figs across the streams. The double-decker bridge at Nongriat has been growing for about two hundred years.', open: 'monument/living-root-bridge-nongriat' },
       { year: 1901, title: 'A palace in Agartala', text: 'Radha Kishore Manikya builds a new palace for Tripura after the earthquake of 1897, and his friend Rabindranath Tagore names it Ujjayanta.', open: 'monument/ujjayanta-palace' },
-      { year: 1944, title: 'Kohima', text: 'The Japanese advance into India is stopped at Kohima and Imphal. The war cemetery rises in terraces round the tennis court where the two lines met.', open: 'monument/kohima-war-cemetery' },
+      { year: 1944, title: 'Kohima', text: 'The Japanese advance into India is stopped at Kohima and Imphal. The war cemetery rises in terraces round the tennis court where the two lines met.', open: 'monument/kohima-war-cemetery', layers: ['battles'] },
       { year: 2006, title: 'Kangla restored', text: 'Kangla, the seat of the Meitei kings, was a British and then an army post after the war of 1891. Handed back to Manipur in 2004, it is a park again, and its two great guardian beasts, the Kangla Sha, are raised anew.', open: 'monument/kangla-fort' },
     ],
   },

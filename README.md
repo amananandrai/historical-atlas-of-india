@@ -40,8 +40,8 @@ Every monument pin opens that monument's 3D model on the
   region by region, and a **dynasty chart** shows every region's dynasties across the era.
 - **Architecture styles:** 40 styles in 10 families, from the Harappan cities, stupas and Nagara temples
   to Mughal, Gothic Revival and Indo-Saracenic, each with what to look for and its monuments; opening a style shows only its
-  monuments on the map. A **glossary** of 26 building parts is illustrated with the monuments
-  site's 3D models.
+  monuments on the map. A **glossary** of 50 building parts, 21 of them illustrated with the
+  monuments site's 3D models, gives every style its "what to look for".
 - **Sculpture and painting:** 26 schools of Indian art, from the Harappan seals, Gandhara and Mathura to
   Chola bronzes, Mughal, Rajasthani and Pahari painting, the Bengal School and the Progressive Artists
   of 1947. Each has its centres, what to look for, some of its best-known works and where they are
@@ -54,7 +54,7 @@ Every monument pin opens that monument's 3D model on the
   ringing the monuments they visit: cities, caves and pillars; the first empire; pilgrims' India;
   houses of many faiths; the temple builders of the south; the kingdoms of the North-East; the
   Mughals to the Company; and the cities of the Raj.
-- **Map layers** to switch on and off: borders, monuments, capitals, 24 battles, the schools of art,
+- **Map layers** to switch on and off: borders, monuments, capitals, 30 battles, the schools of art,
   travellers and trade routes.
 - **Search** across rulers, dynasties, capitals, styles, glossary terms, battles, schools of art and
   their works, travellers, trade routes, tours, monuments, eras and
