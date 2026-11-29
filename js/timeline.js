@@ -15,6 +15,7 @@ import { DYNASTIES, LANES, RULERS, reigningAt, capitalsAt, reignsOf, rulerAt } f
 import { FAMILIES, STYLES, TERMS, styleOf } from './atlas/styles.js';
 import { BATTLES } from './atlas/battles.js';
 import { ART, ART_KINDS, artOf, artAt } from './atlas/art.js';
+import { COINS, coinsOf } from './atlas/coins.js';
 import { TRAVELLERS, ROUTES, routesOf } from './atlas/routes.js';
 import { TOURS } from './atlas/tours.js';
 import { SOURCES, NOT_YET, ISSUES } from './atlas/sources.js';
@@ -533,6 +534,13 @@ const builtList = (ids) => {
   const ms = ids.map((id) => byId.get(id)).filter(Boolean).sort((a, b) => a.year - b.year);
   return ms.length ? `<div class="thumbs">${ms.map(thumb).join('')}</div>` : '';
 };
+// Coins as a grid of pictures, each credited and linked to its museum record; `withRuler` names the
+// ruler who struck each, for the coins page.
+const coinGrid = (coins, withRuler = false) => `<ul class="coins">${coins.map((c) => {
+  const r = c.ruler && rulerById.get(c.ruler);
+  return `<li class="coin"><figure><img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy"><figcaption><a href="${esc(c.record)}" rel="noopener" target="_blank">${esc(c.credit)}</a> · ${esc(c.licence)}</figcaption></figure>
+    <p><strong>${esc(c.name)}</strong> <span class="muted">${esc(c.date)}</span></p>${withRuler && r ? `<p><a href="#ruler/${r.id}">${esc(r.name)}</a></p>` : ''}<p>${esc(c.about)}</p></li>`;
+}).join('')}</ul>`;
 const capitalsText = (d) => d.capitals.map(([n, , , from, to]) => `${esc(n)}${from != null ? ` <span class="muted">(${esc(spanText(from, to))})</span>` : ''}`).join(', ');
 // A glossary term's picture: one of the monuments site's 3D parts, or a screenshot of a monument that shows it.
 const termPic = (t) => (t.img ? `img/parts/${t.img}.jpg` : t.view ? `img/monuments/${t.view}.webp` : '');
@@ -549,6 +557,7 @@ const CARDS = {
       ${r.title ? `<p class="ruler-title">${esc(T(r.title))}</p>` : ''}
       ${r.note ? `<p>${esc(r.note)}</p>` : `<p class="muted">${r.title ? T('Reign and title from the BharatRajya list of kings.') : T('Reign from the BharatRajya list of kings.')} <a class="src-link" href="#sources">${T('All sources →')}</a></p>`}
       ${(r.built || []).length ? `<h3>${T('Built in this reign')}</h3>${builtList(r.built)}` : ''}
+      ${coinsOf('ruler', r.id).length ? `<h3>${T('Coins of this reign')}</h3>${coinGrid(coinsOf('ruler', r.id))}` : ''}
       ${near.length ? `<h3>${esc(T('Other rulers of the {dynasty}', { dynasty: d.name }))}</h3><ul class="built">${near.map(rulerItem).join('')}</ul>
         ${near.length < d.rulers.length - 1 ? `<p><a href="#dynasty/${d.id}">${esc(T('All {n} rulers of the {dynasty} →', { n: d.rulers.length, dynasty: d.name }))}</a></p>` : ''}` : ''}`;
   },
@@ -562,6 +571,7 @@ const CARDS = {
       <h3>${d.capitals.length > 1 ? T('Capitals') : T('Capital')}</h3><p>${capitalsText(d)}</p>
       <h3>${T('Rulers')}</h3><ul class="built">${d.rulers.map(rulerItem).join('')}</ul>
       ${built.length ? `<h3>${T('Monuments of the dynasty')}</h3>${builtList(built)}` : ''}
+      ${coinsOf('dynasty', d.id).length ? `<h3>${T('Coins')}</h3>${coinGrid(coinsOf('dynasty', d.id))}<p class="muted"><a href="#coins">${T('All coins →')}</a></p>` : ''}
       ${battles.length ? `<h3>${T('Battles')}</h3><ul class="built">${battles.map((b) => `<li><a href="#battle/${b.id}">${esc(b.name)}</a> <span>${esc(formatYear(b.year))}</span></li>`).join('')}</ul>` : ''}
       ${artOf('dynasties', d.id).length ? `<h3>${esc(T('Art under the {dynasty}', { dynasty: d.name }))}</h3>${artList(artOf('dynasties', d.id))}` : ''}
       ${journeyList(routesOf(d.id), esc(T('Travellers and trade under the {dynasty}', { dynasty: d.name })))}`;
@@ -779,12 +789,17 @@ const PAGES = {
     </section>`);
   },
   dynasties: () => page(`${pageHead('dynasty', T('Rulers'), T('Dynasties'), T('{n} dynasties and {r} rulers, region by region. Each opens on the map at its time, with its rulers, capitals, monuments and battles.', { n: DYNASTIES.length, r: RULERS.length.toLocaleString('en-IN') }))}
-    <p class="page-tools"><a class="btn" href="#chart">${icon('dynasty')}<span>${T('See them on the dynasty chart')}</span></a></p>
+    <p class="page-tools"><a class="btn" href="#chart">${icon('dynasty')}<span>${T('See them on the dynasty chart')}</span></a> <a class="btn" href="#coins">${icon('coin')}<span>${T('Coins of the dynasties')}</span></a></p>
     ${LANES.map((lane) => {
       const ds = DYNASTIES.filter((d) => d.lane === lane.id).sort((p, q) => p.start - q.start);
       return ds.length ? `<section class="page-block"><h2>${esc(lane.name)}</h2>${lane.note ? `<p class="muted">${esc(lane.note)}</p>` : ''}
         <div class="cards">${ds.map((d) => `<a class="card" href="#dynasty/${d.id}"><strong>${esc(d.name)}</strong><span class="span">${esc(spanText(d.start, d.end, d.c))}</span><span>${d.capitals.length ? esc(d.capitals.map(([n]) => n).slice(0, 3).join(', ')) : ''}</span><em>${d.rulers.length === 1 ? T('1 ruler') : T('{n} rulers', { n: d.rulers.length })}</em></a>`).join('')}</div></section>` : '';
     }).join('')}`),
+  coins: () => {
+    const ds = DYNASTIES.filter((d) => coinsOf('dynasty', d.id).length).sort((p, q) => p.start - q.start);
+    return page(`${pageHead('coin', T('Rulers'), T('Coins of the dynasties'), T('{n} coins of {d} dynasties, from Mauryan punch-marked silver to Jahangir’s zodiac coins. Every picture is from the open-access collection of the Cleveland Museum of Art or the Metropolitan Museum of Art, and links to the museum’s record.', { n: COINS.length, d: ds.length }))}${enOnly()}
+    ${ds.map((d) => `<section class="page-block"><h2><a href="#dynasty/${d.id}">${esc(d.name)}</a> <span class="muted">${esc(spanText(d.start, d.end, d.c))}</span></h2>${coinGrid(coinsOf('dynasty', d.id), true)}</section>`).join('')}`);
+  },
   styles: () => page(`${pageHead('styles', T('Architecture'), T('Styles'), T('Every monument on the map belongs to one style. A style opens with what to look for and its monuments, and the map then shows only those. See also the {glossary} of building parts.', { glossary: `<a href="#glossary">${T('glossary')}</a>` }))}
     ${FAMILIES.map((f) => `<section class="page-block"><h2>${esc(f.name)}</h2><div class="cards pics">${STYLES.filter((s) => s.family === f.id).map((s) => `<a class="card pic" href="#style/${s.id}">${s.monuments[0] ? `<img src="img/monuments/${s.monuments[0]}.webp" alt="" width="800" height="450" loading="lazy">` : ''}<strong>${esc(s.name)}</strong><span class="span">${esc(spanText(s.start, s.end))}</span><span>${esc(s.region)}</span><em>${s.monuments.length === 1 ? T('1 monument') : T('{n} monuments', { n: s.monuments.length })}</em></a>`).join('')}</div></section>`).join('')}`),
   monuments: () => {
@@ -820,7 +835,7 @@ const PAGES = {
     <section class="page-block"><h2>${T('Found a mistake?')}</h2><p>${T('Tell us in the atlas’s {tracker}, with the source that says otherwise.', { tracker: `<a href="${ISSUES}" rel="noopener" target="_blank">${T('issue tracker')}</a>` })}</p></section>`),
 };
 // Each page's name, for the window's title.
-const PAGE_TITLES = { dynasties: 'Dynasties', styles: 'Styles', monuments: 'Monuments', battles: 'Battles', art: 'Art', tours: 'Tours', glossary: 'Glossary', sources: 'Sources' };
+const PAGE_TITLES = { dynasties: 'Dynasties', coins: 'Coins of the dynasties', styles: 'Styles', monuments: 'Monuments', battles: 'Battles', art: 'Art', tours: 'Tours', glossary: 'Glossary', sources: 'Sources' };
 // Which section of the menu an address on the map belongs to.
 const SECTION_OF = { ruler: 'dynasties', dynasty: 'dynasties', chart: 'dynasties', style: 'styles', monument: 'monuments', battle: 'battles', art: 'art', tour: 'tours', traveller: 'tours', route: 'tours' };
 
@@ -838,8 +853,8 @@ function openPage(name) {
   stop();
   endCompare();
   pageEl.innerHTML = PAGES[name]();
-  // The glossary sits under Styles in the menu.
-  setView(name === 'home' ? 'home' : 'page', name === 'glossary' ? 'styles' : name);
+  // The glossary sits under Styles in the menu, and the coins under Dynasties.
+  setView(name === 'home' ? 'home' : 'page', { glossary: 'styles', coins: 'dynasties' }[name] || name);
   document.title = PAGE_TITLES[name] ? `${T(PAGE_TITLES[name])} · ${baseTitle}` : baseTitle;
   pageEl.scrollTop = 0;
   scrollTo(0, 0);

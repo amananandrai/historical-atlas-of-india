@@ -40,11 +40,15 @@ Every monument pin opens that monument's 3D model on the
   Kashmir and Ladakh (2019), and today's 28 states and 8 union territories.
 - **A pin for every monument standing by the chosen year**, with its style and the ruler it was built under:
   all 225 monuments of the monuments site, from Dholavira and Lothal to the New Pamban Bridge.
-- **Rulers and dynasties:** 129 dynasties and 1,792 rulers, from the Haryankas to the Prime Ministers
+- **Rulers and dynasties:** 129 dynasties and 1,798 rulers, from the Haryankas to the Prime Ministers
   of the Republic, each with a card (reign, capitals, the monuments built in their time, their battles).
-  165 rulers are written up with a note; the rest, with their reigns and titles, come from the
+  171 rulers are written up with a note; the rest, with their reigns and titles, come from the
   BharatRajya list of kings (`tools/import-rulers.py`). The era card lists who ruled in the chosen year,
   region by region, and a **dynasty chart** shows every region's dynasties across the era.
+- **Coins** (`#coins`): 15 coins of the Mauryas, Indo-Greeks, Kushans, Guptas and Mughals, from
+  punch-marked silver to Jahangir's zodiac coins, on their dynasties' and rulers' cards. Each picture is
+  from the open-access collection of the Cleveland Museum of Art (CC0) or the Metropolitan Museum of
+  Art (public domain) and linked to the museum's record.
 - **Architecture styles:** 40 styles in 10 families, from the Harappan cities, stupas and Nagara temples
   to Mughal, Gothic Revival and Indo-Saracenic, each with what to look for and its monuments; opening a style shows only its
   monuments on the map. A **glossary** of 50 building parts, 47 of them illustrated with the
@@ -83,7 +87,7 @@ Every monument pin opens that monument's 3D model on the
   (`#dynasty/chola`), a style (`#style/mughal`), a battle (`#battle/plassey`), a school of art
   (`#art/pahari`), a traveller (`#traveller/xuanzang`), a trade route (`#route/silk-road`), a tour
   step (`#tour/first-empire/3`), a monument (`#monument/taj-mahal`), a glossary term (`#term/jali`),
-  two years compared (`#compare/1605/1805`), the dynasty chart (`#chart`), the map (`#map`), the homepage
+  two years compared (`#compare/1605/1805`), the dynasty chart (`#chart`), the coins (`#coins`), the map (`#map`), the homepage
   (`#home`) and the section pages above.
 
 ## How it is built
@@ -94,7 +98,7 @@ A static site with no build step: `index.html`, `css/` and ES modules in `js/`.
 | --- | --- |
 | `js/timeline-data.js` | The eras: their text, dates and what each map draws |
 | `js/timeline.js` | The page: map, slider, era card, pins |
-| `js/atlas/dynasties.js`, `styles.js`, `battles.js`, `art.js` | Rulers and dynasties, architecture styles and the glossary, battles, schools of sculpture and painting |
+| `js/atlas/dynasties.js`, `styles.js`, `battles.js`, `art.js`, `coins.js` | Rulers and dynasties, architecture styles and the glossary, battles, schools of sculpture and painting, coins |
 | `js/atlas/ruler-lists.js` | Generated: the rest of each dynasty's rulers, from the BharatRajya list of kings |
 | `js/atlas/routes.js`, `tours.js` | Travellers and trade routes; the guided tours |
 | `js/atlas/sources.js`, `search.js` | The sources page, and the search index |
@@ -110,7 +114,7 @@ A static site with no build step: `index.html`, `css/` and ES modules in `js/`.
 | `css/base.css`, `css/timeline.css` | The shared look (matching the monuments site) and the page layout |
 
 The generated files are made by the scripts in [`tools/`](tools/README.md); `node tools/check-atlas.mjs`
-checks the dynasties, styles, battles, schools of art, travellers, trade routes, tours and era maps (dates, places, links, that any picture of a work is CC0 or public domain, and that the Hindi covers everything the page asks for).
+checks the dynasties, styles, battles, schools of art, travellers, trade routes, tours and era maps (dates, places, links, that any picture of a work or a coin is CC0 or public domain, and that the Hindi covers everything the page asks for).
 
 ## Sources
 

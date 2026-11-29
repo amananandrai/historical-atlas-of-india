@@ -62,7 +62,9 @@ export const DYNASTIES = [
     capitals: [['Taxila', 33.75, 72.8], ['Sagala', 32.49, 74.53]],
     summary: 'Greek kings from Bactria who ruled the Kabul valley and the Punjab and struck bilingual coins.',
     rulers: [
+      { id: 'demetrius-i', name: 'Demetrius I', start: -200, end: -180, c: true, note: 'King of Bactria whose conquests south of the Hindu Kush began the Indo-Greek kingdoms; his coins show him in an elephant-scalp helmet.' },
       { id: 'menander', name: 'Menander I', start: -165, end: -130, c: true, note: 'King Milinda of the Buddhist dialogue Milindapanha.' },
+      { id: 'eukratides-i', name: 'Eukratides I', start: -171, end: -145, c: true, note: 'A rival king of Bactria who took the Indo-Greek lands as far as Taxila; by Justin’s account his son murdered him on the way home.' },
     ],
   },
   {
@@ -81,7 +83,11 @@ export const DYNASTIES = [
     summary: 'Central Asian rulers from the Oxus to the Ganga; patrons of the Gandhara and Mathura schools of art.',
     rulers: [
       { id: 'kujula-kadphises', name: 'Kujula Kadphises', start: 30, end: 80, c: true, note: 'United the Yuezhi tribes and founded the empire.' },
+      { id: 'vima-kadphises', name: 'Vima Kadphises', start: 113, end: 127, c: true, note: 'Carried Kushan rule into the plains of India and first struck Kushan coins in gold.' },
       { id: 'kanishka', name: 'Kanishka', start: 127, end: 150, c: true, note: 'Ruled from Bactria to the Ganga; his Rabatak inscription names Saketa, Kausambi and Pataliputra. A great patron of Buddhism.' },
+      { id: 'huvishka', name: 'Huvishka', start: 150, end: 190, c: true, note: 'Kanishka’s successor, who ruled from Mathura as well as Bactria; his coins show more gods, Greek, Iranian and Indian, than any other Kushan’s.' },
+      { id: 'vasudeva-i', name: 'Vasudeva I', start: 190, end: 230, c: true, note: 'The last great Kushan, with an Indian name; nearly all his coins show Shiva with the bull Nandi.' },
+      { id: 'vasudeva-ii', name: 'Vasudeva II', start: 275, end: 300, c: true, note: 'A late Kushan king, when the empire had shrunk to Gandhara and the Punjab.' },
     ],
   },
   {

@@ -7,6 +7,7 @@ import { DYNASTIES, LANES } from '../js/atlas/dynasties.js';
 import { STYLES, FAMILIES, TERMS } from '../js/atlas/styles.js';
 import { BATTLES } from '../js/atlas/battles.js';
 import { ART, ART_KINDS } from '../js/atlas/art.js';
+import { COINS } from '../js/atlas/coins.js';
 import { TRAVELLERS, ROUTES } from '../js/atlas/routes.js';
 import { TOURS } from '../js/atlas/tours.js';
 import { SOURCES } from '../js/atlas/sources.js';
@@ -92,6 +93,18 @@ for (const a of ART) {
   for (const m of a.monuments || []) if (!monuments.has(m)) bad(`art ${a.id}: no monument ${m}`);
 }
 
+// Coins: each in a known dynasty, within its span; its ruler of that dynasty; its picture under an open
+// licence, with its museum record.
+for (const c of COINS) {
+  unique('coin', c.id);
+  const d = DYNASTIES.find((x) => x.id === c.dynasty);
+  if (!d) { bad(`coin ${c.id}: unknown dynasty ${c.dynasty}`); continue; }
+  if (!(c.year >= d.start - 30 && c.year <= d.end)) bad(`coin ${c.id}: year ${c.year} outside the ${d.id} (${d.start}–${d.end})`);
+  if (c.ruler && !d.rulers.some((r) => r.id === c.ruler)) bad(`coin ${c.id}: no ruler ${c.ruler} in the ${d.id}`);
+  if (!c.name || !c.date || !c.about || !c.where) bad(`coin ${c.id}: lacks its name, date, note or museum`);
+  if (!(OPEN.includes(c.licence) && c.credit && /^https:\/\//.test(c.img || '') && /^https:\/\//.test(c.record || ''))) bad(`coin ${c.id}: needs an https picture, a credit, its museum record and a CC0 or public-domain licence`);
+}
+
 // Travellers and trade routes: dates, places in the frame, links.
 const placesOk = (what, pts) => {
   if (pts.length < 2) bad(`${what}: fewer than two places`);
@@ -119,7 +132,7 @@ for (const g of SOURCES) for (const it of g.items) {
   sourceCount++;
   for (const [h] of it.at || []) {
     const [kind, id] = h.split('/');
-    if (id ? !(known[kind] && known[kind].has(id)) : !(/^-?\d+$/.test(kind) || ['glossary', 'styles', 'art', 'tours', 'sources', 'dynasties'].includes(kind))) bad(`source ${it.id}: bad link #${h}`);
+    if (id ? !(known[kind] && known[kind].has(id)) : !(/^-?\d+$/.test(kind) || ['glossary', 'styles', 'art', 'tours', 'sources', 'dynasties', 'coins'].includes(kind))) bad(`source ${it.id}: bad link #${h}`);
   }
 }
 
@@ -226,7 +239,7 @@ for (const w of words) if (!(w in UI)) bad(`hindi: no interface word for “${w}
 for (const w of Object.keys(UI)) if (!words.has(w)) bad(`hindi: the interface word “${w}” is not used`);
 
 const rulers = DYNASTIES.reduce((n, d) => n + d.rulers.length, 0);
-console.log(`${DYNASTIES.length} dynasties, ${rulers} rulers, ${STYLES.length} styles, ${TERMS.length} terms, ${BATTLES.length} battles, ${ART.length} schools of art, ${TRAVELLERS.length} travellers, ${ROUTES.length} trade routes, ${TOURS.length} tours, ${sourceCount} sources, ${mapCount} era maps`);
+console.log(`${DYNASTIES.length} dynasties, ${rulers} rulers, ${STYLES.length} styles, ${TERMS.length} terms, ${BATTLES.length} battles, ${ART.length} schools of art, ${COINS.length} coins, ${TRAVELLERS.length} travellers, ${ROUTES.length} trade routes, ${TOURS.length} tours, ${sourceCount} sources, ${mapCount} era maps`);
 // exitCode rather than exit(), so that a long report is not cut off when piped.
 if (problems.length) {
   console.log(problems.map((p) => `  ${p}`).join('\n'));

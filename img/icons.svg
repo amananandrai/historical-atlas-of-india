@@ -12,6 +12,14 @@
         <circle cx="21" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>
       </g>
     </symbol>
+    <!-- Coins: a struck coin, its rim and a punch-mark -->
+    <symbol id="coin" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="6" stroke-dasharray="1.6 2.2"/>
+        <path d="m12 8.6 1 2.2 2.4.3-1.8 1.6.5 2.4L12 14l-2.1 1.1.5-2.4-1.8-1.6 2.4-.3Z"/>
+      </g>
+    </symbol>
     <!-- Dynasties: a family tree -->
     <symbol id="dynasty" viewBox="0 0 24 24">
       <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">

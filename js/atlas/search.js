@@ -5,6 +5,7 @@ import { DYNASTIES, RULERS, reignsOf } from './dynasties.js';
 import { FAMILIES, STYLES, TERMS } from './styles.js';
 import { BATTLES } from './battles.js';
 import { ART } from './art.js';
+import { COINS } from './coins.js';
 import { TRAVELLERS, ROUTES } from './routes.js';
 import { TOURS } from './tours.js';
 import { T } from '../i18n.js';
@@ -25,6 +26,8 @@ export function buildIndex({ monuments, eras, formatYear, spanText }) {
   };
   for (const d of DYNASTIES) add('dynasty', T('Dynasty'), d.name, spanText(d.start, d.end, d.c), `#dynasty/${d.id}`, d.en);
   for (const r of RULERS) add('crown', T('Ruler'), r.name, `${r.dynasty.name}, ${reignsOf(r).map(([a, b]) => spanText(a, b, r.c)).join(', ')}`, `#ruler/${r.id}`, r.en);
+  const dynastyName = new Map(DYNASTIES.map((d) => [d.id, d]));
+  for (const c of COINS) { const d = dynastyName.get(c.dynasty); add('coin', T('Coin'), c.name, `${d.name}, ${c.date}`, c.ruler ? `#ruler/${c.ruler}` : `#dynasty/${c.dynasty}`, `coin ${T('Coin')} ${T('Coins')} ${d.en || ''} ${c.about}`); }
   const capitals = new Map();
   for (const d of DYNASTIES) for (const [name] of d.capitals) {
     if (!capitals.has(name)) capitals.set(name, []);
