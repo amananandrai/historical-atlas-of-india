@@ -1,88 +1,105 @@
-/* Shared look: colours (day and night), fonts, buttons, map pins and the tooltip. They match the
-   monuments site (https://monuments-of-india-nu.vercel.app), whose css/style.css they came from. */
+/* Shared look: colours (day and night), fonts, buttons, map pins and the tooltip. The look is
+   "Folio", after the pages of Mughal and Rajput manuscripts: paper and ink, lapis and vermilion, and
+   gold double rules round the frames. Eczar and Mukta are set for both Latin and Devanagari. */
 :root {
-  --bg: #eceef3;
-  --fg: #1c1f30;
-  --muted: #5a5f77;
-  --line: rgba(28, 31, 48, 0.12);
-  --panel: rgba(248, 249, 252, 0.86);
-  --glass: rgba(248, 249, 252, 0.5);
-  --active: rgba(208, 106, 18, 0.12);
-  --accent: #b8590c;
-  --sky-top: #86afd4;
-  --sky-horizon: #ebe2d3;
+  --bg: #f3ead7;
+  --fg: #2a1e14;
+  --muted: #5c4a37;
+  --line: rgba(138, 102, 46, 0.3);
+  --panel: rgba(251, 245, 232, 0.92);
+  --glass: rgba(251, 245, 232, 0.6);
+  --paper: #fbf5e8;
+  --active: rgba(30, 58, 107, 0.1);
+  --accent: #b8432b;
+  --lapis: #1e3a6b;
+  --lapis-ink: #1e3a6b;
+  --on-lapis: #f6efdf;
+  --gold: #b08a3e;
+  --ochre: #7f5319;
+  --sky-top: #9fb7cc;
+  --sky-horizon: #ebe0c8;
   --ground: #b7a684;
   --scene-mode: day;
-  --sea: #dde6ec;
-  --land: #f1e8d5;
+  --sea: #dbe1e2;
+  --land: #f7f0df;
   --land-line: rgba(122, 92, 52, 0.32);
   --outline: #8a6a45;
-  --t-sacred: #cf5f12;
-  --t-fort: #b02a5c;
-  --t-memorial: #2d6aa6;
-  --t-civic: #2c8452;
+  --t-sacred: #c4501f;
+  --t-fort: #9c2d55;
+  --t-memorial: #1e3a6b;
+  --t-civic: #3f7a3a;
   --route: #7a5a2b;
   --journey: #6d3fa0;
   --pin-ring: #ffffff;
-  --font-display: "Rozha One", "Georgia", serif;
-  --font-body: "Hind", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Eczar", "Georgia", serif;
+  --font-body: "Mukta", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #10121d;
-    --fg: #ebeaf2;
-    --muted: #a0a3ba;
-    --line: rgba(235, 234, 242, 0.12);
-    --panel: rgba(18, 20, 33, 0.8);
-    --glass: rgba(18, 20, 33, 0.5);
-    --active: rgba(242, 160, 61, 0.14);
-    --accent: #f2a03d;
-    --sky-top: #060a1a;
-    --sky-horizon: #2c2944;
-    --ground: #24242f;
+    --bg: #17130e;
+    --fg: #efe4cc;
+    --muted: #b8a88c;
+    --line: rgba(201, 164, 92, 0.24);
+    --panel: rgba(33, 27, 19, 0.92);
+    --glass: rgba(33, 27, 19, 0.6);
+    --paper: #211a12;
+    --active: rgba(169, 194, 240, 0.12);
+    --accent: #e8957a;
+    --lapis: #2f5596;
+    --lapis-ink: #a9c2f0;
+    --on-lapis: #f6efdf;
+    --gold: #c9a45c;
+    --ochre: #d8b67c;
+    --sky-top: #070a14;
+    --sky-horizon: #2e2519;
+    --ground: #2a241b;
     --scene-mode: night;
-    --sea: #0b0d17;
-    --land: #1e2132;
-    --land-line: rgba(235, 234, 242, 0.16);
-    --outline: #8d8fb2;
-    --t-sacred: #f39a4b;
+    --sea: #0e1116;
+    --land: #251e16;
+    --land-line: rgba(239, 228, 204, 0.16);
+    --outline: #a08c6a;
+    --t-sacred: #f0935e;
     --t-fort: #ec6b97;
-    --t-memorial: #66a8e6;
-    --t-civic: #55c98f;
-  --route: #d9b77a;
-  --journey: #c5a3f0;
+    --t-memorial: #8fb0e8;
+    --t-civic: #7cc58a;
     --route: #d9b77a;
     --journey: #c5a3f0;
-    --pin-ring: #10121d;
+    --pin-ring: #17130e;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #10121d;
-  --fg: #ebeaf2;
-  --muted: #a0a3ba;
-  --line: rgba(235, 234, 242, 0.12);
-  --panel: rgba(18, 20, 33, 0.8);
-  --glass: rgba(18, 20, 33, 0.5);
-  --active: rgba(242, 160, 61, 0.14);
-  --accent: #f2a03d;
-  --sky-top: #060a1a;
-  --sky-horizon: #2c2944;
-  --ground: #24242f;
+  --bg: #17130e;
+  --fg: #efe4cc;
+  --muted: #b8a88c;
+  --line: rgba(201, 164, 92, 0.24);
+  --panel: rgba(33, 27, 19, 0.92);
+  --glass: rgba(33, 27, 19, 0.6);
+  --paper: #211a12;
+  --active: rgba(169, 194, 240, 0.12);
+  --accent: #e8957a;
+  --lapis: #2f5596;
+  --lapis-ink: #a9c2f0;
+  --on-lapis: #f6efdf;
+  --gold: #c9a45c;
+  --ochre: #d8b67c;
+  --sky-top: #070a14;
+  --sky-horizon: #2e2519;
+  --ground: #2a241b;
   --scene-mode: night;
-  --sea: #0b0d17;
-  --land: #1e2132;
-  --land-line: rgba(235, 234, 242, 0.16);
-  --outline: #8d8fb2;
-  --t-sacred: #f39a4b;
+  --sea: #0e1116;
+  --land: #251e16;
+  --land-line: rgba(239, 228, 204, 0.16);
+  --outline: #a08c6a;
+  --t-sacred: #f0935e;
   --t-fort: #ec6b97;
-  --t-memorial: #66a8e6;
-  --t-civic: #55c98f;
-  --pin-ring: #10121d;
+  --t-memorial: #8fb0e8;
+  --t-civic: #7cc58a;
+  --route: #d9b77a;
+  --journey: #c5a3f0;
+  --pin-ring: #17130e;
   color-scheme: dark;
 }
-
-[hidden] { display: none !important; }
 
 [hidden] { display: none !important; }
 html, body { height: 100%; }
@@ -98,25 +115,32 @@ body {
 }
 
 .btn {
-  height: 36px;
-  min-width: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
   background: var(--panel);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: var(--fg);
-  font: 500 13px/1 var(--font-body);
+  font: 500 14px/1 var(--font-body);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
 }
-.btn:hover { border-color: var(--accent); }
-.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.btn[aria-pressed="true"] { color: var(--accent); }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--lapis-ink); outline-offset: 2px; }
+.btn[aria-pressed="true"] { color: var(--lapis-ink); background: var(--active); border-color: var(--lapis-ink); }
+/* The main action: lapis, framed by a gold double rule as a folio's picture is. */
+.btn-go {
+  background: var(--lapis); border-color: var(--gold); color: var(--on-lapis); font-weight: 600;
+  box-shadow: inset 0 0 0 2px var(--lapis), inset 0 0 0 3px var(--gold);
+}
+.btn-go:hover { background: var(--lapis); color: var(--on-lapis); border-color: var(--accent); }
+.btn-go .ic { color: var(--on-lapis) !important; }
 
 .pin circle { stroke: var(--pin-ring); stroke-width: 1.6; vector-effect: non-scaling-stroke; transition: stroke 0.15s; }
 .pin.t-sacred circle { fill: var(--t-sacred); }
@@ -134,7 +158,7 @@ body {
   max-width: 260px;
   padding: 8px 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 2px;
   background: var(--panel);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);

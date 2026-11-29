@@ -781,8 +781,9 @@ const PAGES = {
   home: () => {
     const m = ofTheDay(MONUMENTS), tour = TOURS[0];
     const stats = [[ERAS.length, T('eras')], [DYNASTIES.length, T('dynasties')], [RULERS.length.toLocaleString('en-IN'), T('rulers')], [MONUMENTS.length, T('monuments')], [BATTLES.length, T('battles')], [ART.length, T('schools of art')]];
+    const pic = PORTRAITS.find((p) => p.id === 'jahangir-books');
     return page(`
-    <section class="hero">
+    <section class="hero${pic ? ' with-pic' : ''}">
       <img class="hero-mark" src="img/logo/mark.svg" alt="" width="132" height="132">
       <div>
         <h1>${T('Historical Atlas of India')}</h1>
@@ -790,6 +791,7 @@ const PAGES = {
         <p class="lede">${T('Five thousand years of the subcontinent on one map: who held power in each era, where their borders ran, and which monuments stood.')}</p>
         <p class="cta"><a class="btn btn-go" href="#map">${icon('map')}<span>${T('Open the map')}</span></a><a class="btn" href="#tour/${tour.id}/1">${icon('tours')}<span>${T('Take a guided tour')}</span></a></p>
       </div>
+      ${pic ? `<figure class="hero-pic"><img src="${pic.img}" alt="${esc(pic.name)}" width="621" height="900"><figcaption><a href="#ruler/${pic.ruler}">${esc(pic.name)}</a>, ${esc(pic.date)} · <a href="${esc(pic.record)}" rel="noopener" target="_blank">${esc(pic.credit)}</a> · ${esc(pic.licence)}</figcaption></figure>` : ''}
     </section>
     <ul class="stats">${stats.map(([n, w]) => `<li><strong>${n}</strong><span>${w}</span></li>`).join('')}</ul>
     <section class="home-block">
