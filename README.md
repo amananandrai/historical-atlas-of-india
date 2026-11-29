@@ -18,7 +18,7 @@ map opens its 3D model on the [monuments site](https://monuments-of-india-nu.ver
 | Architecture | 40 styles in 10 families, and a glossary of 50 building parts |
 | Battles | 56, from the Hydaspes to the Bangladesh war |
 | Art | 26 schools of sculpture and painting, with 85 of their works |
-| Pictures | works of art for 20 schools, 30 coins, 9 paintings of rulers and 12 old views of monuments, all openly licensed |
+| Pictures | works of art for 20 schools, 53 coins, 9 paintings of rulers and 12 old views of monuments, all openly licensed |
 | Stories | 8 guided tours, 11 travellers' journeys and 8 trade routes |
 | Sources | 34, each listed with what it is used for |
 

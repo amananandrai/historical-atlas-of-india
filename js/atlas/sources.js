@@ -77,7 +77,7 @@ export const SOURCES = [
       { id: 'met', cite: 'The Metropolitan Museum of Art, Open Access collection.', url: 'https://www.metmuseum.org/hubs/open-access', terms: 'Public domain (CC0)', use: 'Pictures of 6 works, from a Mauryan terracotta to a Kalighat painting, and of 9 coins, from Kanishka’s gold to Jahangir’s zodiac coins, each with its record.', at: [['art/hoysala-sculpture', 'Hoysala'], ['art/kalighat', 'Kalighat'], ['coins', 'Coins']] },
       {
         id: 'commons', cite: 'Wikimedia Commons.', url: 'https://commons.wikimedia.org', terms: 'CC0, public domain, CC BY or CC BY-SA, as each photographer chose',
-        use: 'Pictures of 15 coins, from Razia’s jital to a wartime pice of George VI, from collectors, museums and dealers who photographed them. Each is credited to its photographer, with its licence, and links to its file.', at: [['ruler/razia', 'Razia Sultan'], ['ruler/sher-shah-suri', 'Sher Shah Suri'], ['coins', 'Coins']],
+        use: 'Pictures of 38 coins, from Nahapana’s silver to the Republic’s first quarter rupee, from collectors, museums and dealers who photographed them. Each is credited to its photographer, with its licence, and links to its file.', at: [['ruler/gautamiputra-satakarni', 'Gautamiputra Satakarni'], ['ruler/mahmud-of-ghazni', 'Mahmud of Ghazni'], ['ruler/sher-shah-suri', 'Sher Shah Suri'], ['coins', 'Coins']],
       },
     ],
   },

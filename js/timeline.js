@@ -823,7 +823,7 @@ const PAGES = {
     }).join('')}`),
   coins: () => {
     const ds = DYNASTIES.filter((d) => coinsOf('dynasty', d.id).length).sort((p, q) => p.start - q.start);
-    return page(`${pageHead('coin', T('Rulers'), T('Coins of the dynasties'), T('{n} coins of {d} dynasties, from Mauryan punch-marked silver to a wartime pice of George VI. The pictures are from the open-access collections of the Cleveland Museum of Art and the Metropolitan Museum of Art, and from Wikimedia Commons; each is credited and links to its record.', { n: COINS.length, d: ds.length }))}
+    return page(`${pageHead('coin', T('Rulers'), T('Coins of the dynasties'), T('{n} coins of {d} dynasties, from Mauryan punch-marked silver to the Republic’s first quarter rupee. The pictures are from the open-access collections of the Cleveland Museum of Art and the Metropolitan Museum of Art, and from Wikimedia Commons; each is credited and links to its record.', { n: COINS.length, d: ds.length }))}
     ${ds.map((d) => `<section class="page-block"><h2><a href="#dynasty/${d.id}">${esc(d.name)}</a> <span class="muted">${esc(spanText(d.start, d.end, d.c))}</span></h2>${coinGrid(coinsOf('dynasty', d.id), true)}</section>`).join('')}`);
   },
   styles: () => page(`${pageHead('styles', T('Architecture'), T('Styles'), T('Every monument on the map belongs to one style. A style opens with what to look for and its monuments, and the map then shows only those. See also the {glossary} of building parts.', { glossary: `<a href="#glossary">${T('glossary')}</a>` }))}
