@@ -80,6 +80,22 @@ for (const d of DYNASTIES) {
 }
 // A ruler's reigns as text: "1966–1977, 1980–1984".
 const reignText = (r) => reignsOf(r).map(([a, b]) => spanText(a, b, r.c)).join(', ');
+// A dynasty's reigns as a strip of bars, one per reign, stacked where reigns overlap (a regent and a king,
+// a viceroy under an empress); a ruler with a note is drawn darker, and each bar opens its ruler.
+function reignChart(d, year) {
+  const W = 320, rowH = 8, gap = 3, rs = [...d.rulers].sort((p, q) => p.start - q.start || p.end - q.end);
+  if (rs.length < 2) return '';
+  const a = Math.min(d.start, rs[0].start), b = Math.max(d.end, ...rs.map((r) => r.end));
+  const x = (y) => (((y - a) / Math.max(1, b - a)) * W).toFixed(1);
+  const ends = [], row = new Map();
+  for (const r of rs) { let i = ends.findIndex((e) => e <= r.start); if (i < 0) i = ends.length; ends[i] = r.end; row.set(r, i); }
+  const H = ends.length * (rowH + gap) + 14;
+  const bars = rs.map((r) => `<a href="#ruler/${r.id}"><title>${esc(r.name)}, ${esc(reignText(r))}</title>${reignsOf(r).map(([s, e]) => `<rect class="${r.note ? 'noted' : ''}" x="${x(s)}" y="${row.get(r) * (rowH + gap)}" width="${Math.max(1.5, x(e) - x(s)).toFixed(1)}" height="${rowH}" rx="1.5"/>`).join('')}</a>`).join('');
+  const now = year >= a && year <= b ? `<line class="now" x1="${x(year)}" x2="${x(year)}" y1="0" y2="${H - 12}"/>` : '';
+  return `<figure class="reigns"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T('Reigns of the {dynasty}', { dynasty: d.name }))}">${bars}${now}
+    <text x="0" y="${H - 2}">${esc(formatYear(a))}</text><text x="${W}" y="${H - 2}" text-anchor="end">${esc(formatYear(b))}</text></svg>
+    <figcaption>${T('Each bar is a reign; the darker ones are rulers with a note.')}</figcaption></figure>`;
+}
 const rulerItem = (r) => `<li><a href="#ruler/${r.id}">${esc(r.name)}</a> <span>${esc(reignText(r))}</span></li>`;
 
 /* ---------- the slider's scale ---------- */
@@ -569,7 +585,7 @@ const CARDS = {
       <h2>${esc(d.name)}</h2><p class="span">${esc(spanText(d.start, d.end, d.c))}</p>
       <p>${esc(d.summary)}</p>
       <h3>${d.capitals.length > 1 ? T('Capitals') : T('Capital')}</h3><p>${capitalsText(d)}</p>
-      <h3>${T('Rulers')}</h3><ul class="built">${d.rulers.map(rulerItem).join('')}</ul>
+      <h3>${T('Rulers')}</h3>${reignChart(d, current.year)}<ul class="built">${d.rulers.map(rulerItem).join('')}</ul>
       ${built.length ? `<h3>${T('Monuments of the dynasty')}</h3>${builtList(built)}` : ''}
       ${coinsOf('dynasty', d.id).length ? `<h3>${T('Coins')}</h3>${coinGrid(coinsOf('dynasty', d.id))}<p class="muted"><a href="#coins">${T('All coins →')}</a></p>` : ''}
       ${battles.length ? `<h3>${T('Battles')}</h3><ul class="built">${battles.map((b) => `<li><a href="#battle/${b.id}">${esc(b.name)}</a> <span>${esc(formatYear(b.year))}</span></li>`).join('')}</ul>` : ''}

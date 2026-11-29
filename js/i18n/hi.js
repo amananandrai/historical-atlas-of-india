@@ -264,6 +264,9 @@ export const UI = {
   '{n} schools of Indian art': 'भारतीय कला की {n} शाखाएँ',
   'Guided tours, travellers and trade routes': 'निर्देशित भ्रमण, यात्री और व्यापार मार्ग',
 
+  // the reigns of a dynasty
+  'Reigns of the {dynasty}': '{dynasty} के शासनकाल', 'Each bar is a reign; the darker ones are rulers with a note.': 'हर पट्टी एक शासनकाल है; गहरी पट्टियाँ उन शासकों की हैं जिन पर टिप्पणी है।',
+
   // coins
   'Coins': 'सिक्के', 'Coin': 'सिक्का', 'Coins of this reign': 'इस शासनकाल के सिक्के', 'All coins →': 'सभी सिक्के →',
   'Coins of the dynasties': 'राजवंशों के सिक्के',
