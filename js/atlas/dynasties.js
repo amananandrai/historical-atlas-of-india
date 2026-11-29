@@ -9,6 +9,7 @@
 // records. `node tools/check-atlas.mjs` checks the dates, places and links.
 
 import { LISTED } from './ruler-lists.js';
+import { NOTES } from './ruler-notes.js';
 
 export const LANES = [
   { id: 'northwest', name: 'North-west', note: 'The Indus, the Punjab, Kashmir and Afghanistan' },
@@ -1125,11 +1126,11 @@ export const DYNASTIES = [
 
 // Each dynasty's rulers in full: those written up above, and the rest from the BharatRajya list of kings
 // (js/atlas/ruler-lists.js, made by tools/import-rulers.py), in the order of their reigns. A listed ruler
-// has a reign (or, if restored or re-elected, its reigns) and often a title, but no note; reigns before
-// 1000 are taken as approximate.
+// has a reign (or, if restored or re-elected, its reigns) and often a title; the best known of them have a
+// note (js/atlas/ruler-notes.js). Reigns before 1000 are taken as approximate.
 for (const d of DYNASTIES) {
   for (const [id, name, start, end, title, reigns] of LISTED[d.id] || []) {
-    d.rulers.push({ id, name, start, end, ...(start < 1000 ? { c: true } : {}), ...(title ? { title } : {}), ...(reigns ? { reigns } : {}), listed: true });
+    d.rulers.push({ id, name, start, end, ...(start < 1000 ? { c: true } : {}), ...(title ? { title } : {}), ...(reigns ? { reigns } : {}), ...(NOTES[id] ? { note: NOTES[id] } : {}), listed: true });
   }
   d.rulers.sort((a, b) => a.start - b.start || a.end - b.end);
 }
