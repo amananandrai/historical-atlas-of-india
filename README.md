@@ -10,6 +10,11 @@ Every monument pin opens that monument's 3D model on the
 
 ## What it shows
 
+- **A homepage** (`#home`, or no address) with the eras, a card for each section, the monument of the day
+  and the guided tours; and **a page for each section**: dynasties (`#dynasties`), styles (`#styles`),
+  monuments (`#monuments`), battles (`#battles`), art (`#art`), tours (`#tours`), the glossary
+  (`#glossary`) and sources (`#sources`). Anything with a time and a place opens on **the map** (`#map`),
+  with its card beside it.
 - **Thirteen eras**, each with a short history: who held power, what changed on the map, and key dates.
 - **A border map for every era.** Rival powers of the same date are drawn beside the main one:
   - the Harappan world and the lands of the Vedic texts
@@ -75,7 +80,8 @@ Every monument pin opens that monument's 3D model on the
   (`#dynasty/chola`), a style (`#style/mughal`), a battle (`#battle/plassey`), a school of art
   (`#art/pahari`), a traveller (`#traveller/xuanzang`), a trade route (`#route/silk-road`), a tour
   step (`#tour/first-empire/3`), a monument (`#monument/taj-mahal`), a glossary term (`#term/jali`),
-  two years compared (`#compare/1605/1805`), and the `#styles`, `#glossary`, `#art`, `#tours`, `#sources` and `#dynasties` views.
+  two years compared (`#compare/1605/1805`), the dynasty chart (`#chart`), the map (`#map`), the homepage
+  (`#home`) and the section pages above.
 
 ## How it is built
 

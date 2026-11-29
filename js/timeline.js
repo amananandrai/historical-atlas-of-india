@@ -4,7 +4,9 @@
 // (a pin opens the monument's 3D model on the monuments site). Rulers, dynasties, styles, battles,
 // schools of art, travellers and routes open in the side card, each at its own address: #ruler/akbar,
 // #dynasty/chola, #style/mughal, #battle/plassey, #art/pahari, #traveller/xuanzang, #route/silk-road,
-// #styles, #glossary, #art, #tours. Guided tours step through the map at #tour/<id>/<step>.
+// Guided tours step through the map at #tour/<id>/<step>. The homepage (#home) and the section pages
+// (#dynasties, #styles, #monuments, #battles, #art, #tours, #glossary, #sources) fill the window in place
+// of the map; see "the homepage and the section pages" below.
 import { MONUMENTS, MONUMENTS_SITE } from './monuments.js';
 import { icon } from './icons.js';
 import { ERAS } from './timeline-data.js';
@@ -700,28 +702,147 @@ detail.addEventListener('click', (ev) => {
 const srcItem = (it) => `<li class="source"><p>${esc(it.cite)}${it.url ? ` <a href="${it.url}" rel="noopener" target="_blank">${T('Link')}</a>` : ''}</p>
   ${it.terms ? `<p class="muted">${esc(it.terms)}</p>` : ''}${it.use ? `<p>${esc(it.use)}</p>` : ''}
   ${(it.at || []).length ? `<p class="src-at">${T('Seen at')} ${it.at.map(([h, t]) => `<a href="#${h}">${esc(t)}</a>`).join(', ')}</p>` : ''}</li>`;
+/* ---------- the homepage and the section pages ---------- */
+// #home (or no address) is the homepage; #dynasties, #styles, #monuments, #battles, #art, #tours,
+// #glossary and #sources are full pages. Everything on them that has a time and a place opens on the
+// map (#map), with its card beside it.
+const GITHUB = 'https://github.com/amananandrai/historical-atlas-of-india';
+const eraYear = (e) => Math.min(e.end, e.start + Math.round((e.end - e.start) * 0.6));
+const inEra = (e, y) => y >= e.start && (y < e.end || e === ERAS.at(-1));
+const pageHead = (ic, eyebrow, title, lede = '') => `<header class="page-head">
+    <p class="eyebrow">${icon(ic)}${eyebrow}</p><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</header>`;
+const pageFoot = () => `<footer class="page-foot">
+    <p><strong>${T('Historical Atlas of India')}</strong> · <a href="#sources">${T('Sources')}</a> · <a href="${GITHUB}" rel="noopener" target="_blank">GitHub</a> · <a href="${MONUMENTS_SITE}">${T('Monuments in 3D')}</a></p>
+    <p class="muted">${T('Every border is approximate, and each map says how it was drawn and how sure it is.')}</p></footer>`;
+const page = (body) => `<div class="page-in">${body}</div>${pageFoot()}`;
+// A monument as a picture card: it opens on the map, at the year it was built.
+const monCard = (m) => `<a class="thumb mon" href="#monument/${m.id}" data-type="${m.type}"><img src="img/monuments/${m.id}.webp" alt="" width="800" height="450" loading="lazy"><span><strong>${esc(m.name)}</strong> ${esc(m.built)}</span></a>`;
+// A monument of the day, the same for everyone on a given day.
+const ofTheDay = (list) => list[Math.floor(Date.now() / 864e5) % list.length];
+
+const SECTIONS = () => [
+  ['#map', 'map', T('Map'), T('Drag the slider from the Indus cities to the Republic and watch the borders move.'), T('{n} eras', { n: ERAS.length })],
+  ['#dynasties', 'dynasty', T('Dynasties'), T('Who ruled where and when, region by region, with each ruler’s reign.'), T('{n} dynasties · {r} rulers', { n: DYNASTIES.length, r: RULERS.length })],
+  ['#styles', 'styles', T('Styles'), T('From stupas and Nagara temples to Mughal domes and Indo-Saracenic towers.'), T('{n} styles', { n: STYLES.length })],
+  ['#monuments', 'monument', T('Monuments'), T('Every monument on the map, each with its own 3D model.'), T('{n} monuments', { n: MONUMENTS.length })],
+  ['#battles', 'battle', T('Battles'), T('The battles that redrew the map, and what each one decided.'), T('{n} battles', { n: BATTLES.length })],
+  ['#art', 'art', T('Art'), T('Schools of sculpture and painting, their centres and their best-known works.'), T('{n} schools', { n: ART.length })],
+  ['#tours', 'tours', T('Tours'), T('Guided stories, travellers’ journeys and the trade routes they followed.'), T('{n} tours', { n: TOURS.length })],
+  ['#glossary', 'book', T('Glossary'), T('The parts of a building that tell the styles apart.'), T('{n} terms', { n: TERMS.length })],
+  ['#compare', 'compare', T('Compare'), T('Two years side by side, and what changed between them.'), ''],
+  ['#sources', 'sources', T('Sources'), T('The maps, inscriptions and histories the atlas rests on.'), T('{n} sources', { n: SOURCES.reduce((n, g) => n + g.items.length, 0) })],
+];
+
 const PAGES = {
-  styles: () => `${back()}<p class="eyebrow">${icon('styles')}${T('Architecture')}</p><h2>${T('Styles')}</h2>
-    <p>${T('Every monument on the map belongs to one style. A style opens with what to look for and its monuments, and the map then shows only those. See also the {glossary} of building parts.', { glossary: `<a href="#glossary">${T('glossary')}</a>` })}</p>
-    ${FAMILIES.map((f) => `<h3>${esc(f.name)}</h3><ul class="built">${STYLES.filter((s) => s.family === f.id).map((s) => `<li><a href="#style/${s.id}">${esc(s.name)}</a> <span>${esc(spanText(s.start, s.end))} · ${s.monuments.length}</span></li>`).join('')}</ul>`).join('')}`,
-  art: () => `${back()}<p class="eyebrow">${icon('art')}${T('Art')}</p><h2>${T('Sculpture and painting')}</h2>
-    <p>${T('{n} schools of Indian art, from the Indus seals to the Progressive Artists of 1947. Each opens with what to look for, its centres and some of its best-known works and where to see them. Switch on the {layer} layer to see the centres at work in the chosen year.', { n: ART.length, layer: `<strong>${T('Art')}</strong>` })}</p>
-    ${ART_KINDS.map((k) => `<h3>${esc(k.name)}</h3>${artList(ART.filter((a) => a.kind === k.id).sort((p, q) => p.start - q.start), false)}`).join('')}`,
-  tours: () => `${back()}<p class="eyebrow">${icon('tours')}${T('Stories')}</p><h2>${T('Tours and journeys')}</h2>${enOnly()}
-    <h3>${T('Guided tours')}</h3><ul class="tours">${TOURS.map((t) => `<li><a href="#tour/${t.id}/1"><strong>${esc(t.name)}</strong></a> <span class="muted">${T('{n} steps · {a} to {b}', { n: t.steps.length, a: esc(formatYear(t.steps[0].year)), b: esc(formatYear(t.steps.at(-1).year)) })}</span><p>${esc(t.summary)}</p></li>`).join('')}</ul>
-    <h3>${T('Travellers')}</h3><p class="muted">${T('Switch on the {layer} layer to see who was on the road in the chosen year.', { layer: `<strong>${T('Travellers')}</strong>` })}</p>
-    <ul class="built">${[...TRAVELLERS].sort((p, q) => p.start - q.start).map((t) => `<li><a href="#traveller/${t.id}">${esc(t.name)}</a> <span>${esc(t.from)} · ${esc(spanText(t.start, t.end, t.c))}</span></li>`).join('')}</ul>
-    <h3>${T('Trade routes')}</h3><p class="muted">${T('Switch on the {layer} layer to see the roads and sea lanes in use.', { layer: `<strong>${T('Trade routes')}</strong>` })}</p>
-    <ul class="built">${[...ROUTES].sort((p, q) => p.start - q.start).map((r) => `<li><a href="#route/${r.id}">${esc(r.name)}</a> <span>${r.kind === 'sea' ? T('Sea') : T('Land')} · ${esc(spanText(r.start, r.end, r.c))}</span></li>`).join('')}</ul>`,
-  sources: () => `${back()}<p class="eyebrow">${icon('sources')}${T('About the atlas')}</p><h2>${T('Sources')}</h2>
-    <p>${T('Every border on the atlas is approximate, and each map’s note says how it was drawn and how sure it is. These are the works it rests on.')}</p>${enOnly()}
-    ${SOURCES.map((g) => `<h3>${esc(g.group)}</h3>${g.note ? `<p class="muted">${esc(g.note)}</p>` : ''}<ul class="sources">${g.items.map(srcItem).join('')}</ul>`).join('')}
-    <h3>${T('Not yet consulted')}</h3><ul class="sources">${NOT_YET.map((t) => `<li class="source"><p>${esc(t)}</p></li>`).join('')}</ul>
-    <h3>${T('Found a mistake?')}</h3><p>${T('Tell us in the atlas’s {tracker}, with the source that says otherwise.', { tracker: `<a href="${ISSUES}" rel="noopener" target="_blank">${T('issue tracker')}</a>` })}</p>`,
-  glossary: () => `${back()}<p class="eyebrow">${icon('book')}${T('Architecture')}</p><h2>${T('Glossary')}</h2>
-    <p>${T('The parts of a building that tell the styles apart. The pictures are from the 3D models of the {site}.', { site: `<a href="${MONUMENTS_SITE}">${T('monuments site')}</a>` })}</p>${enOnly()}
-    ${termGrid(TERMS)}`,
+  home: () => {
+    const m = ofTheDay(MONUMENTS), tour = TOURS[0];
+    const stats = [[ERAS.length, T('eras')], [DYNASTIES.length, T('dynasties')], [RULERS.length, T('rulers')], [MONUMENTS.length, T('monuments')], [BATTLES.length, T('battles')], [ART.length, T('schools of art')]];
+    return page(`
+    <section class="hero">
+      <img class="hero-mark" src="img/logo/mark.svg" alt="" width="132" height="132">
+      <div>
+        <h1>${T('Historical Atlas of India')}</h1>
+        <p class="hero-other" lang="${HI ? 'en' : 'hi'}">${HI ? 'Historical Atlas of India' : 'भारत का ऐतिहासिक एटलस'}</p>
+        <p class="lede">${T('Five thousand years of the subcontinent on one map: who held power in each era, where their borders ran, and which monuments stood.')}</p>
+        <p class="cta"><a class="btn btn-go" href="#map">${icon('map')}<span>${T('Open the map')}</span></a><a class="btn" href="#tour/${tour.id}/1">${icon('tours')}<span>${T('Take a guided tour')}</span></a></p>
+      </div>
+    </section>
+    <ul class="stats">${stats.map(([n, w]) => `<li><strong>${n}</strong><span>${w}</span></li>`).join('')}</ul>
+    <section class="home-block">
+      <h2>${T('Travel through the eras')}</h2>
+      <ol class="era-strip">${ERAS.map((e, i) => `<li><a href="#${eraYear(e)}"><span class="n">${i + 1}</span><strong>${esc(e.short)}</strong><span>${esc(e.span)}</span></a></li>`).join('')}</ol>
+    </section>
+    <section class="home-block">
+      <h2>${T('Explore the atlas')}</h2>
+      <div class="cards sections">${SECTIONS().map(([href, ic, name, text, count]) => `<a class="card" href="${href}">${icon(ic)}<strong>${name}</strong><span>${text}</span>${count ? `<em>${count}</em>` : ''}</a>`).join('')}</div>
+    </section>
+    <section class="home-block two">
+      <div>
+        <h2>${T('Monument of the day')}</h2>
+        <a class="lead" href="#monument/${m.id}"><img src="img/monuments/${m.id}.webp" alt="" width="800" height="450" loading="lazy"><span class="lead-text"><strong>${esc(m.name)}</strong><span>${esc(m.place)} · ${esc(m.built)}</span><span class="go">${T('See it on the map →')}</span></span></a>
+      </div>
+      <div>
+        <h2>${T('Guided tours')}</h2>
+        <ul class="tour-cards">${TOURS.slice(0, 4).map((t) => `<li><a class="card" href="#tour/${t.id}/1">${icon('tours')}<strong>${esc(t.name)}</strong><span>${esc(t.summary)}</span><em>${T('{n} steps · {a} to {b}', { n: t.steps.length, a: esc(formatYear(t.steps[0].year)), b: esc(formatYear(t.steps.at(-1).year)) })}</em></a></li>`).join('')}</ul>
+        <p><a href="#tours">${T('All tours, travellers and trade routes →')}</a></p>
+      </div>
+    </section>`);
+  },
+  dynasties: () => page(`${pageHead('dynasty', T('Rulers'), T('Dynasties'), T('{n} dynasties and {r} rulers, region by region. Each opens on the map at its time, with its rulers, capitals, monuments and battles.', { n: DYNASTIES.length, r: RULERS.length }))}
+    <p class="page-tools"><a class="btn" href="#chart">${icon('dynasty')}<span>${T('See them on the dynasty chart')}</span></a></p>
+    ${LANES.map((lane) => {
+      const ds = DYNASTIES.filter((d) => d.lane === lane.id).sort((p, q) => p.start - q.start);
+      return ds.length ? `<section class="page-block"><h2>${esc(lane.name)}</h2>${lane.note ? `<p class="muted">${esc(lane.note)}</p>` : ''}
+        <div class="cards">${ds.map((d) => `<a class="card" href="#dynasty/${d.id}"><strong>${esc(d.name)}</strong><span class="span">${esc(spanText(d.start, d.end, d.c))}</span><span>${d.capitals.length ? esc(d.capitals.map(([n]) => n).slice(0, 3).join(', ')) : ''}</span><em>${d.rulers.length === 1 ? T('1 ruler') : T('{n} rulers', { n: d.rulers.length })}</em></a>`).join('')}</div></section>` : '';
+    }).join('')}`),
+  styles: () => page(`${pageHead('styles', T('Architecture'), T('Styles'), T('Every monument on the map belongs to one style. A style opens with what to look for and its monuments, and the map then shows only those. See also the {glossary} of building parts.', { glossary: `<a href="#glossary">${T('glossary')}</a>` }))}
+    ${FAMILIES.map((f) => `<section class="page-block"><h2>${esc(f.name)}</h2><div class="cards pics">${STYLES.filter((s) => s.family === f.id).map((s) => `<a class="card pic" href="#style/${s.id}">${s.monuments[0] ? `<img src="img/monuments/${s.monuments[0]}.webp" alt="" width="800" height="450" loading="lazy">` : ''}<strong>${esc(s.name)}</strong><span class="span">${esc(spanText(s.start, s.end))}</span><span>${esc(s.region)}</span><em>${s.monuments.length === 1 ? T('1 monument') : T('{n} monuments', { n: s.monuments.length })}</em></a>`).join('')}</div></section>`).join('')}`),
+  monuments: () => {
+    const kinds = Object.entries(TYPES);
+    return page(`${pageHead('monument', T('Architecture'), T('Monuments'), T('{n} monuments, era by era. Each opens on the map at the year it was built, with a link to its 3D model on the {site}.', { n: MONUMENTS.length, site: `<a href="${MONUMENTS_SITE}">${T('monuments site')}</a>` }))}
+    <p class="chips" role="group" aria-label="${T('Show')}"><button type="button" class="chip on" data-type="">${T('All')}</button>${kinds.map(([k, name]) => `<button type="button" class="chip" data-type="${k}"><span class="dot t-${k}"></span>${esc(name)}</button>`).join('')}</p>
+    ${ERAS.map((e) => {
+      const ms = MONUMENTS.filter((m) => inEra(e, m.year)).sort((p, q) => p.year - q.year);
+      return ms.length ? `<section class="page-block mon-era"><h2>${esc(e.name)} <span class="muted">${esc(e.span)}</span></h2><div class="thumbs grid">${ms.map(monCard).join('')}</div></section>` : '';
+    }).join('')}`);
+  },
+  battles: () => page(`${pageHead('battle', T('Wars'), T('Battles'), T('{n} battles that changed the map, era by era. Each opens on the map in its year.', { n: BATTLES.length }))}
+    ${ERAS.map((e) => {
+      const bs = BATTLES.filter((b) => inEra(e, b.year)).sort((p, q) => p.year - q.year);
+      return bs.length ? `<section class="page-block"><h2>${esc(e.name)} <span class="muted">${esc(e.span)}</span></h2>
+        <ul class="battle-list">${bs.map((b) => `<li><a href="#battle/${b.id}"><span class="when">${b.c ? T('c. ') : ''}${esc(formatYear(b.year))}</span><strong>${esc(b.name)}</strong><span class="sides">${esc(b.sides)}</span>${b.result ? `<span class="muted">${esc(b.result)}</span>` : ''}</a></li>`).join('')}</ul></section>` : '';
+    }).join('')}`),
+  art: () => page(`${pageHead('art', T('Art'), T('Sculpture and painting'), T('{n} schools of Indian art, from the Indus seals to the Progressive Artists of 1947. Each opens with what to look for, its centres and some of its best-known works and where to see them. Switch on the {layer} layer to see the centres at work in the chosen year.', { n: ART.length, layer: `<strong>${T('Art')}</strong>` }))}
+    ${ART_KINDS.map((k) => `<section class="page-block"><h2>${esc(k.name)}</h2><div class="cards">${ART.filter((a) => a.kind === k.id).sort((p, q) => p.start - q.start).map((a) => `<a class="card" href="#art/${a.id}">${icon('art')}<strong>${esc(a.name)}</strong><span class="span">${esc(spanText(a.start, a.end, a.c))}</span><span>${esc(a.region)}</span></a>`).join('')}</div></section>`).join('')}`),
+  tours: () => page(`${pageHead('tours', T('Stories'), T('Tours and journeys'))}${enOnly()}
+    <section class="page-block"><h2>${T('Guided tours')}</h2><div class="cards">${TOURS.map((t) => `<a class="card" href="#tour/${t.id}/1">${icon('tours')}<strong>${esc(t.name)}</strong><span>${esc(t.summary)}</span><em>${T('{n} steps · {a} to {b}', { n: t.steps.length, a: esc(formatYear(t.steps[0].year)), b: esc(formatYear(t.steps.at(-1).year)) })}</em></a>`).join('')}</div></section>
+    <div class="page-cols">
+      <section class="page-block"><h2>${icon('traveller')}${T('Travellers')}</h2><p class="muted">${T('Switch on the {layer} layer to see who was on the road in the chosen year.', { layer: `<strong>${T('Travellers')}</strong>` })}</p>
+        <ul class="built">${[...TRAVELLERS].sort((p, q) => p.start - q.start).map((t) => `<li><a href="#traveller/${t.id}">${esc(t.name)}</a> <span>${esc(t.from)} · ${esc(spanText(t.start, t.end, t.c))}</span></li>`).join('')}</ul></section>
+      <section class="page-block"><h2>${icon('trade')}${T('Trade routes')}</h2><p class="muted">${T('Switch on the {layer} layer to see the roads and sea lanes in use.', { layer: `<strong>${T('Trade routes')}</strong>` })}</p>
+        <ul class="built">${[...ROUTES].sort((p, q) => p.start - q.start).map((r) => `<li><a href="#route/${r.id}">${esc(r.name)}</a> <span>${r.kind === 'sea' ? T('Sea') : T('Land')} · ${esc(spanText(r.start, r.end, r.c))}</span></li>`).join('')}</ul></section>
+    </div>`),
+  glossary: () => page(`${pageHead('book', T('Architecture'), T('Glossary'), T('The parts of a building that tell the styles apart. The pictures are from the 3D models of the {site}.', { site: `<a href="${MONUMENTS_SITE}">${T('monuments site')}</a>` }))}${enOnly()}
+    ${termGrid(TERMS)}`),
+  sources: () => page(`${pageHead('sources', T('About the atlas'), T('Sources'), T('Every border on the atlas is approximate, and each map’s note says how it was drawn and how sure it is. These are the works it rests on.'))}${enOnly()}
+    ${SOURCES.map((g) => `<section class="page-block"><h2>${esc(g.group)}</h2>${g.note ? `<p class="muted">${esc(g.note)}</p>` : ''}<ul class="sources">${g.items.map(srcItem).join('')}</ul></section>`).join('')}
+    <section class="page-block"><h2>${T('Not yet consulted')}</h2><ul class="sources">${NOT_YET.map((t) => `<li class="source"><p>${esc(t)}</p></li>`).join('')}</ul></section>
+    <section class="page-block"><h2>${T('Found a mistake?')}</h2><p>${T('Tell us in the atlas’s {tracker}, with the source that says otherwise.', { tracker: `<a href="${ISSUES}" rel="noopener" target="_blank">${T('issue tracker')}</a>` })}</p></section>`),
 };
+// Each page's name, for the window's title.
+const PAGE_TITLES = { dynasties: 'Dynasties', styles: 'Styles', monuments: 'Monuments', battles: 'Battles', art: 'Art', tours: 'Tours', glossary: 'Glossary', sources: 'Sources' };
+// Which section of the menu an address on the map belongs to.
+const SECTION_OF = { ruler: 'dynasties', dynasty: 'dynasties', chart: 'dynasties', style: 'styles', monument: 'monuments', battle: 'battles', art: 'art', tour: 'tours', traveller: 'tours', route: 'tours' };
+
+const pageEl = $('page');
+const baseTitle = document.title;
+function setView(view, section) {
+  document.body.dataset.view = view;
+  pageEl.hidden = view === 'map';
+  for (const a of document.querySelectorAll('.tl-nav [data-section]')) {
+    if (a.dataset.section === section) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
+}
+function openPage(name) {
+  stop();
+  endCompare();
+  pageEl.innerHTML = PAGES[name]();
+  // The glossary sits under Styles in the menu.
+  setView(name === 'home' ? 'home' : 'page', name === 'glossary' ? 'styles' : name);
+  document.title = PAGE_TITLES[name] ? `${T(PAGE_TITLES[name])} · ${baseTitle}` : baseTitle;
+  pageEl.scrollTop = 0;
+  scrollTo(0, 0);
+}
+// The monuments page's filter by kind.
+pageEl.addEventListener('click', (ev) => {
+  const chip = ev.target.closest('.chip');
+  if (!chip) return;
+  for (const c of pageEl.querySelectorAll('.chip')) c.classList.toggle('on', c === chip);
+  const t = chip.dataset.type;
+  for (const a of pageEl.querySelectorAll('.thumb.mon')) a.hidden = !!t && a.dataset.type !== t;
+  for (const s of pageEl.querySelectorAll('.mon-era')) s.hidden = ![...s.querySelectorAll('.thumb.mon')].some((a) => !a.hidden);
+});
 
 const narrow = matchMedia('(max-width: 900px)');
 function openDetail(html) {
@@ -914,14 +1035,29 @@ addEventListener('keydown', (ev) => {
 // #1605 opens that year; #ruler/akbar, #dynasty/chola, #battle/plassey, #art/pahari, #traveller/xuanzang and
 // #route/silk-road open the item at its year; #tour/first-empire/2 opens a step of a tour;
 // #style/mughal filters the map to the style; #monument/taj-mahal opens a monument at its year;
-// #term/jali opens the glossary at a term; #compare/1605/1805 sets two years side by side; #styles, #glossary,
-// #art, #tours, #sources and #dynasties open those views.
-// With no address the page opens on the Mauryas.
+// #term/jali opens the glossary at a term; #compare/1605/1805 sets two years side by side; #chart opens the
+// dynasty chart under the map, and #map the map at the year last shown (the Mauryas at first).
+// #home, or no address, is the homepage; #dynasties, #styles, #monuments, #battles, #art, #tours,
+// #glossary and #sources are full pages.
 const at = (year, opts) => show(posOf(clampYear(year)), { url: false, exact: clampYear(year), keep: true, ...opts });
 const dynastyYear = (d) => (current.year >= d.start && current.year <= d.end ? current.year : Math.round(d.start + Math.min(60, (d.end - d.start) / 2)));
 function fromHash() {
   const h = decodeURIComponent(location.hash.slice(1));
   const [kind, id, step] = h.split('/');
+  // The homepage, and the section pages.
+  if (h === '' || h === 'home') return openPage('home');
+  if (PAGES[kind] && !id) return openPage(kind);
+  if (kind === 'term') {
+    openPage('glossary');
+    const t = termById.has(id) && document.getElementById(`term-${id}`);
+    if (t) { t.classList.add('lit'); t.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); }
+    return;
+  }
+  // Everything else is on the map.
+  const wasMap = document.body.dataset.view === 'map';
+  setView('map', SECTION_OF[kind] || 'map');
+  document.title = baseTitle;
+  if (!wasMap) shownMap = undefined;
   if (kind !== 'compare') endCompare();
   else {
     // #compare/<year>/<year>; a year left out is the one on the map, and two hundred years on.
@@ -977,15 +1113,7 @@ function fromHash() {
     pinFocus(m.id);
     return openDetail(CARDS.monument(m));
   }
-  if (kind === 'term' && termById.has(id)) {
-    at(current.year);
-    openDetail(PAGES.glossary());
-    const t = document.getElementById(`term-${id}`);
-    if (t) { t.classList.add('lit'); t.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); }
-    return;
-  }
-  if (kind === 'dynasties') { setChart(true); return at(current.year); }
-  if (PAGES[kind]) { at(current.year); return openDetail(PAGES[kind]()); }
+  if (kind === 'chart') { setChart(true); return at(current.year); }
   const y = parseInt(h, 10);
   show(posOf(Number.isFinite(y) ? clampYear(y) : current.year), { url: Number.isFinite(y), exact: Number.isFinite(y) ? clampYear(y) : current.year });
 }
