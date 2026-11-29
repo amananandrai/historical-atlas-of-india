@@ -70,7 +70,7 @@ Every monument pin opens that monument's 3D model on the
 - **Compare two years** (`#compare/1605/1805`): two maps side by side, the slider moving the first,
   and a card of what changed between them: the dynasties gone, new and lasting, and the monuments
   built and battles fought in between.
-- **Map layers** to switch on and off: borders, monuments, capitals, 30 battles, the schools of art,
+- **Map layers** to switch on and off: borders, monuments, capitals, 56 battles, the schools of art,
   travellers and trade routes.
 - **Search** across rulers, dynasties, capitals, styles, glossary terms, battles, schools of art and
   their works, travellers, trade routes, tours, monuments, eras and
