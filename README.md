@@ -45,6 +45,10 @@ Every monument pin opens that monument's 3D model on the
   Most reigns and titles come from the BharatRajya list of kings (`tools/import-rulers.py`), the rest
   from the standard histories, and 371 rulers have a note. The era card lists who ruled in the chosen year,
   region by region, and a **dynasty chart** shows every region's dynasties across the era.
+- **Rulers in paintings:** nine Mughal, Deccani and Rajput paintings of seven rulers on their cards,
+  from Babur in Ibrahim Lodi's palace and Jahangir giving books to shaykhs to Maharana Raj Singh I at an
+  elephant fight, from the Smithsonian's National Museum of Asian Art and American Art Museum (CC0), each
+  linked to the museum's record.
 - **Coins** (`#coins`): 15 coins of the Mauryas, Indo-Greeks, Kushans, Guptas and Mughals, from
   punch-marked silver to Jahangir's zodiac coins, on their dynasties' and rulers' cards. Each picture is
   from the open-access collection of the Cleveland Museum of Art (CC0) or the Metropolitan Museum of
@@ -98,7 +102,8 @@ A static site with no build step: `index.html`, `css/` and ES modules in `js/`.
 | --- | --- |
 | `js/timeline-data.js` | The eras: their text, dates and what each map draws |
 | `js/timeline.js` | The page: map, slider, era card, pins |
-| `js/atlas/dynasties.js`, `styles.js`, `battles.js`, `art.js`, `coins.js` | Rulers and dynasties, architecture styles and the glossary, battles, schools of sculpture and painting, coins |
+| `js/atlas/dynasties.js`, `styles.js`, `battles.js`, `art.js`, `coins.js`, `portraits.js` | Rulers and dynasties, architecture styles and the glossary, battles, schools of sculpture and painting, coins, rulers in paintings |
+| `img/portraits/*.webp` | Made by `tools/sync-portrait-images.py`: the atlas's copies of the paintings of rulers |
 | `js/atlas/ruler-lists.js` | Generated: the rest of each dynasty's rulers, from the BharatRajya list of kings |
 | `js/atlas/routes.js`, `tours.js` | Travellers and trade routes; the guided tours |
 | `js/atlas/sources.js`, `search.js` | The sources page, and the search index |

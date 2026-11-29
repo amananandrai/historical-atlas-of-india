@@ -70,6 +70,10 @@ export const SOURCES = [
       { id: 'dehejia', cite: 'Vidya Dehejia, Indian Art. Phaidon (Art & Ideas), 1997.', use: 'The outline of the schools and their dates.', at: [['art', 'Sculpture and painting']] },
       { id: 'goswamy', cite: 'B. N. Goswamy, The Spirit of Indian Painting: Close Encounters with 101 Great Works, 1100–1900. Penguin, 2014.', use: 'The schools of painting, from the Jain manuscripts to Company painting, and their painters.', at: [['art/pahari', 'Pahari'], ['art/mughal-painting', 'Mughal']] },
       { id: 'cleveland', cite: 'Cleveland Museum of Art, Open Access collection.', url: 'https://www.clevelandart.org/open-access', terms: 'CC0', use: 'Pictures of 14 works, from an Indus seal to a Company painting of a hoopoe, and of 6 coins, from Mauryan punch-marked silver to a Gupta archer dinar, each with its record.', at: [['art/chola-bronze', 'Chola bronzes'], ['art/pahari', 'Pahari'], ['coins', 'Coins']] },
+      {
+        id: 'smithsonian', cite: 'Smithsonian Institution, Open Access: the National Museum of Asian Art and the Smithsonian American Art Museum.', url: 'https://www.si.edu/openaccess', terms: 'CC0',
+        use: 'Nine paintings of seven rulers, from Babur in Ibrahim Lodi’s palace to Safdar Jang of Awadh, each with its record.', at: [['ruler/jahangir', 'Jahangir'], ['ruler/babur', 'Babur']],
+      },
       { id: 'met', cite: 'The Metropolitan Museum of Art, Open Access collection.', url: 'https://www.metmuseum.org/hubs/open-access', terms: 'Public domain (CC0)', use: 'Pictures of 6 works, from a Mauryan terracotta to a Kalighat painting, and of 9 coins, from Kanishka’s gold to Jahangir’s zodiac coins, each with its record.', at: [['art/hoysala-sculpture', 'Hoysala'], ['art/kalighat', 'Kalighat'], ['coins', 'Coins']] },
     ],
   },

@@ -229,6 +229,8 @@
 .works img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: contain; background: var(--panel); border-radius: 6px; border: 1px solid var(--line); }
 .works figcaption { font-size: 11px; color: var(--muted); }
 .works figcaption a { color: inherit; }
+/* rulers in paintings */
+.portraits img { max-height: 380px; }
 /* a dynasty's reigns, as a strip of bars */
 .reigns { margin: 6px 0 8px; }
 .reigns svg { display: block; width: 100%; height: auto; overflow: visible; }

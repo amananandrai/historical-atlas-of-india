@@ -16,6 +16,7 @@ import { FAMILIES, STYLES, TERMS, styleOf } from './atlas/styles.js';
 import { BATTLES } from './atlas/battles.js';
 import { ART, ART_KINDS, artOf, artAt } from './atlas/art.js';
 import { COINS, coinsOf } from './atlas/coins.js';
+import { PORTRAITS, portraitsOf } from './atlas/portraits.js';
 import { TRAVELLERS, ROUTES, routesOf } from './atlas/routes.js';
 import { TOURS } from './atlas/tours.js';
 import { SOURCES, NOT_YET, ISSUES } from './atlas/sources.js';
@@ -24,7 +25,7 @@ import { HI, T, yearText as formatYear, localise, localisePage } from './i18n.js
 
 // In Hindi, the names, the eras' text and every description are put in place before anything is drawn.
 localise({ monuments: MONUMENTS, dynasties: DYNASTIES, rulers: RULERS, styles: STYLES, families: FAMILIES, lanes: LANES, artKinds: ART_KINDS, eras: ERAS, mapsOf: (e) => e.maps || (e.map ? [e.map] : []),
-  terms: TERMS, battles: BATTLES, art: ART, travellers: TRAVELLERS, routes: ROUTES, tours: TOURS, sources: SOURCES, coins: COINS });
+  terms: TERMS, battles: BATTLES, art: ART, travellers: TRAVELLERS, routes: ROUTES, tours: TOURS, sources: SOURCES, coins: COINS, portraits: PORTRAITS });
 localisePage(document);
 
 const TYPES = { sacred: T('Temples & shrines'), fort: T('Forts & palaces'), memorial: T('Tombs & memorials'), civic: T('Civic & engineering') };
@@ -572,6 +573,8 @@ const CARDS = {
       <h2>${esc(r.name)}</h2><p class="span">${esc(T('Reigned {span}', { span: reignText(r) }))}</p>
       ${r.title ? `<p class="ruler-title">${esc(T(r.title))}</p>` : ''}
       ${r.note ? `<p>${esc(r.note)}</p>` : ''}${r.listed ? `<p class="muted">${r.title ? T('Reign and title from the BharatRajya list of kings.') : T('Reign from the BharatRajya list of kings.')} <a class="src-link" href="#sources">${T('All sources →')}</a></p>` : ''}
+      ${portraitsOf(r.id).length ? `<h3>${T('In paintings')}</h3><ul class="works portraits">${portraitsOf(r.id).map((p) => `<li class="work"><figure><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"><figcaption><a href="${esc(p.record)}" rel="noopener" target="_blank">${esc(p.credit)}</a> · ${esc(p.licence)}</figcaption></figure>
+        <p><strong>${esc(p.name)}</strong> <span class="muted">${esc(p.date)}</span></p>${p.artist ? `<p class="muted">${esc(p.artist)}</p>` : ''}</li>`).join('')}</ul>` : ''}
       ${(r.built || []).length ? `<h3>${T('Built in this reign')}</h3>${builtList(r.built)}` : ''}
       ${coinsOf('ruler', r.id).length ? `<h3>${T('Coins of this reign')}</h3>${coinGrid(coinsOf('ruler', r.id))}` : ''}
       ${near.length ? `<h3>${esc(T('Other rulers of the {dynasty}', { dynasty: d.name }))}</h3><ul class="built">${near.map(rulerItem).join('')}</ul>

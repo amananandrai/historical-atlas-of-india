@@ -8,6 +8,7 @@ import { STYLES, FAMILIES, TERMS } from '../js/atlas/styles.js';
 import { BATTLES } from '../js/atlas/battles.js';
 import { ART, ART_KINDS } from '../js/atlas/art.js';
 import { COINS } from '../js/atlas/coins.js';
+import { PORTRAITS } from '../js/atlas/portraits.js';
 import { NOTES } from '../js/atlas/ruler-notes.js';
 import { TRAVELLERS, ROUTES } from '../js/atlas/routes.js';
 import { TOURS } from '../js/atlas/tours.js';
@@ -99,6 +100,16 @@ const listedIds = new Set(DYNASTIES.flatMap((d) => d.rulers.filter((r) => r.list
 for (const [id, note] of Object.entries(NOTES)) {
   if (!listedIds.has(id)) bad(`ruler note for ${id}: no such ruler from the list of kings`);
   if (!note || note.length > 260) bad(`ruler note for ${id}: empty or too long`);
+}
+
+// Rulers in paintings: each of a ruler who is there, its picture CC0 or public domain, with its record.
+const rulerIds = new Set(DYNASTIES.flatMap((d) => d.rulers.map((r) => r.id)));
+for (const p of PORTRAITS) {
+  unique('portrait', p.id);
+  if (!rulerIds.has(p.ruler)) bad(`portrait ${p.id}: no ruler ${p.ruler}`);
+  if (!p.name || !p.date || !p.where) bad(`portrait ${p.id}: lacks its name, date or museum`);
+  if (!(OPEN.includes(p.licence) && p.credit && /^https:\/\//.test(p.from || '') && /^https:\/\//.test(p.record || ''))) bad(`portrait ${p.id}: needs its source picture, a credit, its museum record and a CC0 or public-domain licence`);
+  if (p.img !== `img/portraits/${p.id}.webp` || !file(p.img)) bad(`portrait ${p.id}: no ${p.img} (tools/sync-portrait-images.py)`);
 }
 
 // Coins: each in a known dynasty, within its span; its ruler of that dynasty; its picture under an open
@@ -201,7 +212,7 @@ for (const e of ERAS) {
 const FIELDS = {
   dynasty: ['summary', 'builtAs'], ruler: ['note'], lane: ['note'], style: ['region', 'summary'], term: ['name', 'def'],
   battle: ['name', 'sides', 'result'], art: ['name', 'region', 'summary', 'look'], traveller: ['name', 'from', 'account', 'summary'],
-  route: ['name', 'summary', 'goods'], tour: ['name', 'summary'], monument: ['place', 'built'], coin: ['name', 'date', 'about'],
+  route: ['name', 'summary', 'goods'], tour: ['name', 'summary'], monument: ['place', 'built'], coin: ['name', 'date', 'about'], portrait: ['name', 'date', 'artist'],
 };
 const LISTS = { art: ['works', ['name', 'date', 'where']], tour: ['steps', ['title', 'text']] };
 function hindiText(kind, items) {
@@ -229,6 +240,7 @@ hindiText('route', ROUTES);
 hindiText('tour', TOURS);
 hindiText('monument', MONUMENTS);
 hindiText('coin', COINS);
+hindiText('portrait', PORTRAITS);
 if ((TEXT.sourceGroup || []).length !== SOURCES.length) bad(`hindi text: ${(TEXT.sourceGroup || []).length} source groups, not ${SOURCES.length}`);
 SOURCES.forEach((g, i) => {
   const t = (TEXT.sourceGroup || [])[i] || {};
@@ -250,7 +262,7 @@ for (const w of words) if (!(w in UI)) bad(`hindi: no interface word for “${w}
 for (const w of Object.keys(UI)) if (!words.has(w)) bad(`hindi: the interface word “${w}” is not used`);
 
 const rulers = DYNASTIES.reduce((n, d) => n + d.rulers.length, 0);
-console.log(`${DYNASTIES.length} dynasties, ${rulers} rulers, ${STYLES.length} styles, ${TERMS.length} terms, ${BATTLES.length} battles, ${ART.length} schools of art, ${COINS.length} coins, ${TRAVELLERS.length} travellers, ${ROUTES.length} trade routes, ${TOURS.length} tours, ${sourceCount} sources, ${mapCount} era maps`);
+console.log(`${DYNASTIES.length} dynasties, ${rulers} rulers, ${STYLES.length} styles, ${TERMS.length} terms, ${BATTLES.length} battles, ${ART.length} schools of art, ${COINS.length} coins, ${PORTRAITS.length} paintings of rulers, ${TRAVELLERS.length} travellers, ${ROUTES.length} trade routes, ${TOURS.length} tours, ${sourceCount} sources, ${mapCount} era maps`);
 // exitCode rather than exit(), so that a long report is not cut off when piped.
 if (problems.length) {
   console.log(problems.map((p) => `  ${p}`).join('\n'));
