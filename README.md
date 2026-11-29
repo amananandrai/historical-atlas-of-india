@@ -40,9 +40,9 @@ Every monument pin opens that monument's 3D model on the
   Kashmir and Ladakh (2019), and today's 28 states and 8 union territories.
 - **A pin for every monument standing by the chosen year**, with its style and the ruler it was built under:
   all 225 monuments of the monuments site, from Dholavira and Lothal to the New Pamban Bridge.
-- **Rulers and dynasties:** 129 dynasties and 1,798 rulers, from the Haryankas to the Prime Ministers
+- **Rulers and dynasties:** 132 dynasties and 1,821 rulers, from the Haryankas to the Prime Ministers
   of the Republic, each with a card (reign, capitals, the monuments built in their time, their battles).
-  171 rulers are written up with a note; the rest, with their reigns and titles, come from the
+  194 rulers are written up with a note; the rest, with their reigns and titles, come from the
   BharatRajya list of kings (`tools/import-rulers.py`). The era card lists who ruled in the chosen year,
   region by region, and a **dynasty chart** shows every region's dynasties across the era.
 - **Coins** (`#coins`): 15 coins of the Mauryas, Indo-Greeks, Kushans, Guptas and Mughals, from

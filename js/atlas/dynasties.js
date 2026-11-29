@@ -28,6 +28,16 @@ export const DYNASTIES = [
     rulers: [
       { id: 'bimbisara', name: 'Bimbisara', start: -544, end: -492, c: true, note: 'Took Anga by war and allied with Kosala and Vaishali by marriage; a patron of the Buddha.' },
       { id: 'ajatashatru', name: 'Ajatashatru', start: -492, end: -460, c: true, note: 'Defeated the Vajji confederacy and fortified Pataligrama on the Ganga, the later Pataliputra.' },
+      { id: 'udayin', name: 'Udayin', start: -460, end: -444, c: true, note: 'Ajatashatru’s son, who by tradition made Pataliputra, where the Son meets the Ganga, the capital of Magadha.' },
+    ],
+  },
+  {
+    id: 'shishunaga', name: 'Shishunaga', lane: 'north', start: -413, end: -345, c: true,
+    capitals: [['Pataliputra', 25.61, 85.14]],
+    summary: 'The house that followed the Haryankas in Magadha; it ended the rival kingdom of Avanti, and the second Buddhist council met at Vaishali in its time.',
+    rulers: [
+      { id: 'shishunaga', name: 'Shishunaga', start: -413, end: -395, c: true, note: 'Raised to the throne, by tradition, in place of the last Haryanka; he ended the kingdom of Avanti and its Pradyota kings.' },
+      { id: 'kalashoka', name: 'Kalashoka', start: -395, end: -367, c: true, note: 'Shishunaga’s son, also called Kakavarna; the second Buddhist council met at Vaishali in his reign.' },
     ],
   },
   {
@@ -47,6 +57,9 @@ export const DYNASTIES = [
       { id: 'chandragupta-maurya', name: 'Chandragupta Maurya', start: -321, end: -297, c: true, note: 'Overthrew the Nandas with Chanakya and won the north-west from Seleucus; Megasthenes lived at his court.' },
       { id: 'bindusara', name: 'Bindusara', start: -297, end: -273, c: true, note: 'Carried the empire into the Deccan.' },
       { id: 'ashoka', name: 'Ashoka', start: -268, end: -232, c: true, note: 'Conquered Kalinga, then turned to the dhamma and had his edicts cut on rocks and pillars across the empire.', built: ['sanchi-stupa', 'barabar-caves', 'ashokan-pillar-vaishali'] },
+      { id: 'dasharatha-maurya', name: 'Dasharatha Maurya', start: -232, end: -224, c: true, note: 'Ashoka’s grandson, who gave caves in the Nagarjuni hills, beside Barabar, to the Ajivika monks.' },
+      { id: 'samprati', name: 'Samprati', start: -224, end: -215, c: true, note: 'Remembered in Jain tradition as a great patron of the faith, as Ashoka is in the Buddhist.' },
+      { id: 'brihadratha', name: 'Brihadratha', start: -187, end: -185, c: true, note: 'The last Maurya, killed by his general Pushyamitra Shunga at a review of the army.' },
     ],
   },
   {
@@ -55,6 +68,27 @@ export const DYNASTIES = [
     summary: 'Successors of the Mauryas in the Ganga plain and Malwa.',
     rulers: [
       { id: 'pushyamitra-shunga', name: 'Pushyamitra Shunga', start: -185, end: -149, c: true, note: 'The general who killed the last Maurya; he fought the Indo-Greeks.' },
+      { id: 'agnimitra', name: 'Agnimitra', start: -149, end: -141, c: true, note: 'Pushyamitra’s son and his viceroy at Vidisha, the hero of Kalidasa’s play Malavikagnimitram.' },
+      { id: 'vasumitra', name: 'Vasumitra', start: -134, end: -124, c: true, note: 'Agnimitra’s son, who as a prince beat the Yavanas, the Greeks, on the Sindhu, as Kalidasa tells.' },
+      { id: 'bhagabhadra', name: 'Bhagabhadra', start: -110, end: -83, c: true, note: 'The king at Vidisha in whose reign Heliodorus, envoy of the Greek king Antialcidas, raised the Garuda pillar there.' },
+      { id: 'devabhuti', name: 'Devabhuti', start: -83, end: -73, c: true, note: 'The last Shunga, killed at the bidding of his minister Vasudeva, who founded the Kanva line.' },
+    ],
+  },
+  {
+    id: 'kanva', name: 'Kanva', lane: 'north', start: -73, end: -28, c: true,
+    capitals: [['Pataliputra', 25.61, 85.14]],
+    summary: 'Brahmin ministers who took Magadha from the last Shunga and ruled it for some forty-five years, until, the Puranas say, an Andhra (Satavahana) king ended them.',
+    rulers: [
+      { id: 'vasudeva-kanva', name: 'Vasudeva Kanva', start: -73, end: -64, c: true, note: 'Devabhuti’s minister, who had his king killed and took the throne.' },
+      { id: 'susharman', name: 'Susharman', start: -38, end: -28, c: true, note: 'The last Kanva, overthrown, in the Puranas’ account, by the Andhra king.' },
+    ],
+  },
+  {
+    id: 'mahameghavahana', name: 'Mahameghavahana of Kalinga', lane: 'east', start: -150, end: 0, c: true,
+    capitals: [['Kalinganagari (Sisupalgarh)', 20.22, 85.86]],
+    summary: 'The Chedi kings of Kalinga, known above all from Kharavela’s inscription in the Udayagiri caves near Bhubaneswar.',
+    rulers: [
+      { id: 'kharavela', name: 'Kharavela', start: -60, end: -40, c: true, note: 'King of Kalinga whose Hathigumpha inscription at Udayagiri tells his reign year by year: raids on Magadha and the south, and gifts to Jain monks. His dates are disputed, between the 2nd and 1st centuries BCE.' },
     ],
   },
   {
@@ -64,6 +98,7 @@ export const DYNASTIES = [
     rulers: [
       { id: 'demetrius-i', name: 'Demetrius I', start: -200, end: -180, c: true, note: 'King of Bactria whose conquests south of the Hindu Kush began the Indo-Greek kingdoms; his coins show him in an elephant-scalp helmet.' },
       { id: 'menander', name: 'Menander I', start: -165, end: -130, c: true, note: 'King Milinda of the Buddhist dialogue Milindapanha.' },
+      { id: 'antialcidas', name: 'Antialcidas', start: -115, end: -95, c: true, note: 'Indo-Greek king of Taxila whose envoy Heliodorus raised the Garuda pillar at Vidisha, at the court of the Shunga king Bhagabhadra.' },
       { id: 'eukratides-i', name: 'Eukratides I', start: -171, end: -145, c: true, note: 'A rival king of Bactria who took the Indo-Greek lands as far as Taxila; by Justin’s account his son murdered him on the way home.' },
     ],
   },
@@ -73,8 +108,14 @@ export const DYNASTIES = [
     summary: 'The first empire of the Deccan, whose trade reached Rome; the early caves at Ajanta were cut in its time.',
     built: ['ajanta-caves', 'karla-caves'],
     rulers: [
+      { id: 'simuka', name: 'Simuka', start: -100, end: -77, c: true, note: 'The founder, named first among the kings in the Naneghat cave inscription and in the Puranas.' },
+      { id: 'krishna-satavahana', name: 'Krishna', start: -77, end: -67, c: true, note: 'Simuka’s brother; an inscription of his officer is in the caves at Nashik.' },
+      { id: 'satakarni-i', name: 'Satakarni I', start: -67, end: -57, c: true, note: 'Lord of the Dakshinapatha, who twice made the horse sacrifice; his queen Naganika’s inscription at Naneghat records it.' },
+      { id: 'hala', name: 'Hala', start: 20, end: 24, c: true, note: 'The poet-king to whom the Gatha Saptashati, the Prakrit anthology of seven hundred verses, is credited.' },
       { id: 'gautamiputra-satakarni', name: 'Gautamiputra Satakarni', start: 106, end: 130, c: true, note: 'Defeated the Western Satraps; his mother’s inscription at Nasik lists his lands.' },
       { id: 'vasishthiputra-pulumavi', name: 'Vasishthiputra Pulumavi', start: 130, end: 158, c: true, note: 'Moved the kingdom’s centre east to the Krishna, where the stupa at Amaravati flourished.' },
+      { id: 'vasishthiputra-satakarni', name: 'Vasishthiputra Satakarni', start: 158, end: 170, c: true, note: 'Married a daughter of Rudradaman, the Western Satrap, as an inscription in the Kanheri caves records.' },
+      { id: 'yajna-sri-satakarni', name: 'Yajna Sri Satakarni', start: 170, end: 199, c: true, note: 'The last strong Satavahana, who won back the western Deccan from the Satraps; some of his coins show a ship.' },
     ],
   },
   {
@@ -83,6 +124,7 @@ export const DYNASTIES = [
     summary: 'Central Asian rulers from the Oxus to the Ganga; patrons of the Gandhara and Mathura schools of art.',
     rulers: [
       { id: 'kujula-kadphises', name: 'Kujula Kadphises', start: 30, end: 80, c: true, note: 'United the Yuezhi tribes and founded the empire.' },
+      { id: 'vima-takto', name: 'Vima Takto', start: 80, end: 113, c: true, note: 'Kujula’s son, named in the Rabatak inscription; his coins call him only “king of kings, the great saviour”.' },
       { id: 'vima-kadphises', name: 'Vima Kadphises', start: 113, end: 127, c: true, note: 'Carried Kushan rule into the plains of India and first struck Kushan coins in gold.' },
       { id: 'kanishka', name: 'Kanishka', start: 127, end: 150, c: true, note: 'Ruled from Bactria to the Ganga; his Rabatak inscription names Saketa, Kausambi and Pataliputra. A great patron of Buddhism.' },
       { id: 'huvishka', name: 'Huvishka', start: 150, end: 190, c: true, note: 'Kanishka’s successor, who ruled from Mathura as well as Bactria; his coins show more gods, Greek, Iranian and Indian, than any other Kushan’s.' },
@@ -95,6 +137,8 @@ export const DYNASTIES = [
     capitals: [['Ujjain', 23.18, 75.78]],
     summary: 'Saka rulers of Gujarat, Malwa and Sindh, the Deccan kings’ great rivals.',
     rulers: [
+      { id: 'nahapana', name: 'Nahapana', start: 119, end: 124, c: true, note: 'A Kshaharata satrap of the western Deccan, whose silver coins Gautamiputra Satakarni overstruck with his own after defeating him.' },
+      { id: 'chashtana', name: 'Chashtana', start: 120, end: 130, c: true, note: 'Founder of the line at Ujjain, which Ptolemy names as Ozene, the seat of “Tiastenes”; Rudradaman was his grandson.' },
       { id: 'rudradaman', name: 'Rudradaman I', start: 130, end: 150, c: true, note: 'Twice defeated the Satavahanas; his inscription at Junagadh is the first long one in Sanskrit.' },
     ],
   },
