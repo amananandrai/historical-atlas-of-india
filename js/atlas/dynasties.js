@@ -8,6 +8,8 @@
 // Indian People; Romila Thapar, Early India; Satish Chandra, Medieval India) and the monuments' own
 // records. `node tools/check-atlas.mjs` checks the dates, places and links.
 
+import { LISTED } from './ruler-lists.js';
+
 export const LANES = [
   { id: 'northwest', name: 'North-west', note: 'The Indus, the Punjab, Kashmir and Afghanistan' },
   { id: 'north', name: 'North', note: 'The Ganga and Yamuna plains, from Delhi to Magadha' },
@@ -91,8 +93,8 @@ export const DYNASTIES = [
     ],
   },
   {
-    id: 'gupta', name: 'Gupta', lane: 'north', start: 320, end: 550, c: true,
-    capitals: [['Pataliputra', 25.61, 85.14]],
+    id: 'gupta', name: 'Gupta', lane: 'north', start: 240, end: 570, c: true,
+    capitals: [['Pataliputra', 25.61, 85.14, 320, 570]],
     summary: 'The empire of the Ganga plain in a classical age of Sanskrit letters, science and temple building.',
     built: ['mahabodhi-temple', 'dhamek-stupa'],
     rulers: [
@@ -276,7 +278,7 @@ export const DYNASTIES = [
     ],
   },
   {
-    id: 'chahamana', name: 'Chahamana (Chauhan)', lane: 'west', start: 900, end: 1194, c: true,
+    id: 'chahamana', name: 'Chahamana (Chauhan)', lane: 'west', start: 551, end: 1194, c: true,
     capitals: [['Ajmer', 26.45, 74.64]],
     summary: 'Rajput kings of Sambhar and Ajmer.',
     rulers: [
@@ -284,8 +286,8 @@ export const DYNASTIES = [
     ],
   },
   {
-    id: 'eastern-ganga', name: 'Eastern Ganga', lane: 'east', start: 1078, end: 1434,
-    capitals: [['Cuttack', 20.46, 85.88]],
+    id: 'eastern-ganga', name: 'Eastern Ganga', lane: 'east', start: 496, end: 1434, c: true,
+    capitals: [['Kalinganagara (Mukhalingam)', 18.6, 84.0, 496, 1135], ['Cuttack', 20.46, 85.88, 1135, 1434]],
     summary: 'Kings of Odisha who built its greatest temples.',
     rulers: [
       { id: 'anantavarman-chodaganga', name: 'Anantavarman Chodaganga', start: 1078, end: 1147, note: 'Ruled from the Ganga to the Godavari and began the Jagannath temple at Puri.', built: ['jagannath-puri-temple'] },
@@ -340,6 +342,12 @@ export const DYNASTIES = [
       { id: 'muhammad-bin-tughluq', name: 'Muhammad bin Tughluq', start: 1325, end: 1351, note: 'Moved his capital to Daulatabad and back, and tried a token copper coinage; Ibn Battuta served him.', built: ['daulatabad-fort'] },
       { id: 'firuz-shah-tughlaq', name: 'Firuz Shah Tughlaq', start: 1351, end: 1388, note: 'Builder of canals and towns; rebuilt the top of the Qutub Minar.' },
     ],
+  },
+  {
+    id: 'sayyid', name: 'Sayyid', lane: 'north', start: 1414, end: 1451,
+    capitals: [['Delhi', 28.61, 77.21]],
+    summary: 'Sultans of a shrunken Delhi after Timur, the first of them his governor Khizr Khan, until the last gave the throne to Bahlul Lodi.',
+    rulers: [],
   },
   {
     id: 'lodi', name: 'Lodi', lane: 'north', start: 1451, end: 1526,
@@ -424,8 +432,8 @@ export const DYNASTIES = [
     ],
   },
   {
-    id: 'rathore', name: 'Rathore of Marwar', lane: 'west', start: 1438, end: 1949,
-    capitals: [['Jodhpur', 26.3, 73.02, 1459, 1949]],
+    id: 'rathore', name: 'Rathore of Marwar', lane: 'west', start: 1226, end: 1949, c: true,
+    capitals: [['Mandore', 26.35, 73.05, 1395, 1459], ['Jodhpur', 26.3, 73.02, 1459, 1949]],
     summary: 'Rajput rulers of Marwar in the Thar.',
     rulers: [
       { id: 'rao-jodha', name: 'Rao Jodha', start: 1438, end: 1489, note: 'Founded Jodhpur and its fort, Mehrangarh, in 1459.', built: ['mehrangarh-fort'] },
@@ -533,16 +541,43 @@ export const DYNASTIES = [
       { id: 'raghunath-singha', name: 'Raghunath Singha I', start: 1626, end: 1656, c: true, note: 'Built the Shyam Rai temple (1643) and the Jor Bangla (1655) at Bishnupur.' },
     ],
   },
+  // The five sultanates that followed the Bahmanis.
   {
-    id: 'deccan-sultanates', name: 'Deccan sultanates', lane: 'deccan', start: 1490, end: 1687,
-    capitals: [['Bijapur', 16.83, 75.71], ['Golconda', 17.38, 78.4], ['Ahmadnagar', 19.09, 74.74, 1490, 1636]],
-    summary: 'The five kingdoms that followed the Bahmanis: Bijapur, Golconda, Ahmadnagar, Berar and Bidar.',
+    id: 'ahmadnagar', name: 'Nizam Shahi of Ahmadnagar', lane: 'deccan', start: 1490, end: 1636,
+    capitals: [['Ahmadnagar', 19.09, 74.74]],
+    summary: 'The first of the five sultanates that followed the Bahmanis; Chand Bibi defended it against Akbar, and Malik Ambar kept it alive against the Mughals until 1636.',
+    rulers: [
+      { id: 'malik-ambar', name: 'Malik Ambar (regent)', start: 1600, end: 1626, note: 'Ethiopian-born regent of Ahmadnagar who held the Mughals off for a generation.' },
+    ],
+  },
+  {
+    id: 'berar', name: 'Imad Shahi of Berar', lane: 'deccan', start: 1490, end: 1574,
+    capitals: [['Ellichpur (Achalpur)', 21.26, 77.51]],
+    summary: 'The smallest of the five sultanates, taken by Ahmadnagar in 1574.',
+    rulers: [],
+  },
+  {
+    id: 'bidar', name: 'Barid Shahi of Bidar', lane: 'deccan', start: 1492, end: 1619,
+    capitals: [['Bidar', 17.91, 77.52]],
+    summary: 'The Bahmani ministers who kept the old capital at Bidar until Bijapur took it in 1619.',
+    rulers: [],
+  },
+  {
+    id: 'bijapur', name: 'Adil Shahi of Bijapur', lane: 'deccan', start: 1490, end: 1686,
+    capitals: [['Bijapur', 16.83, 75.71]],
+    summary: 'The greatest of the five sultanates, builders of the Gol Gumbaz, until Aurangzeb took Bijapur in 1686.',
+    rulers: [
+      { id: 'ibrahim-adil-shah-ii', name: 'Ibrahim Adil Shah II', start: 1580, end: 1627, note: 'Sultan of Bijapur, a musician and the author of the songs of the Kitab-i-Nauras; his tomb is the Ibrahim Rauza.', built: ['ibrahim-rauza'] },
+      { id: 'muhammad-adil-shah', name: 'Muhammad Adil Shah', start: 1627, end: 1656, note: 'Sultan of Bijapur, whose tomb is the Gol Gumbaz.', built: ['gol-gumbaz'] },
+    ],
+  },
+  {
+    id: 'golconda', name: 'Qutb Shahi of Golconda', lane: 'deccan', start: 1518, end: 1687,
+    capitals: [['Golconda', 17.38, 78.4, 1518, 1591], ['Hyderabad', 17.36, 78.47, 1591, 1687]],
+    summary: 'Sultans of the Telugu country and its diamond mines, founders of Hyderabad, until Aurangzeb took Golconda in 1687.',
     built: ['golconda-fort', 'qutb-shahi-tombs', 'mecca-masjid-hyderabad'],
     rulers: [
       { id: 'muhammad-quli-qutb-shah', name: 'Muhammad Quli Qutb Shah', start: 1580, end: 1612, note: 'Sultan of Golconda; founded Hyderabad and built the Charminar.', built: ['charminar'] },
-      { id: 'ibrahim-adil-shah-ii', name: 'Ibrahim Adil Shah II', start: 1580, end: 1627, note: 'Sultan of Bijapur, a musician and the author of the songs of the Kitab-i-Nauras; his tomb is the Ibrahim Rauza.', built: ['ibrahim-rauza'] },
-      { id: 'malik-ambar', name: 'Malik Ambar (regent)', start: 1600, end: 1626, note: 'Ethiopian-born regent of Ahmadnagar who held the Mughals off for a generation.' },
-      { id: 'muhammad-adil-shah', name: 'Muhammad Adil Shah', start: 1627, end: 1656, note: 'Sultan of Bijapur, whose tomb is the Gol Gumbaz.', built: ['gol-gumbaz'] },
     ],
   },
   {
@@ -592,7 +627,6 @@ export const DYNASTIES = [
       { id: 'shivaji', name: 'Shivaji', start: 1674, end: 1680, note: 'Built a kingdom of hill forts against Bijapur and the Mughals; crowned at Raigad in 1674.' },
       { id: 'bajirao-i', name: 'Bajirao I (Peshwa)', start: 1720, end: 1740, note: 'Carried Maratha power north to Malwa and the gates of Delhi; built the Shaniwar Wada at Pune.', built: ['shaniwar-wada'] },
       { id: 'balaji-bajirao', name: 'Balaji Bajirao (Peshwa)', start: 1740, end: 1761, note: 'Ruled from Pune; his army was routed at the third battle of Panipat.', built: ['trimbakeshwar-temple'] },
-      { id: 'ahilyabai-holkar', name: 'Ahilyabai Holkar', start: 1767, end: 1795, note: 'Queen of Indore who rebuilt temples across India, among them Kashi Vishwanath and Grishneshwar.', built: ['kashi-vishwanath-temple', 'grishneshwar-temple'] },
     ],
   },
   {
@@ -633,7 +667,7 @@ export const DYNASTIES = [
     ],
   },
   {
-    id: 'gaekwad', name: 'Gaekwads of Baroda', lane: 'west', start: 1721, end: 1949,
+    id: 'gaekwad', name: 'Gaekwads of Baroda', lane: 'west', start: 1721, end: 1951,
     capitals: [['Baroda', 22.31, 73.18]],
     summary: 'Maratha rulers of Baroda in Gujarat.',
     rulers: [
@@ -677,6 +711,303 @@ export const DYNASTIES = [
     rulers: [
       { id: 'ranjit-singh', name: 'Ranjit Singh', start: 1801, end: 1839, note: 'United the Punjab, took Multan, Kashmir and Peshawar, gilded the Harmandir Sahib and raised the shrine at Nanded.', built: ['takht-sri-hazur-sahib'] },
     ],
+  },
+  // ---------- more kingdoms, whose rulers come from the BharatRajya list of kings (js/atlas/ruler-lists.js) ----------
+  {
+    id: 'kadamba', name: 'Kadamba of Banavasi', lane: 'deccan', start: 345, end: 550, c: true,
+    capitals: [['Banavasi', 14.53, 75.02]],
+    summary: 'The first kingdom of the Kannada country, founded by the Brahmin Mayurasharman, until the Chalukyas of Badami took its lands.',
+    rulers: [],
+  },
+  {
+    id: 'aulikara', name: 'Aulikara of Dasapura', lane: 'west', start: 437, end: 545, c: true,
+    capitals: [['Dasapura (Mandsaur)', 24.07, 75.07]],
+    summary: 'Kings of Mandsaur in Malwa; Yashodharman defeated the Huna king Mihirakula and raised victory pillars at Sondani.',
+    rulers: [],
+  },
+  {
+    id: 'alchon', name: 'Alchon Huns', lane: 'northwest', start: 460, end: 560, c: true,
+    capitals: [['Sakala (Sialkot)', 32.49, 74.53]],
+    summary: 'Huna invaders from Bactria whose kings Toramana and Mihirakula broke the Gupta empire in the north-west, until Yashodharman of Mandsaur drove them back.',
+    rulers: [],
+  },
+  {
+    id: 'maitraka', name: 'Maitraka of Valabhi', lane: 'west', start: 470, end: 776, c: true,
+    capitals: [['Valabhi', 21.89, 71.88]],
+    summary: 'Kings of Saurashtra for three centuries, whose capital Valabhi was a great centre of Buddhist and Jain learning until the Arabs sacked it.',
+    rulers: [],
+  },
+  {
+    id: 'later-gupta', name: 'Later Guptas of Magadha', lane: 'north', start: 490, end: 750, c: true,
+    capitals: [['Magadha (Pataliputra)', 25.61, 85.14]],
+    summary: 'A line of Gupta kings in Magadha and Malwa, not known to be of the imperial house, who fought the Maukharis and later served and outlived Harsha.',
+    rulers: [],
+  },
+  {
+    id: 'vishnukundin', name: 'Vishnukundin', lane: 'deccan', start: 500, end: 631, c: true,
+    capitals: [['Indrapalanagara', 17.27, 79.07]],
+    summary: 'Kings of the Krishna–Godavari country between the Satavahanas and the Eastern Chalukyas, to whom the cave temples of Undavalli are given.',
+    rulers: [],
+  },
+  {
+    id: 'maukhari', name: 'Maukhari', lane: 'north', start: 500, end: 606, c: true,
+    capitals: [['Kannauj', 27.05, 79.92]],
+    summary: 'Kings of Kannauj after the Guptas; the murder of the last, Grahavarman, Harsha’s brother-in-law, brought Kannauj to Harsha.',
+    rulers: [],
+  },
+  {
+    id: 'kamarupa', name: 'Kamarupa', lane: 'east', start: 350, end: 1256, c: true,
+    capitals: [['Pragjyotishpura (Guwahati)', 26.14, 91.74, 350, 650], ['Haruppeshwara (Tezpur)', 26.63, 92.8, 650, 900], ['Durjaya (Guwahati)', 26.19, 91.69, 900, 1256]],
+    summary: 'The kingdom of Assam under three houses, the Varmans, the Mlechchhas and the Palas; Bhaskaravarman, Harsha’s ally, received Xuanzang.',
+    rulers: [],
+  },
+  {
+    id: 'pandya', name: 'Pandya', lane: 'south', start: 590, end: 1650, c: true,
+    capitals: [['Madurai', 9.92, 78.12, 590, 1335], ['Tenkasi', 8.96, 77.3, 1335, 1650]],
+    summary: 'The ancient kings of Madurai, rivals of the Pallavas and the Cholas and the strongest power of the south in the 13th century, when Marco Polo came; a later line ruled at Tenkasi.',
+    rulers: [],
+  },
+  {
+    id: 'gauda', name: 'Gauda (Shashanka)', lane: 'east', start: 600, end: 637, c: true,
+    capitals: [['Karnasuvarna', 24.03, 88.18]],
+    summary: 'Shashanka’s kingdom in Bengal; he killed Harsha’s brother Rajyavardhana and held out against Harsha.',
+    rulers: [],
+  },
+  {
+    id: 'eastern-chalukya', name: 'Eastern Chalukya of Vengi', lane: 'deccan', start: 624, end: 1076,
+    capitals: [['Vengi', 16.79, 81.13, 624, 1020], ['Rajahmundry', 17.0, 81.78, 1020, 1076]],
+    summary: 'A branch of the Badami Chalukyas that ruled the Krishna–Godavari delta for four centuries, then joined the Chola house; Nannaya began the Telugu Mahabharata at Rajaraja Narendra’s court.',
+    rulers: [],
+  },
+  {
+    id: 'sindh-chach', name: 'Brahmin dynasty of Sindh', lane: 'northwest', start: 632, end: 724, c: true,
+    capitals: [['Aror', 27.66, 68.99]],
+    summary: 'The house of Chach, which ruled Sindh from Aror until Raja Dahir fell to Muhammad bin Qasim’s Arab army in 712.',
+    rulers: [],
+  },
+  {
+    id: 'guhila', name: 'Guhila of Mewar', lane: 'west', start: 566, end: 1303, c: true,
+    capitals: [['Nagda', 24.67, 73.73, 566, 1226], ['Chittor', 24.89, 74.65, 1226, 1303]],
+    summary: 'The house of Bappa Rawal that ruled Mewar until Alauddin Khalji took Chittor in 1303; its Sisodia branch won Mewar back.',
+    rulers: [],
+  },
+  {
+    id: 'tomara-delhi', name: 'Tomara of Delhi', lane: 'north', start: 736, end: 1152, c: true,
+    capitals: [['Dhillika (Lal Kot)', 28.52, 77.18]],
+    summary: 'Rajput kings held by tradition to have founded Dhillika, the first city of Delhi; Anangapala II built Lal Kot, and the Chauhans took the city from them.',
+    rulers: [],
+  },
+  {
+    id: 'bhauma-kara', name: 'Bhauma-Kara', lane: 'east', start: 736, end: 950, c: true,
+    capitals: [['Guheshvarapataka (Jajpur)', 20.85, 86.33]],
+    summary: 'Kings and queens of coastal Odisha, patrons of Buddhism at first; six queens ruled in turn in the 9th and 10th centuries.',
+    rulers: [],
+  },
+  {
+    id: 'hindu-shahi', name: 'Hindu Shahi', lane: 'northwest', start: 822, end: 1026, c: true,
+    capitals: [['Udabhanda (Hund)', 34.01, 72.43]],
+    summary: 'Kings of Kabul and Gandhara who held the north-west until Mahmud of Ghazni; Jayapala and Anandapala fought him in the Punjab.',
+    rulers: [],
+  },
+  {
+    id: 'kalachuri-tripuri', name: 'Kalachuri of Tripuri', lane: 'north', start: 841, end: 1211, c: true,
+    capitals: [['Tripuri', 23.13, 79.87]],
+    summary: 'The Chedi kings of the upper Narmada, who under Gangeyadeva and Lakshmikarna were for a time the greatest power of the north.',
+    rulers: [],
+  },
+  {
+    id: 'chera-perumal', name: 'Chera Perumals of Mahodayapuram', lane: 'south', start: 844, end: 1122, c: true,
+    capitals: [['Mahodayapuram (Kodungallur)', 10.22, 76.2]],
+    summary: 'The kings of Kerala at the port of Kodungallur, whose copper plates record grants to Jewish and Christian traders.',
+    rulers: [],
+  },
+  {
+    id: 'utpala', name: 'Utpala of Kashmir', lane: 'northwest', start: 855, end: 939, c: true,
+    capitals: [['Avantipura', 33.92, 75.01]],
+    summary: 'Kings of Kashmir after the Karkotas; Avantivarman’s minister Suyya tamed the floods of the Jhelum.',
+    rulers: [],
+  },
+  {
+    id: 'chudasama', name: 'Chudasama of Junagadh', lane: 'west', start: 875, end: 1472, c: true,
+    capitals: [['Junagadh', 21.52, 70.46]],
+    summary: 'Kings of Saurashtra for six centuries, first at Vanthali and then in Junagadh’s fort of Uparkot, until Mahmud Begada took it in 1472.',
+    rulers: [],
+  },
+  {
+    id: 'lohara', name: 'Lohara of Kashmir', lane: 'northwest', start: 1003, end: 1171, c: true,
+    capitals: [['Srinagar', 34.08, 74.8]],
+    summary: 'The house of Queen Didda’s family, under which Kalhana wrote the Rajatarangini, the chronicle of the kings of Kashmir.',
+    rulers: [],
+  },
+  {
+    id: 'sena', name: 'Sena', lane: 'east', start: 1070, end: 1230, c: true,
+    capitals: [['Nabadwip', 23.41, 88.37, 1096, 1204], ['Vikrampur', 23.55, 90.4, 1204, 1230]],
+    summary: 'Kings who followed the Palas in Bengal; Lakshmana Sena fled Nabadwip before Bakhtiyar Khalji in 1204, and his sons held on in the east.',
+    rulers: [],
+  },
+  {
+    id: 'gahadavala', name: 'Gahadavala', lane: 'north', start: 1089, end: 1194,
+    capitals: [['Kannauj', 27.05, 79.92], ['Varanasi', 25.32, 83.0]],
+    summary: 'Kings of Kannauj and Varanasi; the last, Jayachandra (Jaichand), fell to Muhammad of Ghor at Chandawar in 1194.',
+    rulers: [],
+  },
+  {
+    id: 'chutia', name: 'Chutia of Sadiya', lane: 'east', start: 1187, end: 1524,
+    capitals: [['Sadiya', 27.83, 95.67]],
+    summary: 'Kings of the upper Brahmaputra, east of the Ahom, until the Ahom took Sadiya in 1523–24.',
+    rulers: [],
+  },
+  {
+    id: 'ranthambhor', name: 'Chauhan of Ranthambhor', lane: 'west', start: 1194, end: 1301,
+    capitals: [['Ranthambhor', 26.02, 76.46]],
+    summary: 'Prithviraj Chauhan’s descendants, who held the fort of Ranthambhor until Hammiradeva fell to Alauddin Khalji in 1301.',
+    rulers: [],
+  },
+  {
+    id: 'vaghela', name: 'Vaghela', lane: 'west', start: 1244, end: 1304,
+    capitals: [['Anahilavada (Patan)', 23.85, 72.12]],
+    summary: 'The last Hindu kings of Gujarat, cousins of the Chaulukyas; Karna Vaghela lost Gujarat to Alauddin Khalji’s armies in 1299–1304.',
+    rulers: [],
+  },
+  {
+    id: 'reddy', name: 'Reddy of Kondavidu', lane: 'deccan', start: 1325, end: 1448,
+    capitals: [['Addanki', 15.81, 79.97, 1325, 1353], ['Kondavidu', 16.26, 80.26, 1353, 1424], ['Rajahmundry', 17.0, 81.78, 1395, 1448]],
+    summary: 'Telugu chiefs who threw off the Delhi Sultanate after the Kakatiyas fell and ruled coastal Andhra, patrons of Telugu poetry.',
+    rulers: [],
+  },
+  {
+    id: 'kashmir-sultanate', name: 'Sultanate of Kashmir', lane: 'northwest', start: 1339, end: 1589,
+    capitals: [['Srinagar', 34.08, 74.8]],
+    summary: 'The Shah Mir and then the Chak sultans of Kashmir, among them Zain-ul-Abidin, the Budshah, until Akbar annexed the valley.',
+    rulers: [],
+  },
+  {
+    id: 'khandesh', name: 'Faruqi of Khandesh', lane: 'deccan', start: 1388, end: 1601,
+    capitals: [['Thalner', 21.26, 74.97, 1388, 1400], ['Burhanpur', 21.31, 76.23, 1400, 1601]],
+    summary: 'Sultans of the Tapti valley, whose fortress of Asirgarh fell to Akbar in 1601.',
+    rulers: [],
+  },
+  {
+    id: 'jaunpur', name: 'Sharqi of Jaunpur', lane: 'north', start: 1394, end: 1479,
+    capitals: [['Jaunpur', 25.75, 82.69]],
+    summary: 'Sultans of the eastern Ganga plain after Timur’s raid, builders of Jaunpur’s great mosques, until Bahlul Lodi took the city.',
+    rulers: [],
+  },
+  {
+    id: 'gajapati', name: 'Gajapati (Suryavamshi)', lane: 'east', start: 1434, end: 1541,
+    capitals: [['Cuttack', 20.46, 85.88]],
+    summary: 'Kings of Odisha after the Eastern Gangas; Kapilendra Deva ruled from the Ganga to the Kaveri, and Prataparudra Deva was Chaitanya’s disciple.',
+    rulers: [],
+  },
+  {
+    id: 'kumaon-chand', name: 'Chand of Kumaon', lane: 'north', start: 1437, end: 1790, c: true,
+    capitals: [['Champawat', 29.34, 80.09, 1437, 1563], ['Almora', 29.6, 79.66, 1563, 1790]],
+    summary: 'Kings of Kumaon, who moved their capital from Champawat to Almora, until the Gurkhas took it in 1790.',
+    rulers: [],
+  },
+  {
+    id: 'bikaner', name: 'Rathore of Bikaner', lane: 'west', start: 1465, end: 1950,
+    capitals: [['Bikaner', 28.02, 73.31]],
+    summary: 'A branch of the Rathores founded in the Thar by Rao Bika, son of Rao Jodha; Ganga Singh brought it the Ganga Canal.',
+    rulers: [],
+  },
+  {
+    id: 'garha', name: 'Gond kings of Garha', lane: 'north', start: 1480, end: 1564, c: true,
+    capitals: [['Garha', 23.13, 79.9]],
+    summary: 'The Gond kingdom of Garha-Katanga on the upper Narmada; Rani Durgavati died fighting Akbar’s army in 1564.',
+    rulers: [],
+  },
+  {
+    id: 'garhwal', name: 'Panwar of Garhwal', lane: 'north', start: 1500, end: 1804, c: true,
+    capitals: [['Srinagar (Garhwal)', 30.22, 78.78]],
+    summary: 'Kings who united the fifty-two chiefdoms of Garhwal and ruled from Srinagar on the Alaknanda until the Gurkhas took it in 1804.',
+    rulers: [],
+  },
+  {
+    id: 'kachari', name: 'Dimasa Kachari', lane: 'east', start: 1500, end: 1832, c: true,
+    capitals: [['Khaspur', 24.85, 92.85]],
+    summary: 'The Dimasa kingdom, driven by the Ahom from Dimapur to Maibong and then to Khaspur in the Barak valley, until the British annexed Cachar in 1832.',
+    rulers: [],
+  },
+  {
+    id: 'thanjavur-nayak', name: 'Nayaks of Thanjavur', lane: 'south', start: 1532, end: 1673,
+    capitals: [['Thanjavur', 10.79, 79.14]],
+    summary: 'Vijayanagara’s governors of the Kaveri delta, patrons of Carnatic music, until Madurai took Thanjavur in 1673.',
+    rulers: [],
+  },
+  {
+    id: 'sikkim', name: 'Namgyal of Sikkim', lane: 'east', start: 1642, end: 1975,
+    capitals: [['Yuksom', 27.37, 88.22, 1642, 1670], ['Rabdentse', 27.29, 88.27, 1670, 1793], ['Tumlong', 27.4, 88.58, 1793, 1894], ['Gangtok', 27.33, 88.61, 1894, 1975]],
+    summary: 'The Chogyals of Sikkim, consecrated at Yuksom in 1642, under British and then Indian protection until Sikkim became India’s twenty-second state in 1975.',
+    rulers: [],
+  },
+  {
+    id: 'thanjavur-maratha', name: 'Bhonsle of Thanjavur', lane: 'south', start: 1674, end: 1855,
+    capitals: [['Thanjavur', 10.79, 79.14]],
+    summary: 'The Maratha kings of the Kaveri delta, founded by Shivaji’s half-brother Ekoji; Serfoji II built up the Saraswati Mahal library.',
+    rulers: [],
+  },
+  {
+    id: 'bharatpur', name: 'Jat kings of Bharatpur', lane: 'west', start: 1683, end: 1947, c: true,
+    capitals: [['Bharatpur', 27.22, 77.49, 1733, 1947]],
+    summary: 'Jat chiefs who rose against the Mughals near Agra; Suraj Mal took Agra in 1761, and Bharatpur’s mud fort held off the British in 1805.',
+    rulers: [],
+  },
+  {
+    id: 'kolhapur', name: 'Bhonsle of Kolhapur', lane: 'deccan', start: 1710, end: 1949,
+    capitals: [['Panhala', 16.81, 74.11, 1710, 1788], ['Kolhapur', 16.7, 74.24, 1788, 1949]],
+    summary: 'The line of Shivaji’s younger son Rajaram, set up by Tarabai; Shahu Maharaj reserved posts for the backward classes in 1902.',
+    rulers: [],
+  },
+  {
+    id: 'arcot', name: 'Nawabs of the Carnatic', lane: 'south', start: 1710, end: 1855,
+    capitals: [['Arcot', 12.9, 79.32, 1710, 1768], ['Madras (Chepauk)', 13.06, 80.28, 1768, 1855]],
+    summary: 'The Mughal governors of the Carnatic at Arcot; the British and the French fought over their throne, and the Company took their lands in 1801.',
+    rulers: [],
+  },
+  {
+    id: 'patiala', name: 'Phulkian of Patiala', lane: 'northwest', start: 1714, end: 1948, c: true,
+    capitals: [['Patiala', 30.34, 76.39, 1763, 1948]],
+    summary: 'Sikh chiefs who became the largest of the Punjab’s princely states; Ala Singh founded Patiala in 1763.',
+    rulers: [],
+  },
+  {
+    id: 'holkar', name: 'Holkar of Indore', lane: 'west', start: 1731, end: 1948,
+    capitals: [['Indore', 22.72, 75.86, 1731, 1767], ['Maheshwar', 22.18, 75.59, 1767, 1818], ['Indore', 22.72, 75.86, 1818, 1948]],
+    summary: 'A Maratha house that rose under the Peshwas to rule Malwa from Indore and, under Ahilyabai, from Maheshwar.',
+    rulers: [
+      { id: 'ahilyabai-holkar', name: 'Ahilyabai Holkar', start: 1767, end: 1795, note: 'Queen of Indore who rebuilt temples across India, among them Kashi Vishwanath and Grishneshwar.', built: ['kashi-vishwanath-temple', 'grishneshwar-temple'] },
+    ],
+  },
+  {
+    id: 'bhonsle-nagpur', name: 'Bhonsle of Nagpur', lane: 'deccan', start: 1739, end: 1853,
+    capitals: [['Nagpur', 21.15, 79.09]],
+    summary: 'A Maratha house that ruled Berar and Gondwana from Nagpur and raided Bengal and Orissa, until Dalhousie annexed Nagpur in 1853.',
+    rulers: [],
+  },
+  {
+    id: 'durrani', name: 'Durrani', lane: 'northwest', start: 1747, end: 1823,
+    capitals: [['Kandahar', 31.61, 65.71, 1747, 1776], ['Kabul', 34.53, 69.17, 1776, 1823]],
+    summary: 'The Afghan empire of Ahmad Shah Durrani, who invaded India again and again and crushed the Marathas at Panipat in 1761.',
+    rulers: [],
+  },
+  {
+    id: 'jhansi', name: 'Newalkar of Jhansi', lane: 'north', start: 1769, end: 1858,
+    capitals: [['Jhansi', 25.45, 78.57]],
+    summary: 'Maratha governors of Jhansi who became its rajas; the Company annexed it in 1854, and Rani Lakshmibai died fighting the British in 1858.',
+    rulers: [],
+  },
+  {
+    id: 'talpur', name: 'Talpur Mirs of Sindh', lane: 'northwest', start: 1783, end: 1843,
+    capitals: [['Hyderabad (Sindh)', 25.39, 68.37]],
+    summary: 'Baloch chiefs who ruled Sindh from Hyderabad until Charles Napier conquered it at Miani in 1843.',
+    rulers: [],
+  },
+  {
+    id: 'dogra', name: 'Dogra of Jammu and Kashmir', lane: 'northwest', start: 1846, end: 1952,
+    capitals: [['Jammu', 32.73, 74.86], ['Srinagar', 34.08, 74.8]],
+    summary: 'Gulab Singh, Ranjit Singh’s governor of Jammu, bought Kashmir from the Company by the Treaty of Amritsar in 1846; Hari Singh acceded to India in 1947.',
+    rulers: [],
   },
   // ---------- the European powers ----------
   {
@@ -727,7 +1058,35 @@ export const DYNASTIES = [
       { id: 'mountbatten', name: 'Lord Mountbatten', start: 1947, end: 1947, note: 'The last Viceroy, who brought forward the date of independence.' },
     ],
   },
+  {
+    id: 'republic-india', name: 'Republic of India', lane: 'north', start: 1947, end: new Date().getFullYear(),
+    capitals: [['New Delhi', 28.61, 77.21]],
+    summary: 'India since independence, a republic from 26 January 1950; its rulers here are its Prime Ministers.',
+    built: ['vidhana-soudha', 'supreme-court-of-india', 'capitol-complex', 'satish-dhawan-space-centre', 'kargil-war-memorial', 'national-war-memorial',
+      'statue-of-unity', 'chenab-rail-bridge', 'new-parliament-house', 'new-pamban-bridge'],
+    rulers: [],
+  },
 ];
+
+// Each dynasty's rulers in full: those written up above, and the rest from the BharatRajya list of kings
+// (js/atlas/ruler-lists.js, made by tools/import-rulers.py), in the order of their reigns. A listed ruler
+// has a reign (or, if restored or re-elected, its reigns) and often a title, but no note; reigns before
+// 1000 are taken as approximate.
+for (const d of DYNASTIES) {
+  for (const [id, name, start, end, title, reigns] of LISTED[d.id] || []) {
+    d.rulers.push({ id, name, start, end, ...(start < 1000 ? { c: true } : {}), ...(title ? { title } : {}), ...(reigns ? { reigns } : {}), listed: true });
+  }
+  d.rulers.sort((a, b) => a.start - b.start || a.end - b.end);
+}
+
+// A ruler's reigns: most have one, from start to end.
+export const reignsOf = (r) => r.reigns || [[r.start, r.end]];
+// Who was ruling a dynasty in a year. Where reigns overlap (a regent and a king, a viceroy under an
+// empress), the ruler written up in the atlas comes first, then the one who came to power last.
+export function rulerAt(d, year) {
+  const now = d.rulers.filter((r) => reignsOf(r).some(([a, b]) => a <= year && year <= b));
+  return now.sort((p, q) => !!p.listed - !!q.listed || q.start - p.start)[0];
+}
 
 // The dynasties whose span holds a year, in lane order.
 export const reigningAt = (year) => {

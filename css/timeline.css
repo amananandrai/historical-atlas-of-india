@@ -231,8 +231,8 @@
 .works figcaption a { color: inherit; }
 
 /* the dynasty chart */
-.tl-chart { grid-area: chart; border-top: 1px solid var(--line); background: var(--bg); padding: 6px 12px 4px; }
-.tl-chart svg { display: block; width: 100%; height: auto; max-height: 230px; }
+.tl-chart { grid-area: chart; border-top: 1px solid var(--line); background: var(--bg); padding: 6px 12px 4px; max-height: 240px; overflow-y: auto; }
+.tl-chart svg { display: block; }
 .tl-chart .axis { font: 500 11px var(--font-body); fill: var(--muted); }
 .tl-chart .lane { font: 600 11px var(--font-body); fill: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
 .tl-chart .tick { stroke: var(--line); }
@@ -257,6 +257,7 @@
 .tl-card .eyebrow { margin: 0; color: var(--muted); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
 .tl-card h2 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.15; text-wrap: balance; }
 .tl-card .span { margin: 2px 0 0; color: var(--accent); font-weight: 600; }
+.tl-card .ruler-title { margin: 2px 0 0; color: var(--muted); font-style: italic; }
 .tl-card h3 { margin: 16px 0 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .tl-card p { margin: 0; }
 .tl-card ul { margin: 0; padding: 0; list-style: none; }

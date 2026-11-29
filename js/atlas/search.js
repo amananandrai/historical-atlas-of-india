@@ -1,7 +1,7 @@
 // The atlas's search: one index of rulers, dynasties, capitals, styles, building parts, battles,
 // schools of art and their works, travellers, trade routes, tours, monuments and eras, each with the address it opens. Years are understood too: "1605", "250 BCE",
 // "250 bc", "-250".
-import { DYNASTIES, RULERS } from './dynasties.js';
+import { DYNASTIES, RULERS, reignsOf } from './dynasties.js';
 import { FAMILIES, STYLES, TERMS } from './styles.js';
 import { BATTLES } from './battles.js';
 import { ART } from './art.js';
@@ -24,7 +24,7 @@ export function buildIndex({ monuments, eras, formatYear, spanText }) {
     items.push({ icon, kind, label, detail, href, keys, name: fold(label) });
   };
   for (const d of DYNASTIES) add('dynasty', T('Dynasty'), d.name, spanText(d.start, d.end, d.c), `#dynasty/${d.id}`, d.en);
-  for (const r of RULERS) add('crown', T('Ruler'), r.name, `${r.dynasty.name}, ${spanText(r.start, r.end, r.c)}`, `#ruler/${r.id}`, r.en);
+  for (const r of RULERS) add('crown', T('Ruler'), r.name, `${r.dynasty.name}, ${reignsOf(r).map(([a, b]) => spanText(a, b, r.c)).join(', ')}`, `#ruler/${r.id}`, r.en);
   const capitals = new Map();
   for (const d of DYNASTIES) for (const [name] of d.capitals) {
     if (!capitals.has(name)) capitals.set(name, []);
