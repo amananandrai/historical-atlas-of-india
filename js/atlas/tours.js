@@ -1,9 +1,23 @@
 // Guided tours: short stories told a step at a time, each step a year on the map and a few lines of text.
-// `open` links a step to an item of the atlas (an address such as 'ruler/ashoka'); `layers` switches
-// map layers on for the step. Each tour opens at #tour/<id> and each step at #tour/<id>/<n> (from 1).
+// `open` links a step to an item of the atlas (an address such as 'ruler/ashoka' or 'monument/lothal'; a
+// monument step rings its pin on the map); `layers` switches map layers on for the step. Each tour opens at
+// #tour/<id> and each step at #tour/<id>/<n> (from 1).
 // `node tools/check-atlas.mjs` checks that every link goes somewhere real.
 
 export const TOURS = [
+  {
+    id: 'cities-and-caves', name: 'Cities, caves and pillars',
+    summary: 'Three thousand years of India’s oldest monuments, from the planned cities of the Indus to the cave temples of the Deccan.',
+    steps: [
+      { year: -2500, title: 'A city in the Rann', text: 'On an island in the salt flats of Kutch, the builders of Dholavira cut great stone reservoirs to catch every drop of rain, and set a signboard of ten Harappan signs over the north gate.', open: 'monument/dholavira' },
+      { year: -2400, title: 'A port on the Sabarmati', text: 'Lothal’s brick basin may be the oldest dock in the world. Its workshops made beads of carnelian, a Harappan export found as far away as Mesopotamia.', open: 'monument/lothal' },
+      { year: -2200, title: 'Seals and a script', text: 'Square seals carved with a bull or a “unicorn” over a line of signs travelled with Harappan goods. The script is still unread.', open: 'art/harappan', layers: ['art'] },
+      { year: -250, title: 'Caves polished like glass', text: 'Ashoka and his grandson give the Ajivika ascetics caves cut into the granite of Barabar and polished like glass. The doorway of the Lomas Rishi cave copies a hut of wood and thatch: the first chaitya arch in stone.', open: 'monument/barabar-caves' },
+      { year: -250, title: 'A lion at Vaishali', text: 'At Vaishali, where the Buddha preached his last sermon, a single lion faces north on top of a polished stone pillar of Ashoka.', open: 'monument/ashokan-pillar-vaishali' },
+      { year: 120, title: 'Teak in the rock', text: 'A merchant from Vaijayanti, his inscription says, had the Great Chaitya at Karla cut beside a road over the Western Ghats. It is the largest rock-cut prayer hall in India, and ribs of teak still line its vault.', open: 'monument/karla-caves', layers: ['trade'] },
+      { year: 550, title: 'Shiva in the harbour', text: 'On an island off what is now Mumbai, cave temples to Shiva are cut into the basalt, with the great three-faced bust of Sadashiva in the main cave.', open: 'monument/elephanta-caves' },
+    ],
+  },
   {
     id: 'first-empire', name: 'The first empire',
     summary: 'How Magadha grew into the Maurya empire, and how Ashoka turned from war to the dhamma.',
@@ -31,6 +45,20 @@ export const TOURS = [
     ],
   },
   {
+    id: 'many-faiths', name: 'Houses of many faiths',
+    summary: 'Mosque, Jain temple, church, synagogue, gurdwara, monastery, fire temple and Baháʼí house: the faiths that have made their homes in India.',
+    steps: [
+      { year: 629, title: 'A mosque like a temple', text: 'By tradition the first mosque in India rises at Kodungallur, the old port of the Kerala coast. It is built like a Kerala temple, under tiled gables and a timber ceiling.', open: 'monument/cheraman-juma-masjid' },
+      { year: 1031, title: 'Marble at Mount Abu', text: 'Vimala, a minister of the Chaulukya king, builds the first of the Jain temples at Dilwara. Their marble ceilings hang down in carved lotuses.', open: 'monument/dilwara-temples' },
+      { year: 1516, title: 'The first church of Europe', text: 'The Portuguese rebuild their church at Kochi in stone: the oldest European church in India. Vasco da Gama will be buried in it in 1524.', open: 'monument/st-francis-church-kochi' },
+      { year: 1568, title: 'A synagogue in Kochi', text: 'The Paradesi Jews build a synagogue beside the raja’s palace. Its floor is laid with blue tiles from China, no two alike.', open: 'monument/paradesi-synagogue' },
+      { year: 1604, title: 'The Harmandir', text: 'Guru Arjan installs the Adi Granth in the Harmandir at Amritsar, standing in its pool with doors open on all four sides.', open: 'monument/golden-temple' },
+      { year: 1681, title: 'A monastery in the clouds', text: 'At the wish of the fifth Dalai Lama, Merak Lama founds the monastery of Tawang on a ridge 3,000 m up: today the largest in India.', open: 'monument/tawang-monastery' },
+      { year: 1830, title: 'A Parsi fire temple', text: 'In Bombay the Wadias, the city’s shipbuilders, consecrate an Atash Behram, a fire temple of the highest grade, for the Parsis, whose forebears had sailed from Persia to Gujarat many centuries before.', open: 'monument/wadiaji-atash-behram' },
+      { year: 1986, title: 'Open to all', text: 'In Delhi the Baháʼís open a House of Worship of 27 marble petals, its doors open to people of every faith.', open: 'monument/lotus-temple' },
+    ],
+  },
+  {
     id: 'temple-builders', name: 'Temple builders of the south',
     summary: 'A thousand years of temples, from the rock-cut shrines of the Pallavas to the towering gateways of Madurai.',
     steps: [
@@ -41,6 +69,20 @@ export const TOURS = [
       { year: 1117, title: 'Belur', text: 'The Hoysalas carve soft soapstone like ivory, with dancers on the brackets of the Chennakeshava temple.', open: 'art/hoysala-sculpture', layers: ['art'] },
       { year: 1520, title: 'Vijayanagara', text: 'Under Krishnadevaraya, Domingo Paes finds a city as large as Rome, with markets of gems and the Vittala temple rising.', open: 'traveller/domingo-paes', layers: ['travellers'] },
       { year: 1630, title: 'Madurai', text: 'The Nayaks rebuild the Meenakshi temple as a city of its own, behind gopurams painted with hundreds of figures.', open: 'ruler/thirumalai-nayak' },
+    ],
+  },
+  {
+    id: 'north-east', name: 'Kingdoms of the North-East',
+    summary: 'Six centuries of the Ahom, Koch, Manikya and Meitei kings, the bridges of the Khasi hills, and the battle that stopped Japan at Kohima.',
+    steps: [
+      { year: 1228, title: 'Over the Patkai', text: 'Sukaphaa leads the Tai Ahom over the Patkai hills into the upper Brahmaputra valley, and founds a kingdom that will last six centuries.', open: 'ruler/sukaphaa', layers: ['capitals'] },
+      { year: 1565, title: 'The temple on Nilachal hill', text: 'The Koch king Nara Narayan’s brother Chilarai rebuilds the temple of Kamakhya above Guwahati, under a dome shaped like a beehive.', open: 'monument/kamakhya-temple' },
+      { year: 1671, title: 'Saraighat', text: 'On the Brahmaputra by Guwahati, Lachit Borphukan’s boats beat a Mughal fleet. The Mughals never take Assam.', open: 'battle/saraighat', layers: ['battles'] },
+      { year: 1750, title: 'The games of Bihu', text: 'At Rangpur, Pramatta Singha builds the Rang Ghar, a pavilion roofed like an upturned royal boat, to watch the buffalo fights of Rongali Bihu.', open: 'monument/rang-ghar' },
+      { year: 1850, title: 'Bridges that grow', text: 'In the Khasi hills, villagers train the roots of rubber figs across the streams. The double-decker bridge at Nongriat has been growing for about two hundred years.', open: 'monument/living-root-bridge-nongriat' },
+      { year: 1901, title: 'A palace in Agartala', text: 'Radha Kishore Manikya builds a new palace for Tripura after the earthquake of 1897, and his friend Rabindranath Tagore names it Ujjayanta.', open: 'monument/ujjayanta-palace' },
+      { year: 1944, title: 'Kohima', text: 'The Japanese advance into India is stopped at Kohima and Imphal. The war cemetery rises in terraces round the tennis court where the two lines met.', open: 'monument/kohima-war-cemetery' },
+      { year: 2006, title: 'Kangla restored', text: 'Kangla, the seat of the Meitei kings, was a British and then an army post after the war of 1891. Handed back to Manipur in 2004, it is a park again, and its two great guardian beasts, the Kangla Sha, are raised anew.', open: 'monument/kangla-fort' },
     ],
   },
   {
@@ -55,6 +97,19 @@ export const TOURS = [
       { year: 1707, title: 'Aurangzeb dies', text: 'After decades of war in the Deccan, the empire is at its widest and most strained. Within a generation the Marathas, the Nizam and Awadh go their own way.', open: 'ruler/aurangzeb' },
       { year: 1757, title: 'Plassey', text: 'Robert Clive wins Bengal by a plot in the Nawab’s camp. The Company becomes a ruler.', open: 'battle/plassey', layers: ['battles'] },
       { year: 1857, title: 'The revolt', text: 'The Company’s sepoys rise; Delhi is besieged and retaken, the last Mughal is exiled, and the Crown takes over India.', open: 'battle/delhi-1857', layers: ['battles'] },
+    ],
+  },
+  {
+    id: 'cities-of-the-raj', name: 'Cities of the Raj',
+    summary: 'How a trading company’s forts on the coast grew into Madras, Calcutta and Bombay, and how the Crown built itself a capital at New Delhi.',
+    steps: [
+      { year: 1644, title: 'A fort on the beach', text: 'The East India Company builds Fort St George, its first fortress in India. Madras grows up round it.', open: 'monument/fort-st-george' },
+      { year: 1780, title: 'The Company’s clerks', text: 'After Plassey the Company rules Bengal from Calcutta. Its writers, the junior clerks, are housed in a long block on Tank Square.', open: 'monument/writers-building' },
+      { year: 1803, title: 'A palace for the governor', text: 'Lord Wellesley builds Government House on the plan of an English country house. India, he held, should be ruled from a palace, not a counting-house.', open: 'monument/raj-bhavan-kolkata' },
+      { year: 1888, title: 'Gothic Bombay', text: 'Bombay has pulled down its fort walls and built a Gothic city by the sea: the High Court, the University’s Rajabai Tower and now the Victoria Terminus.', open: 'style/gothic-revival' },
+      { year: 1892, title: 'An Indian dress', text: 'In Madras, Chisholm, Brassington and Irwin give British courts and colleges domes, arches and kiosks drawn from Indian building: the Indo-Saracenic.', open: 'style/indo-saracenic' },
+      { year: 1931, title: 'A new capital', text: 'George V announced at the Delhi Durbar of 1911 that the capital would move from Calcutta to Delhi. Lutyens and Baker built New Delhi round Raisina Hill, and it is opened in 1931.', open: 'monument/rashtrapati-bhavan' },
+      { year: 1947, title: 'A tryst with destiny', text: 'At midnight on 14 August 1947, in the Central Hall of the Parliament House, Nehru tells the Constituent Assembly that India awakes to life and freedom.', open: 'monument/old-parliament-house' },
     ],
   },
 ];

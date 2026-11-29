@@ -527,7 +527,7 @@ const CARDS = {
   tour(t, n) {
     const st = t.steps[n], last = n === t.steps.length - 1;
     const [k, id] = (st.open || '').split('/');
-    const target = st.open && ({ ruler: rulerById, dynasty: dynastyById, battle: battleById, style: styleById, art: artById, traveller: travellerById, route: routeById }[k] || new Map()).get(id);
+    const target = st.open && ({ ruler: rulerById, dynasty: dynastyById, battle: battleById, style: styleById, art: artById, traveller: travellerById, route: routeById, monument: byId }[k] || new Map()).get(id);
     return `<p class="eyebrow">Tour · ${esc(t.name)} · ${n + 1} of ${t.steps.length}</p>
       <h2>${esc(st.title)}</h2><p class="span">${esc(formatYear(st.year))}</p>
       <p>${esc(st.text)}</p>
@@ -804,7 +804,11 @@ function fromHash() {
   if (kind === 'tour' && tourById.has(id)) {
     const t = tourById.get(id), n = Math.max(0, Math.min(t.steps.length - 1, (parseInt(step, 10) || 1) - 1)), st = t.steps[n];
     for (const l of st.layers || []) setLayer(l, true);
-    at(st.year, { focus: st.open ? st.open.split('/')[1] : null });
+    // A step about a monument shows every monument and rings its pin.
+    const [ok, oid] = (st.open || '').split('/');
+    if (ok === 'monument') { setLayer('monuments', true); if (styleFilter) setStyleFilter(null); }
+    at(st.year, { focus: st.open ? oid : null });
+    pinFocus(ok === 'monument' ? oid : null);
     return openDetail(CARDS.tour(t, n));
   }
   if (kind === 'art' && artById.has(id)) {

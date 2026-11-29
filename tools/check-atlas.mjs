@@ -99,7 +99,7 @@ for (const r of ROUTES) {
 }
 
 // Every "seen at" link of the sources page goes somewhere real.
-const known = { ruler: new Set(DYNASTIES.flatMap((d) => d.rulers.map((r) => r.id))), dynasty: dynasties, style: new Set(STYLES.map((x) => x.id)), battle: new Set(BATTLES.map((x) => x.id)), art: new Set(ART.map((x) => x.id)), traveller: new Set(TRAVELLERS.map((x) => x.id)), route: new Set(ROUTES.map((x) => x.id)) };
+const known = { ruler: new Set(DYNASTIES.flatMap((d) => d.rulers.map((r) => r.id))), dynasty: dynasties, style: new Set(STYLES.map((x) => x.id)), battle: new Set(BATTLES.map((x) => x.id)), art: new Set(ART.map((x) => x.id)), traveller: new Set(TRAVELLERS.map((x) => x.id)), route: new Set(ROUTES.map((x) => x.id)), monument: monuments };
 let sourceCount = 0;
 for (const g of SOURCES) for (const it of g.items) {
   sourceCount++;

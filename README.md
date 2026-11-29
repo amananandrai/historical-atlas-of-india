@@ -35,8 +35,8 @@ Every monument pin opens that monument's 3D model on the
   Kashmir and Ladakh (2019), and today's 28 states and 8 union territories.
 - **A pin for every monument standing by the chosen year**, with its style and the ruler it was built under:
   all 225 monuments of the monuments site, from Dholavira and Lothal to the New Pamban Bridge.
-- **Rulers and dynasties:** 59 dynasties and 125 rulers, each with a card (reign, capitals, the
-  monuments built in their time, their battles). The era card lists who ruled in the chosen year,
+- **Rulers and dynasties:** 74 dynasties and 165 rulers, from the Haryankas to the Portuguese and
+  French in India, each with a card (reign, capitals, the monuments built in their time, their battles). The era card lists who ruled in the chosen year,
   region by region, and a **dynasty chart** shows every region's dynasties across the era.
 - **Architecture styles:** 40 styles in 10 families, from the Harappan cities, stupas and Nagara temples
   to Mughal, Gothic Revival and Indo-Saracenic, each with what to look for and its monuments; opening a style shows only its
@@ -50,8 +50,10 @@ Every monument pin opens that monument's 3D model on the
 - **Travellers and trade:** 11 travellers' journeys, from Megasthenes, Faxian and Xuanzang to Ibn
   Battuta, Roe and Bernier, each through the places they wrote about; and 8 trade routes by land and
   sea, from the Uttarapatha and the monsoon route to Rome to the Grand Trunk Road.
-- **Guided tours** (`#tours`): four stories told a step at a time, moving the map as they go: the
-  first empire, pilgrims' India, the temple builders of the south, and the Mughals to the Company.
+- **Guided tours** (`#tours`): eight stories told a step at a time, moving the map as they go and
+  ringing the monuments they visit: cities, caves and pillars; the first empire; pilgrims' India;
+  houses of many faiths; the temple builders of the south; the kingdoms of the North-East; the
+  Mughals to the Company; and the cities of the Raj.
 - **Map layers** to switch on and off: borders, monuments, capitals, 24 battles, the schools of art,
   travellers and trade routes.
 - **Search** across rulers, dynasties, capitals, styles, glossary terms, battles, schools of art and
