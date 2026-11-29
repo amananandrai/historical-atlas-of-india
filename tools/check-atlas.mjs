@@ -74,7 +74,7 @@ for (const a of ART) {
   if (!a.works.length) bad(`art ${a.id}: no works`);
   for (const w of a.works) {
     if (!w.name || !w.date || !w.where) bad(`art ${a.id}: a work lacks its name, date or place`);
-    if (w.img && !(OPEN.includes(w.licence) && w.credit && /^https:\/\//.test(w.img))) bad(`art ${a.id}: picture of “${w.name}” needs an https link, a credit and a CC0 or public-domain licence`);
+    if (w.img && !(OPEN.includes(w.licence) && w.credit && /^https:\/\//.test(w.img) && /^https:\/\//.test(w.record || ''))) bad(`art ${a.id}: picture of “${w.name}” needs an https link, a credit, its museum record and a CC0 or public-domain licence`);
   }
   for (const d of a.dynasties || []) if (!dynasties.has(d)) bad(`art ${a.id}: unknown dynasty ${d}`);
   for (const s of a.styles || []) if (!styleIds.has(s)) bad(`art ${a.id}: unknown style ${s}`);

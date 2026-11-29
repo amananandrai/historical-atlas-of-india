@@ -45,7 +45,9 @@ Every monument pin opens that monument's 3D model on the
 - **Sculpture and painting:** 26 schools of Indian art, from the Harappan seals, Gandhara and Mathura to
   Chola bronzes, Mughal, Rajasthani and Pahari painting, the Bengal School and the Progressive Artists
   of 1947. Each has its centres, what to look for, some of its best-known works and where they are
-  now, and links to its patrons, the architecture of the same world and its monuments. The **art
+  now, and links to its patrons, the architecture of the same world and its monuments. Twenty schools
+  show a picture of a work, each from the open-access collection of the Cleveland Museum of Art (CC0)
+  or the Metropolitan Museum of Art (public domain) and linked to the museum's record. The **art
   layer** marks the centres at work in the chosen year.
 - **Travellers and trade:** 11 travellers' journeys, from Megasthenes, Faxian and Xuanzang to Ibn
   Battuta, Roe and Bernier, each through the places they wrote about; and 8 trade routes by land and

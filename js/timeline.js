@@ -592,7 +592,7 @@ const CARDS = {
   art(a) {
     const kind = ART_KINDS.find((k) => k.id === a.kind);
     const kin = ART.filter((o) => o !== a && o.start < a.end && o.end > a.start).sort((p, q) => p.start - q.start);
-    const work = (w) => `<li class="work">${w.img ? `<figure><img src="${esc(w.img)}" alt="${esc(w.name)}" loading="lazy"><figcaption>${esc(w.credit)} · ${esc(w.licence)}</figcaption></figure>` : ''}
+    const work = (w) => `<li class="work">${w.img ? `<figure><img src="${esc(w.img)}" alt="${esc(w.name)}" loading="lazy"><figcaption>${w.record ? `<a href="${esc(w.record)}" rel="noopener" target="_blank">${esc(w.credit)}</a>` : esc(w.credit)} · ${esc(w.licence)}</figcaption></figure>` : ''}
       <p><strong>${esc(w.name)}</strong> <span class="muted">${esc(w.date)}</span></p><p class="muted">${esc(w.where)}</p></li>`;
     return `${back()}<p class="eyebrow">Art · ${esc(kind.name)}</p>
       <h2>${esc(a.name)}</h2><p class="span">${esc(spanText(a.start, a.end, a.c))}</p>

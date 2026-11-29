@@ -222,8 +222,9 @@
 .works { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
 .works .work p { margin: 0; font-size: 13px; line-height: 1.4; }
 .works figure { margin: 0 0 4px; }
-.works img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+.works img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: contain; background: var(--panel); border-radius: 6px; border: 1px solid var(--line); }
 .works figcaption { font-size: 11px; color: var(--muted); }
+.works figcaption a { color: inherit; }
 
 /* the dynasty chart */
 .tl-chart { grid-area: chart; border-top: 1px solid var(--line); background: var(--bg); padding: 6px 12px 4px; }
