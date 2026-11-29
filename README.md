@@ -54,6 +54,9 @@ Every monument pin opens that monument's 3D model on the
   ringing the monuments they visit: cities, caves and pillars; the first empire; pilgrims' India;
   houses of many faiths; the temple builders of the south; the kingdoms of the North-East; the
   Mughals to the Company; and the cities of the Raj.
+- **Compare two years** (`#compare/1605/1805`): two maps side by side, the slider moving the first,
+  and a card of what changed between them: the dynasties gone, new and lasting, and the monuments
+  built and battles fought in between.
 - **Map layers** to switch on and off: borders, monuments, capitals, 30 battles, the schools of art,
   travellers and trade routes.
 - **Search** across rulers, dynasties, capitals, styles, glossary terms, battles, schools of art and
@@ -65,7 +68,7 @@ Every monument pin opens that monument's 3D model on the
   (`#dynasty/chola`), a style (`#style/mughal`), a battle (`#battle/plassey`), a school of art
   (`#art/pahari`), a traveller (`#traveller/xuanzang`), a trade route (`#route/silk-road`), a tour
   step (`#tour/first-empire/3`), a monument (`#monument/taj-mahal`), a glossary term (`#term/jali`),
-  and the `#styles`, `#glossary`, `#art`, `#tours`, `#sources` and `#dynasties` views.
+  two years compared (`#compare/1605/1805`), and the `#styles`, `#glossary`, `#art`, `#tours`, `#sources` and `#dynasties` views.
 
 ## How it is built
 

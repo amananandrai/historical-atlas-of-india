@@ -332,6 +332,45 @@ function drawJourneys(year, focus) {
 
 /* ---------- the dynasty chart ---------- */
 // Lanes by region across the era's span (at least 150 years), each dynasty a bar; the line is the year.
+/* ---------- compare two years ---------- */
+// #compare/1605/1805: the main map, moved by the slider, shows the first year; a second map beside it
+// stays at the other, with its borders and monuments, and the card says what changed between them.
+const svgB = $('tl-map-b');
+svgB.setAttribute('viewBox', `0 0 ${TMAP.width} ${TMAP.height}`);
+svgB.innerHTML = `<path class="land" d="${TMAP.land}"/><g class="fills"></g><path class="rivers" d="${TMAP.rivers}"/>
+  <path class="today" d="${TMAP.indiaToday}"><title>India’s boundary today</title></path><g class="labels"></g><g class="pins"></g>`;
+const mapB = { fills: svgB.querySelector('.fills'), labels: svgB.querySelector('.labels'), today: svgB.querySelector('.today') };
+const pinsB = svgB.querySelector('.pins'), stage = svg.closest('.tl-stage');
+let compareB = null, shownB, pinsBKey = '';
+function startCompare(year) { compareB = year; shownB = undefined; pinsBKey = ''; stage.classList.add('comparing'); }
+function endCompare() { if (compareB == null) return; compareB = null; shownB = undefined; stage.classList.remove('comparing'); }
+function drawB() {
+  const y = compareB, era = ERAS[eraAt(posOf(y))], map = mapAt(era, y);
+  if (!layers.borders) { shownB = undefined; mapB.fills.replaceChildren(); mapB.labels.replaceChildren(); mapB.today.style.display = ''; }
+  else if (map !== shownB) { shownB = map; paint(mapB, map); }
+  // The pins are made afresh only when the year, the style filter or the layer changes.
+  const key = `${y}|${styleFilter}|${layers.monuments}`;
+  if (key === pinsBKey) return;
+  pinsBKey = key;
+  const frag = document.createDocumentFragment();
+  let standing = 0;
+  for (const p of pins) {
+    if (p.m.year > y) break;
+    if (styleFilter && p.style !== styleFilter) continue;
+    standing++;
+    const fresh = p.m.year >= era.start, [px, py] = project(p.m.lat, p.m.lng);
+    const a = el('a', { href: `${MONUMENTS_SITE}/#${p.m.id}`, class: `pin t-${p.m.type}${fresh ? ' fresh' : ''}`, 'aria-label': `${p.m.name}, ${p.m.place}, ${p.m.built}. Open the 3D model` });
+    a.appendChild(el('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: fresh ? 4.6 : 2.6 }));
+    withTip(a, () => `<strong>${esc(p.m.name)}</strong><span>${esc(p.m.place)} · ${esc(p.m.built)}</span><span>Open in 3D</span>`);
+    frag.appendChild(a);
+  }
+  if (layers.monuments) pinsB.replaceChildren(frag); else pinsB.replaceChildren();
+  $('tl-year-b').textContent = formatYear(y);
+  $('tl-era-b').textContent = era.name;
+  $('tl-standing-b').textContent = `${standing === 1 ? '1 monument' : `${standing} monuments`} standing${styleFilter ? `, ${styleById.get(styleFilter).name}` : ''}`;
+}
+whenLoaded.push((path) => { if (compareB != null && shownB && filesOf(shownB).includes(path)) { shownB = undefined; drawB(); } });
+
 const chart = $('tl-chart'), chartSvg = $('chart-svg'), navChart = $('nav-chart');
 let chartOpen = false;
 function drawChart(era, year) {
@@ -575,6 +614,68 @@ CARDS.monument = (m) => {
     ${st ? `<h3>Style</h3><p><a href="#style/${st.id}">${esc(st.name)}</a></p>` : ''}
     ${by ? `<h3>Built under</h3><p>${by.ruler ? `<a href="#ruler/${by.ruler.id}">${esc(by.ruler.name)}</a>, ` : ''}<a href="#dynasty/${by.dynasty.id}">${esc(by.dynasty.name)}</a></p>` : ''}`;
 };
+
+// Pairs of years worth comparing, for the compare card.
+const COMPARE_PAIRS = [
+  [-250, 400, 'The Mauryas and the Guptas'],
+  [1022, 1318, 'Mahmud of Ghazni and the Sultanate at its widest'],
+  [1525, 1605, 'Before Panipat, and Akbar’s empire'],
+  [1605, 1805, 'The Mughals and the Company'],
+  [1856, 1947, 'On the eve of the revolt, and at independence'],
+  [1950, NOW, 'The Republic in 1950 and today'],
+];
+CARDS.compare = (a, b) => {
+  const lo = Math.min(a, b), hi = Math.max(a, b), y = (v) => esc(formatYear(v));
+  const side = (v) => {
+    const era = ERAS[eraAt(posOf(v))], map = mapAt(era, v);
+    return `<li><strong>${y(v)}</strong><span>${esc(era.name)}${map && map.title ? ` · ${esc(map.title)}` : ''}</span></li>`;
+  };
+  const then = reigningAt(lo), later = reigningAt(hi);
+  const was = new Set(then.map((d) => d.id)), is = new Set(later.map((d) => d.id));
+  const names = (ds) => (ds.length ? `<p>${ds.map((d) => `<a href="#dynasty/${d.id}">${esc(d.name)}</a>`).join(', ')}</p>` : '<p class="muted">None.</p>');
+  const CAP = 30;
+  const built = MONUMENTS.filter((m) => m.year > lo && m.year <= hi).sort((p, q) => p.year - q.year);
+  const fought = BATTLES.filter((x) => x.year > lo && x.year <= hi).sort((p, q) => p.year - q.year);
+  return `<p class="eyebrow">Compare two years</p>
+    <h2>${y(a)} and ${y(b)}</h2>
+    <p class="muted">The left map is ${y(a)}: move the slider to change it. The right map stays at ${y(b)}.</p>
+    <form class="compare-form">
+      <label>Left <input name="a" value="${y(a)}" inputmode="text" autocomplete="off"></label>
+      <label>Right <input name="b" value="${y(b)}" inputmode="text" autocomplete="off"></label>
+      <button class="btn btn-go" type="submit">Compare</button>
+      <button class="btn" type="button" data-swap>Swap</button>
+    </form>
+    <p class="compare-error" hidden>Give two years, such as 1605 or 250 BCE.</p>
+    <p><button type="button" class="linkish" data-end-compare>End the comparison</button></p>
+    <h3>The two maps</h3><ul class="compare-maps">${side(a)}${side(b)}</ul>
+    ${lo === hi ? '<p class="muted">The two years are the same.</p>' : `
+    <h3>Ruling in ${y(lo)}, gone by ${y(hi)}</h3>${names(then.filter((d) => !is.has(d.id)))}
+    <h3>Ruling in ${y(hi)}, not yet in ${y(lo)}</h3>${names(later.filter((d) => !was.has(d.id)))}
+    <h3>Ruling in both</h3>${names(later.filter((d) => was.has(d.id)))}
+    <h3>Built in between (${built.length})</h3>${built.length ? `<ul class="built">${built.slice(0, CAP).map((m) => `<li><a href="#monument/${m.id}">${esc(m.name)}</a> <span>${esc(m.built)}</span></li>`).join('')}</ul>${built.length > CAP ? `<p class="muted">And ${built.length - CAP} more.</p>` : ''}` : '<p class="muted">None.</p>'}
+    <h3>Battles in between (${fought.length})</h3>${fought.length ? `<ul class="built">${fought.map((x) => `<li><a href="#battle/${x.id}">${esc(x.name)}</a> <span>${y(x.year)}</span></li>`).join('')}</ul>` : '<p class="muted">None.</p>'}`}
+    <h3>Try</h3><ul class="built">${COMPARE_PAIRS.map(([p, q, label]) => `<li><a href="#compare/${p}/${q}">${esc(label)}</a> <span>${y(p)} · ${y(q)}</span></li>`).join('')}</ul>`;
+};
+// Shows the compare card. Unlike the other cards it never scrolls into view on a phone, where the
+// two maps come first; while the slider moves it is redrawn in place.
+function compareCard(fresh) {
+  detail.innerHTML = CARDS.compare(current.year, compareB);
+  detail.hidden = false;
+  eraCard.hidden = true;
+  if (fresh) $('tl-card').scrollTop = 0;
+}
+detail.addEventListener('submit', (ev) => {
+  const f = ev.target.closest('.compare-form');
+  if (!f) return;
+  ev.preventDefault();
+  const a = parseYear(f.elements.a.value), b = parseYear(f.elements.b.value);
+  if (a == null || b == null) { detail.querySelector('.compare-error').hidden = false; return; }
+  location.hash = `compare/${clampYear(a)}/${clampYear(b)}`;
+});
+detail.addEventListener('click', (ev) => {
+  if (ev.target.closest('[data-swap]')) location.hash = `compare/${compareB}/${current.year}`;
+  else if (ev.target.closest('[data-end-compare]')) location.hash = String(current.year);
+});
 const srcItem = (it) => `<li class="source"><p>${esc(it.cite)}${it.url ? ` <a href="${it.url}" rel="noopener" target="_blank">Link</a>` : ''}</p>
   ${it.terms ? `<p class="muted">${esc(it.terms)}</p>` : ''}${it.use ? `<p>${esc(it.use)}</p>` : ''}
   ${(it.at || []).length ? `<p class="src-at">Seen at ${it.at.map(([h, t]) => `<a href="#${h}">${esc(t)}</a>`).join(', ')}</p>` : ''}</li>`;
@@ -646,6 +747,7 @@ function render() {
   drawArt(year, current.focus);
   drawRoutes(year, current.focus);
   drawJourneys(year, current.focus);
+  if (compareB != null) drawB();
   $('tl-standing').textContent = `${standing === 1 ? '1 monument' : `${standing} monuments`} standing${styleFilter ? `, ${styleById.get(styleFilter).name}` : ''}`;
   drawChart(era, year);
 }
@@ -664,10 +766,11 @@ function show(pos, { url = true, exact, keep = false, focus = null } = {}) {
   drawCard(i);
   drawRuling(year);
   render();
-  if (!keep) closeDetail();
+  // While two years are compared, the slider moves the first and the card follows it.
+  if (!keep) { if (compareB != null) compareCard(false); else closeDetail(); }
   $('tl-prev').disabled = i === 0;
   $('tl-next').disabled = i === ERAS.length - 1;
-  if (url) history.replaceState(null, '', `#${year}`);
+  if (url) history.replaceState(null, '', compareB != null ? `#compare/${year}/${compareB}` : `#${year}`);
 }
 
 // A band or the arrows open an era at its last year, so all of the era's monuments are on the map.
@@ -790,13 +893,24 @@ addEventListener('keydown', (ev) => {
 // #1605 opens that year; #ruler/akbar, #dynasty/chola, #battle/plassey, #art/pahari, #traveller/xuanzang and
 // #route/silk-road open the item at its year; #tour/first-empire/2 opens a step of a tour;
 // #style/mughal filters the map to the style; #monument/taj-mahal opens a monument at its year;
-// #term/jali opens the glossary at a term; #styles, #glossary, #art, #tours, #sources and #dynasties open those views.
+// #term/jali opens the glossary at a term; #compare/1605/1805 sets two years side by side; #styles, #glossary,
+// #art, #tours, #sources and #dynasties open those views.
 // With no address the page opens on the Mauryas.
 const at = (year, opts) => show(posOf(clampYear(year)), { url: false, exact: clampYear(year), keep: true, ...opts });
 const dynastyYear = (d) => (current.year >= d.start && current.year <= d.end ? current.year : Math.round(d.start + Math.min(60, (d.end - d.start) / 2)));
 function fromHash() {
   const h = decodeURIComponent(location.hash.slice(1));
   const [kind, id, step] = h.split('/');
+  if (kind !== 'compare') endCompare();
+  else {
+    // #compare/<year>/<year>; a year left out is the one on the map, and two hundred years on.
+    const a = clampYear(parseYear(id ?? '') ?? current.year);
+    const b = clampYear(parseYear(step ?? '') ?? (a + 200 <= NOW ? a + 200 : 1947));
+    startCompare(b);
+    at(a);
+    history.replaceState(null, '', `#compare/${a}/${b}`);
+    return compareCard(true);
+  }
   if (kind === 'ruler' && rulerById.has(id)) { const r = rulerById.get(id); at(r.start); return openDetail(CARDS.ruler(r)); }
   if (kind === 'dynasty' && dynastyById.has(id)) { const d = dynastyById.get(id); at(dynastyYear(d)); return openDetail(CARDS.dynasty(d)); }
   if (kind === 'battle' && battleById.has(id)) { const b = battleById.get(id); at(b.year, { focus: b.id }); return openDetail(CARDS.battle(b)); }
