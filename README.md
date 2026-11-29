@@ -33,12 +33,13 @@ Every monument pin opens that monument's 3D model on the
   (1973), Sikkim (1975), Mizoram, Arunachal and Goa as states (1987), Chhattisgarh, Uttaranchal and
   Jharkhand (2000), Uttarakhand and Puducherry (2007), Odisha (2011), Telangana (2014), Jammu and
   Kashmir and Ladakh (2019), and today's 28 states and 8 union territories.
-- **A pin for every monument standing by the chosen year**, with its style and the ruler it was built under.
+- **A pin for every monument standing by the chosen year**, with its style and the ruler it was built under:
+  all 225 monuments of the monuments site, from Dholavira and Lothal to the New Pamban Bridge.
 - **Rulers and dynasties:** 59 dynasties and 125 rulers, each with a card (reign, capitals, the
   monuments built in their time, their battles). The era card lists who ruled in the chosen year,
   region by region, and a **dynasty chart** shows every region's dynasties across the era.
-- **Architecture styles:** 27 styles in 9 families, from stupas and Nagara temples to Mughal and
-  Indo-Saracenic, each with what to look for and its monuments; opening a style shows only its
+- **Architecture styles:** 40 styles in 10 families, from the Harappan cities, stupas and Nagara temples
+  to Mughal, Gothic Revival and Indo-Saracenic, each with what to look for and its monuments; opening a style shows only its
   monuments on the map. A **glossary** of 26 building parts is illustrated with the monuments
   site's 3D models.
 - **Sculpture and painting:** 26 schools of Indian art, from the Harappan seals, Gandhara and Mathura to

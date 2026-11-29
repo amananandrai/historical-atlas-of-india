@@ -84,7 +84,7 @@ export const SOURCES = [
     group: 'Monuments',
     items: [
       {
-        id: 'monuments', cite: 'Monuments of India: 101 monuments modelled in 3D, with their dates, places and styles.',
+        id: 'monuments', cite: 'Monuments of India: 225 monuments modelled in 3D, with their dates, places and styles.',
         url: 'https://monuments-of-india-nu.vercel.app', terms: 'MIT; data from js/data.js of its repository',
         use: 'Every monument pin, its year and the pictures of monuments and of building parts in the glossary.',
         at: [['glossary', 'Glossary'], ['styles', 'Styles']],
