@@ -8,6 +8,7 @@ import { STYLES, FAMILIES, TERMS } from '../js/atlas/styles.js';
 import { BATTLES } from '../js/atlas/battles.js';
 import { ART, ART_KINDS } from '../js/atlas/art.js';
 import { COINS } from '../js/atlas/coins.js';
+import { NOTES } from '../js/atlas/ruler-notes.js';
 import { TRAVELLERS, ROUTES } from '../js/atlas/routes.js';
 import { TOURS } from '../js/atlas/tours.js';
 import { SOURCES } from '../js/atlas/sources.js';
@@ -91,6 +92,13 @@ for (const a of ART) {
   for (const d of a.dynasties || []) if (!dynasties.has(d)) bad(`art ${a.id}: unknown dynasty ${d}`);
   for (const s of a.styles || []) if (!styleIds.has(s)) bad(`art ${a.id}: unknown style ${s}`);
   for (const m of a.monuments || []) if (!monuments.has(m)) bad(`art ${a.id}: no monument ${m}`);
+}
+
+// Notes for the rulers from the list of kings: each for a ruler who is there.
+const listedIds = new Set(DYNASTIES.flatMap((d) => d.rulers.filter((r) => r.listed).map((r) => r.id)));
+for (const [id, note] of Object.entries(NOTES)) {
+  if (!listedIds.has(id)) bad(`ruler note for ${id}: no such ruler from the list of kings`);
+  if (!note || note.length > 260) bad(`ruler note for ${id}: empty or too long`);
 }
 
 // Coins: each in a known dynasty, within its span; its ruler of that dynasty; its picture under an open
@@ -189,7 +197,7 @@ for (const e of ERAS) {
 // Hindi descriptions (js/i18n/hi-text.js): every English description has its Hindi, field for field,
 // and the Hindi names nothing that is not there.
 const FIELDS = {
-  dynasty: ['summary'], ruler: ['note'], lane: ['note'], style: ['region', 'summary'], term: ['name', 'def'],
+  dynasty: ['summary', 'builtAs'], ruler: ['note'], lane: ['note'], style: ['region', 'summary'], term: ['name', 'def'],
   battle: ['name', 'sides', 'result'], art: ['name', 'region', 'summary', 'look'], traveller: ['name', 'from', 'account', 'summary'],
   route: ['name', 'summary', 'goods'], tour: ['name', 'summary'], monument: ['place', 'built'], coin: ['name', 'date', 'about'],
 };

@@ -264,6 +264,9 @@ export const UI = {
   '{n} schools of Indian art': 'भारतीय कला की {n} शाखाएँ',
   'Guided tours, travellers and trade routes': 'निर्देशित भ्रमण, यात्री और व्यापार मार्ग',
 
+  // the reigns of a dynasty
+  'Reigns of the {dynasty}': '{dynasty} के शासनकाल', 'Each bar is a reign; the darker ones are rulers with a note.': 'हर पट्टी एक शासनकाल है; गहरी पट्टियाँ उन शासकों की हैं जिन पर टिप्पणी है।',
+
   // coins
   'Coins': 'सिक्के', 'Coin': 'सिक्का', 'Coins of this reign': 'इस शासनकाल के सिक्के', 'All coins →': 'सभी सिक्के →',
   'Coins of the dynasties': 'राजवंशों के सिक्के',
@@ -387,6 +390,8 @@ export const NAMES = {
     'thanjavur-nayak': 'तंजावुर के नायक', 'sikkim': 'सिक्किम के नामग्याल', 'thanjavur-maratha': 'तंजावुर के भोंसले', 'bharatpur': 'भरतपुर के जाट राजा',
     'kolhapur': 'कोल्हापुर के भोंसले', 'arcot': 'कर्नाटक (आरकॉट) के नवाब', 'patiala': 'पटियाला के फुलकियाँ', 'holkar': 'इंदौर के होलकर', 'bhonsle-nagpur': 'नागपुर के भोंसले',
     'durrani': 'दुर्रानी', 'jhansi': 'झाँसी के नेवालकर', 'talpur': 'सिंध के तालपुर मीर', 'dogra': 'जम्मू और कश्मीर के डोगरा',
+    // the earlier kings and dynasties
+    'shishunaga': 'शिशुनाग', 'kanva': 'कण्व', 'mahameghavahana': 'कलिंग के महामेघवाहन',
   },
   ruler: {
     'bimbisara': 'बिंबिसार', 'ajatashatru': 'अजातशत्रु', 'mahapadma-nanda': 'महापद्म नंद', 'dhana-nanda': 'धनानंद', 'chandragupta-maurya': 'चंद्रगुप्त मौर्य',
@@ -428,6 +433,13 @@ export const NAMES = {
     'francois-martin': 'फ़्रांस्वा मार्तें', 'dupleix': 'जोसेफ़-फ़्रांस्वा डुप्ले', 'warren-hastings': 'वॉरेन हेस्टिंग्स', 'wellesley': 'लॉर्ड वेलेज़ली',
     'dalhousie': 'लॉर्ड डलहौज़ी', 'canning': 'लॉर्ड कैनिंग', 'dufferin': 'लॉर्ड डफ़रिन', 'curzon': 'लॉर्ड कर्ज़न', 'hardinge': 'लॉर्ड हार्डिंग',
     'mountbatten': 'लॉर्ड माउंटबेटन',
+    // the earlier kings and dynasties
+    'udayin': 'उदायिन', 'shishunaga': 'शिशुनाग', 'kalashoka': 'कालाशोक', 'dasharatha-maurya': 'दशरथ मौर्य',
+    'samprati': 'संप्रति', 'brihadratha': 'बृहद्रथ', 'agnimitra': 'अग्निमित्र', 'vasumitra': 'वसुमित्र',
+    'bhagabhadra': 'भागभद्र', 'devabhuti': 'देवभूति', 'vasudeva-kanva': 'वासुदेव कण्व', 'susharman': 'सुशर्मन',
+    'kharavela': 'खारवेल', 'antialcidas': 'एंटियालकिडास', 'simuka': 'सिमुक', 'krishna-satavahana': 'कृष्ण',
+    'satakarni-i': 'सातकर्णी प्रथम', 'hala': 'हाल', 'vasishthiputra-satakarni': 'वासिष्ठीपुत्र सातकर्णी', 'yajna-sri-satakarni': 'यज्ञश्री सातकर्णी',
+    'vima-takto': 'विम तक्तो', 'nahapana': 'नहपान', 'chashtana': 'चष्टन',
     ...LISTED_NAMES,
   },
   style: {

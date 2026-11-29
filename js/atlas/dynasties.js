@@ -9,6 +9,7 @@
 // records. `node tools/check-atlas.mjs` checks the dates, places and links.
 
 import { LISTED } from './ruler-lists.js';
+import { NOTES } from './ruler-notes.js';
 
 export const LANES = [
   { id: 'northwest', name: 'North-west', note: 'The Indus, the Punjab, Kashmir and Afghanistan' },
@@ -28,6 +29,16 @@ export const DYNASTIES = [
     rulers: [
       { id: 'bimbisara', name: 'Bimbisara', start: -544, end: -492, c: true, note: 'Took Anga by war and allied with Kosala and Vaishali by marriage; a patron of the Buddha.' },
       { id: 'ajatashatru', name: 'Ajatashatru', start: -492, end: -460, c: true, note: 'Defeated the Vajji confederacy and fortified Pataligrama on the Ganga, the later Pataliputra.' },
+      { id: 'udayin', name: 'Udayin', start: -460, end: -444, c: true, note: 'Ajatashatru’s son, who by tradition made Pataliputra, where the Son meets the Ganga, the capital of Magadha.' },
+    ],
+  },
+  {
+    id: 'shishunaga', name: 'Shishunaga', lane: 'north', start: -413, end: -345, c: true,
+    capitals: [['Pataliputra', 25.61, 85.14]],
+    summary: 'The house that followed the Haryankas in Magadha; it ended the rival kingdom of Avanti, and the second Buddhist council met at Vaishali in its time.',
+    rulers: [
+      { id: 'shishunaga', name: 'Shishunaga', start: -413, end: -395, c: true, note: 'Raised to the throne, by tradition, in place of the last Haryanka; he ended the kingdom of Avanti and its Pradyota kings.' },
+      { id: 'kalashoka', name: 'Kalashoka', start: -395, end: -367, c: true, note: 'Shishunaga’s son, also called Kakavarna; the second Buddhist council met at Vaishali in his reign.' },
     ],
   },
   {
@@ -47,6 +58,9 @@ export const DYNASTIES = [
       { id: 'chandragupta-maurya', name: 'Chandragupta Maurya', start: -321, end: -297, c: true, note: 'Overthrew the Nandas with Chanakya and won the north-west from Seleucus; Megasthenes lived at his court.' },
       { id: 'bindusara', name: 'Bindusara', start: -297, end: -273, c: true, note: 'Carried the empire into the Deccan.' },
       { id: 'ashoka', name: 'Ashoka', start: -268, end: -232, c: true, note: 'Conquered Kalinga, then turned to the dhamma and had his edicts cut on rocks and pillars across the empire.', built: ['sanchi-stupa', 'barabar-caves', 'ashokan-pillar-vaishali'] },
+      { id: 'dasharatha-maurya', name: 'Dasharatha Maurya', start: -232, end: -224, c: true, note: 'Ashoka’s grandson, who gave caves in the Nagarjuni hills, beside Barabar, to the Ajivika monks.' },
+      { id: 'samprati', name: 'Samprati', start: -224, end: -215, c: true, note: 'Remembered in Jain tradition as a great patron of the faith, as Ashoka is in the Buddhist.' },
+      { id: 'brihadratha', name: 'Brihadratha', start: -187, end: -185, c: true, note: 'The last Maurya, killed by his general Pushyamitra Shunga at a review of the army.' },
     ],
   },
   {
@@ -55,6 +69,27 @@ export const DYNASTIES = [
     summary: 'Successors of the Mauryas in the Ganga plain and Malwa.',
     rulers: [
       { id: 'pushyamitra-shunga', name: 'Pushyamitra Shunga', start: -185, end: -149, c: true, note: 'The general who killed the last Maurya; he fought the Indo-Greeks.' },
+      { id: 'agnimitra', name: 'Agnimitra', start: -149, end: -141, c: true, note: 'Pushyamitra’s son and his viceroy at Vidisha, the hero of Kalidasa’s play Malavikagnimitram.' },
+      { id: 'vasumitra', name: 'Vasumitra', start: -134, end: -124, c: true, note: 'Agnimitra’s son, who as a prince beat the Yavanas, the Greeks, on the Sindhu, as Kalidasa tells.' },
+      { id: 'bhagabhadra', name: 'Bhagabhadra', start: -110, end: -83, c: true, note: 'The king at Vidisha in whose reign Heliodorus, envoy of the Greek king Antialcidas, raised the Garuda pillar there.' },
+      { id: 'devabhuti', name: 'Devabhuti', start: -83, end: -73, c: true, note: 'The last Shunga, killed at the bidding of his minister Vasudeva, who founded the Kanva line.' },
+    ],
+  },
+  {
+    id: 'kanva', name: 'Kanva', lane: 'north', start: -73, end: -28, c: true,
+    capitals: [['Pataliputra', 25.61, 85.14]],
+    summary: 'Brahmin ministers who took Magadha from the last Shunga and ruled it for some forty-five years, until, the Puranas say, an Andhra (Satavahana) king ended them.',
+    rulers: [
+      { id: 'vasudeva-kanva', name: 'Vasudeva Kanva', start: -73, end: -64, c: true, note: 'Devabhuti’s minister, who had his king killed and took the throne.' },
+      { id: 'susharman', name: 'Susharman', start: -38, end: -28, c: true, note: 'The last Kanva, overthrown, in the Puranas’ account, by the Andhra king.' },
+    ],
+  },
+  {
+    id: 'mahameghavahana', name: 'Mahameghavahana of Kalinga', lane: 'east', start: -150, end: 0, c: true,
+    capitals: [['Kalinganagari (Sisupalgarh)', 20.22, 85.86]],
+    summary: 'The Chedi kings of Kalinga, known above all from Kharavela’s inscription in the Udayagiri caves near Bhubaneswar.',
+    rulers: [
+      { id: 'kharavela', name: 'Kharavela', start: -60, end: -40, c: true, note: 'King of Kalinga whose Hathigumpha inscription at Udayagiri tells his reign year by year: raids on Magadha and the south, and gifts to Jain monks. His dates are disputed, between the 2nd and 1st centuries BCE.' },
     ],
   },
   {
@@ -64,6 +99,7 @@ export const DYNASTIES = [
     rulers: [
       { id: 'demetrius-i', name: 'Demetrius I', start: -200, end: -180, c: true, note: 'King of Bactria whose conquests south of the Hindu Kush began the Indo-Greek kingdoms; his coins show him in an elephant-scalp helmet.' },
       { id: 'menander', name: 'Menander I', start: -165, end: -130, c: true, note: 'King Milinda of the Buddhist dialogue Milindapanha.' },
+      { id: 'antialcidas', name: 'Antialcidas', start: -115, end: -95, c: true, note: 'Indo-Greek king of Taxila whose envoy Heliodorus raised the Garuda pillar at Vidisha, at the court of the Shunga king Bhagabhadra.' },
       { id: 'eukratides-i', name: 'Eukratides I', start: -171, end: -145, c: true, note: 'A rival king of Bactria who took the Indo-Greek lands as far as Taxila; by Justin’s account his son murdered him on the way home.' },
     ],
   },
@@ -73,8 +109,14 @@ export const DYNASTIES = [
     summary: 'The first empire of the Deccan, whose trade reached Rome; the early caves at Ajanta were cut in its time.',
     built: ['ajanta-caves', 'karla-caves'],
     rulers: [
+      { id: 'simuka', name: 'Simuka', start: -100, end: -77, c: true, note: 'The founder, named first among the kings in the Naneghat cave inscription and in the Puranas.' },
+      { id: 'krishna-satavahana', name: 'Krishna', start: -77, end: -67, c: true, note: 'Simuka’s brother; an inscription of his officer is in the caves at Nashik.' },
+      { id: 'satakarni-i', name: 'Satakarni I', start: -67, end: -57, c: true, note: 'Lord of the Dakshinapatha, who twice made the horse sacrifice; his queen Naganika’s inscription at Naneghat records it.' },
+      { id: 'hala', name: 'Hala', start: 20, end: 24, c: true, note: 'The poet-king to whom the Gatha Saptashati, the Prakrit anthology of seven hundred verses, is credited.' },
       { id: 'gautamiputra-satakarni', name: 'Gautamiputra Satakarni', start: 106, end: 130, c: true, note: 'Defeated the Western Satraps; his mother’s inscription at Nasik lists his lands.' },
       { id: 'vasishthiputra-pulumavi', name: 'Vasishthiputra Pulumavi', start: 130, end: 158, c: true, note: 'Moved the kingdom’s centre east to the Krishna, where the stupa at Amaravati flourished.' },
+      { id: 'vasishthiputra-satakarni', name: 'Vasishthiputra Satakarni', start: 158, end: 170, c: true, note: 'Married a daughter of Rudradaman, the Western Satrap, as an inscription in the Kanheri caves records.' },
+      { id: 'yajna-sri-satakarni', name: 'Yajna Sri Satakarni', start: 170, end: 199, c: true, note: 'The last strong Satavahana, who won back the western Deccan from the Satraps; some of his coins show a ship.' },
     ],
   },
   {
@@ -83,6 +125,7 @@ export const DYNASTIES = [
     summary: 'Central Asian rulers from the Oxus to the Ganga; patrons of the Gandhara and Mathura schools of art.',
     rulers: [
       { id: 'kujula-kadphises', name: 'Kujula Kadphises', start: 30, end: 80, c: true, note: 'United the Yuezhi tribes and founded the empire.' },
+      { id: 'vima-takto', name: 'Vima Takto', start: 80, end: 113, c: true, note: 'Kujula’s son, named in the Rabatak inscription; his coins call him only “king of kings, the great saviour”.' },
       { id: 'vima-kadphises', name: 'Vima Kadphises', start: 113, end: 127, c: true, note: 'Carried Kushan rule into the plains of India and first struck Kushan coins in gold.' },
       { id: 'kanishka', name: 'Kanishka', start: 127, end: 150, c: true, note: 'Ruled from Bactria to the Ganga; his Rabatak inscription names Saketa, Kausambi and Pataliputra. A great patron of Buddhism.' },
       { id: 'huvishka', name: 'Huvishka', start: 150, end: 190, c: true, note: 'Kanishka’s successor, who ruled from Mathura as well as Bactria; his coins show more gods, Greek, Iranian and Indian, than any other Kushan’s.' },
@@ -95,6 +138,8 @@ export const DYNASTIES = [
     capitals: [['Ujjain', 23.18, 75.78]],
     summary: 'Saka rulers of Gujarat, Malwa and Sindh, the Deccan kings’ great rivals.',
     rulers: [
+      { id: 'nahapana', name: 'Nahapana', start: 119, end: 124, c: true, note: 'A Kshaharata satrap of the western Deccan, whose silver coins Gautamiputra Satakarni overstruck with his own after defeating him.' },
+      { id: 'chashtana', name: 'Chashtana', start: 120, end: 130, c: true, note: 'Founder of the line at Ujjain, which Ptolemy names as Ozene, the seat of “Tiastenes”; Rudradaman was his grandson.' },
       { id: 'rudradaman', name: 'Rudradaman I', start: 130, end: 150, c: true, note: 'Twice defeated the Satavahanas; his inscription at Junagadh is the first long one in Sanskrit.' },
     ],
   },
@@ -607,6 +652,7 @@ export const DYNASTIES = [
     id: 'mughal', name: 'Mughal', lane: 'north', start: 1526, end: 1857,
     capitals: [['Agra', 27.18, 78.01, 1526, 1571], ['Fatehpur Sikri', 27.09, 77.66, 1571, 1585], ['Lahore', 31.55, 74.34, 1585, 1598], ['Agra', 27.18, 78.01, 1598, 1648], ['Delhi (Shahjahanabad)', 28.66, 77.24, 1648, 1857]],
     summary: 'The empire that ruled most of the subcontinent in the 17th century, and its finest builders.',
+    built: ['sheikh-chilli-tomb', 'gurudwara-bangla-sahib'],
     rulers: [
       { id: 'babur', name: 'Babur', start: 1526, end: 1530, note: 'Won at Panipat and Khanwa with guns and cavalry; wrote his memoirs, the Baburnama.' },
       { id: 'humayun', name: 'Humayun', start: 1530, end: 1556, note: 'Lost the empire to Sher Shah in 1540 and won it back in 1555.' },
@@ -639,6 +685,7 @@ export const DYNASTIES = [
     id: 'awadh', name: 'Nawabs of Awadh', lane: 'north', start: 1722, end: 1856,
     capitals: [['Faizabad', 26.78, 82.14, 1722, 1775], ['Lucknow', 26.85, 80.95, 1775, 1856]],
     summary: 'Governors of Awadh who became rulers in their own right, patrons of Lucknow’s architecture and culture.',
+    built: ['la-martiniere-lucknow'],
     rulers: [
       { id: 'shuja-ud-daula', name: 'Shuja-ud-Daula', start: 1754, end: 1775, note: 'Built his father Safdarjung’s tomb in Delhi; beaten by the Company at Buxar.', built: ['safdarjung-tomb'] },
       { id: 'asaf-ud-daula', name: 'Asaf-ud-Daula', start: 1775, end: 1797, note: 'Moved the capital to Lucknow and built the Bara Imambara during the famine of 1784.', built: ['bara-imambara', 'rumi-darwaza'] },
@@ -649,6 +696,7 @@ export const DYNASTIES = [
     id: 'nizam', name: 'Nizams of Hyderabad', lane: 'deccan', start: 1724, end: 1948,
     capitals: [['Aurangabad', 19.88, 75.34, 1724, 1763], ['Hyderabad', 17.36, 78.47, 1763, 1948]],
     summary: 'The Mughal governors of the Deccan who founded the largest princely state.',
+    built: ['falaknuma-palace'],
     rulers: [
       { id: 'asaf-jah-i', name: 'Asaf Jah I', start: 1724, end: 1748, note: 'Founder of the dynasty.' },
       { id: 'mir-osman-ali-khan', name: 'Mir Osman Ali Khan', start: 1911, end: 1948, note: 'The last Nizam, in his time one of the richest men in the world; built the High Court on the Musi.', built: ['telangana-high-court'] },
@@ -658,6 +706,7 @@ export const DYNASTIES = [
     id: 'mysore', name: 'Mysore', lane: 'south', start: 1399, end: 1950,
     capitals: [['Mysore', 12.31, 76.65, 1399, 1610], ['Srirangapatna', 12.42, 76.68, 1610, 1799], ['Mysore', 12.31, 76.65, 1799, 1950]],
     summary: 'The Wadiyar kingdom, ruled for a time by Haidar Ali and Tipu Sultan.',
+    built: ['iisc-bangalore'],
     rulers: [
       { id: 'haidar-ali', name: 'Haidar Ali', start: 1761, end: 1782, note: 'Soldier who took power in Mysore and fought the Company twice.' },
       { id: 'tipu-sultan', name: 'Tipu Sultan', start: 1782, end: 1799, note: 'The Tiger of Mysore; built his parents’ tomb and died defending Srirangapatna.', built: ['tipu-sultan-gumbaz'] },
@@ -771,6 +820,7 @@ export const DYNASTIES = [
     id: 'pandya', name: 'Pandya', lane: 'south', start: 590, end: 1650, c: true,
     capitals: [['Madurai', 9.92, 78.12, 590, 1335], ['Tenkasi', 8.96, 77.3, 1335, 1650]],
     summary: 'The ancient kings of Madurai, rivals of the Pallavas and the Cholas and the strongest power of the south in the 13th century, when Marco Polo came; a later line ruled at Tenkasi.',
+    built: ['ramanathaswamy-temple'],
     rulers: [],
   },
   {
@@ -945,6 +995,7 @@ export const DYNASTIES = [
     id: 'sikkim', name: 'Namgyal of Sikkim', lane: 'east', start: 1642, end: 1975,
     capitals: [['Yuksom', 27.37, 88.22, 1642, 1670], ['Rabdentse', 27.29, 88.27, 1670, 1793], ['Tumlong', 27.4, 88.58, 1793, 1894], ['Gangtok', 27.33, 88.61, 1894, 1975]],
     summary: 'The Chogyals of Sikkim, consecrated at Yuksom in 1642, under British and then Indian protection until Sikkim became India’s twenty-second state in 1975.',
+    built: ['rumtek-monastery'],
     rulers: [],
   },
   {
@@ -1042,7 +1093,7 @@ export const DYNASTIES = [
     id: 'east-india-company', name: 'East India Company', lane: 'east', start: 1757, end: 1858,
     capitals: [['Calcutta', 22.57, 88.36]],
     summary: 'The trading company that became a ruling power, from Plassey to the revolt of 1857.',
-    built: ['writers-building', 'asiatic-society-town-hall', 'iit-roorkee'],
+    built: ['writers-building', 'asiatic-society-town-hall', 'iit-roorkee', 'fort-st-george', 'shaheed-minar', 'wadiaji-atash-behram', 'st-pauls-cathedral-kolkata', 'dakshineswar-kali-temple', 'christ-church-shimla'],
     rulers: [
       { id: 'warren-hastings', name: 'Warren Hastings', start: 1773, end: 1785, note: 'The first Governor-General.' },
       { id: 'wellesley', name: 'Lord Wellesley', start: 1798, end: 1805, note: 'Destroyed Tipu, bound the princes by subsidiary alliances and broke the Marathas; built Government House in Calcutta.', built: ['raj-bhavan-kolkata'] },
@@ -1051,11 +1102,10 @@ export const DYNASTIES = [
   },
   {
     id: 'british-raj', name: 'British Crown', lane: 'east', start: 1858, end: 1947,
+    builtAs: 'British Empire',
     capitals: [['Calcutta', 22.57, 88.36, 1858, 1911], ['New Delhi', 28.61, 77.21, 1911, 1947]],
     summary: 'India ruled by the Crown through a Viceroy, beside some 565 princely states.',
-    built: ['kolkata-gpo', 'calcutta-high-court', 'bombay-high-court', 'csmt', 'madras-high-court', 'cellular-jail',
-      'mumbai-gpo', 'allahabad-high-court', 'gateway-of-india', 'old-parliament-house', 'secretariat-new-delhi', 'rashtrapati-bhavan',
-      'forest-research-institute', 'india-gate'],
+    built: ['kolkata-gpo', 'calcutta-high-court', 'bombay-high-court', 'csmt', 'madras-high-court', 'cellular-jail', 'mumbai-gpo', 'allahabad-high-court', 'gateway-of-india', 'old-parliament-house', 'secretariat-new-delhi', 'rashtrapati-bhavan', 'forest-research-institute', 'india-gate', 'karnataka-high-court', 'chennai-central', 'rajabai-clock-tower', 'senate-house-chennai', 'knesseth-eliyahoo-synagogue', 'bmc-building', 'soniji-ki-nasiyan', 'san-thome-basilica', 'howrah-station', 'ripon-building', 'charbagh-station', 'eros-cinema', 'st-stephens-college', 'howrah-bridge', 'kohima-war-cemetery', 'takht-sri-keshgarh-sahib'],
     rulers: [
       { id: 'canning', name: 'Lord Canning', start: 1858, end: 1862, note: 'The first Viceroy, after the revolt of 1857.' },
       { id: 'dufferin', name: 'Lord Dufferin', start: 1884, end: 1888, note: 'Viceroy when the Indian National Congress first met, in 1885; the Viceregal Lodge at Shimla was built for him.', built: ['viceregal-lodge-shimla'] },
@@ -1066,21 +1116,21 @@ export const DYNASTIES = [
   },
   {
     id: 'republic-india', name: 'Republic of India', lane: 'north', start: 1947, end: new Date().getFullYear(),
+    builtAs: 'Government of India',
     capitals: [['New Delhi', 28.61, 77.21]],
     summary: 'India since independence, a republic from 26 January 1950; its rulers here are its Prime Ministers.',
-    built: ['vidhana-soudha', 'supreme-court-of-india', 'capitol-complex', 'satish-dhawan-space-centre', 'kargil-war-memorial', 'national-war-memorial',
-      'statue-of-unity', 'chenab-rail-bridge', 'new-parliament-house', 'new-pamban-bridge'],
+    built: ['vidhana-soudha', 'supreme-court-of-india', 'capitol-complex', 'satish-dhawan-space-centre', 'kargil-war-memorial', 'national-war-memorial', 'statue-of-unity', 'chenab-rail-bridge', 'new-parliament-house', 'new-pamban-bridge', 'kirti-mandir', 'somnath-temple', 'takht-sri-patna-sahib', 'jallianwala-bagh', 'hemkund-sahib', 'vivekananda-rock-memorial', 'iim-ahmedabad', 'hazratbal-shrine', 'lotus-temple', 'nageshwar-temple', 'iskcon-temple-bangalore', 'namdroling-monastery', 'akshardham', 'matrimandir', 'bandra-worli-sea-link', 'prem-mandir', 'mumbai-airport-t2', 'adiyogi', 'solomons-temple-aizawl', 'bengaluru-airport-t2', 'statue-of-equality', 'ram-mandir'],
     rulers: [],
   },
 ];
 
 // Each dynasty's rulers in full: those written up above, and the rest from the BharatRajya list of kings
 // (js/atlas/ruler-lists.js, made by tools/import-rulers.py), in the order of their reigns. A listed ruler
-// has a reign (or, if restored or re-elected, its reigns) and often a title, but no note; reigns before
-// 1000 are taken as approximate.
+// has a reign (or, if restored or re-elected, its reigns) and often a title; the best known of them have a
+// note (js/atlas/ruler-notes.js). Reigns before 1000 are taken as approximate.
 for (const d of DYNASTIES) {
   for (const [id, name, start, end, title, reigns] of LISTED[d.id] || []) {
-    d.rulers.push({ id, name, start, end, ...(start < 1000 ? { c: true } : {}), ...(title ? { title } : {}), ...(reigns ? { reigns } : {}), listed: true });
+    d.rulers.push({ id, name, start, end, ...(start < 1000 ? { c: true } : {}), ...(title ? { title } : {}), ...(reigns ? { reigns } : {}), ...(NOTES[id] ? { note: NOTES[id] } : {}), listed: true });
   }
   d.rulers.sort((a, b) => a.start - b.start || a.end - b.end);
 }

@@ -80,6 +80,22 @@ for (const d of DYNASTIES) {
 }
 // A ruler's reigns as text: "1966–1977, 1980–1984".
 const reignText = (r) => reignsOf(r).map(([a, b]) => spanText(a, b, r.c)).join(', ');
+// A dynasty's reigns as a strip of bars, one per reign, stacked where reigns overlap (a regent and a king,
+// a viceroy under an empress); a ruler with a note is drawn darker, and each bar opens its ruler.
+function reignChart(d, year) {
+  const W = 320, rowH = 8, gap = 3, rs = [...d.rulers].sort((p, q) => p.start - q.start || p.end - q.end);
+  if (rs.length < 2) return '';
+  const a = Math.min(d.start, rs[0].start), b = Math.max(d.end, ...rs.map((r) => r.end));
+  const x = (y) => (((y - a) / Math.max(1, b - a)) * W).toFixed(1);
+  const ends = [], row = new Map();
+  for (const r of rs) { let i = ends.findIndex((e) => e <= r.start); if (i < 0) i = ends.length; ends[i] = r.end; row.set(r, i); }
+  const H = ends.length * (rowH + gap) + 14;
+  const bars = rs.map((r) => `<a href="#ruler/${r.id}"><title>${esc(r.name)}, ${esc(reignText(r))}</title>${reignsOf(r).map(([s, e]) => `<rect class="${r.note ? 'noted' : ''}" x="${x(s)}" y="${row.get(r) * (rowH + gap)}" width="${Math.max(1.5, x(e) - x(s)).toFixed(1)}" height="${rowH}" rx="1.5"/>`).join('')}</a>`).join('');
+  const now = year >= a && year <= b ? `<line class="now" x1="${x(year)}" x2="${x(year)}" y1="0" y2="${H - 12}"/>` : '';
+  return `<figure class="reigns"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T('Reigns of the {dynasty}', { dynasty: d.name }))}">${bars}${now}
+    <text x="0" y="${H - 2}">${esc(formatYear(a))}</text><text x="${W}" y="${H - 2}" text-anchor="end">${esc(formatYear(b))}</text></svg>
+    <figcaption>${T('Each bar is a reign; the darker ones are rulers with a note.')}</figcaption></figure>`;
+}
 const rulerItem = (r) => `<li><a href="#ruler/${r.id}">${esc(r.name)}</a> <span>${esc(reignText(r))}</span></li>`;
 
 /* ---------- the slider's scale ---------- */
@@ -155,7 +171,7 @@ const pins = MONUMENTS.map((m) => {
   a.appendChild(el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 3 }));
   const st = styleOf(m.id), by = builder.get(m.id);
   withTip(a, () => `<strong>${esc(m.name)}</strong><span>${esc(m.place)} · ${esc(m.built)}</span>`
-    + `<span>${esc(st ? st.name : TYPES[m.type])}${by ? ` · ${esc(by.ruler ? T('under {ruler}', { ruler: by.ruler.name }) : by.dynasty.name)}` : ''}</span><span>${T('Open in 3D')}</span>`);
+    + `<span>${esc(st ? st.name : TYPES[m.type])}${by ? ` · ${esc(by.ruler ? T('under {ruler}', { ruler: by.ruler.name }) : by.dynasty.builtAs || by.dynasty.name)}` : ''}</span><span>${T('Open in 3D')}</span>`);
   return { m, a, circle: a.firstChild, style: st && st.id };
 }).sort((p, q) => p.m.year - q.m.year);
 
@@ -555,7 +571,7 @@ const CARDS = {
     return `${back()}<p class="eyebrow">${icon('crown')}${T('Ruler')} · <a href="#dynasty/${d.id}">${esc(d.name)}</a></p>
       <h2>${esc(r.name)}</h2><p class="span">${esc(T('Reigned {span}', { span: reignText(r) }))}</p>
       ${r.title ? `<p class="ruler-title">${esc(T(r.title))}</p>` : ''}
-      ${r.note ? `<p>${esc(r.note)}</p>` : `<p class="muted">${r.title ? T('Reign and title from the BharatRajya list of kings.') : T('Reign from the BharatRajya list of kings.')} <a class="src-link" href="#sources">${T('All sources →')}</a></p>`}
+      ${r.note ? `<p>${esc(r.note)}</p>` : ''}${r.listed ? `<p class="muted">${r.title ? T('Reign and title from the BharatRajya list of kings.') : T('Reign from the BharatRajya list of kings.')} <a class="src-link" href="#sources">${T('All sources →')}</a></p>` : ''}
       ${(r.built || []).length ? `<h3>${T('Built in this reign')}</h3>${builtList(r.built)}` : ''}
       ${coinsOf('ruler', r.id).length ? `<h3>${T('Coins of this reign')}</h3>${coinGrid(coinsOf('ruler', r.id))}` : ''}
       ${near.length ? `<h3>${esc(T('Other rulers of the {dynasty}', { dynasty: d.name }))}</h3><ul class="built">${near.map(rulerItem).join('')}</ul>
@@ -569,7 +585,7 @@ const CARDS = {
       <h2>${esc(d.name)}</h2><p class="span">${esc(spanText(d.start, d.end, d.c))}</p>
       <p>${esc(d.summary)}</p>
       <h3>${d.capitals.length > 1 ? T('Capitals') : T('Capital')}</h3><p>${capitalsText(d)}</p>
-      <h3>${T('Rulers')}</h3><ul class="built">${d.rulers.map(rulerItem).join('')}</ul>
+      <h3>${T('Rulers')}</h3>${reignChart(d, current.year)}<ul class="built">${d.rulers.map(rulerItem).join('')}</ul>
       ${built.length ? `<h3>${T('Monuments of the dynasty')}</h3>${builtList(built)}` : ''}
       ${coinsOf('dynasty', d.id).length ? `<h3>${T('Coins')}</h3>${coinGrid(coinsOf('dynasty', d.id))}<p class="muted"><a href="#coins">${T('All coins →')}</a></p>` : ''}
       ${battles.length ? `<h3>${T('Battles')}</h3><ul class="built">${battles.map((b) => `<li><a href="#battle/${b.id}">${esc(b.name)}</a> <span>${esc(formatYear(b.year))}</span></li>`).join('')}</ul>` : ''}
@@ -655,7 +671,7 @@ CARDS.monument = (m) => {
     <h2>${esc(m.name)}</h2><p class="span">${esc(m.built)}</p><p class="muted">${esc(m.place)}</p>
     <a class="lead" href="${MONUMENTS_SITE}/#${m.id}"><img src="img/monuments/${m.id}.webp" alt="" width="800" height="450" loading="lazy"><span class="lead-text"><span class="go">${T('Open the 3D model →')}</span></span></a>
     ${st ? `<h3>${T('Style')}</h3><p><a href="#style/${st.id}">${esc(st.name)}</a></p>` : ''}
-    ${by ? `<h3>${T('Built under')}</h3><p>${by.ruler ? `<a href="#ruler/${by.ruler.id}">${esc(by.ruler.name)}</a>, ` : ''}<a href="#dynasty/${by.dynasty.id}">${esc(by.dynasty.name)}</a></p>` : ''}`;
+    ${by ? `<h3>${T('Built under')}</h3><p>${by.ruler ? `<a href="#ruler/${by.ruler.id}">${esc(by.ruler.name)}</a>, ` : ''}<a href="#dynasty/${by.dynasty.id}">${esc(by.dynasty.builtAs || by.dynasty.name)}</a></p>` : ''}`;
 };
 
 // Pairs of years worth comparing, for the compare card.

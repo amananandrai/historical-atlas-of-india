@@ -229,6 +229,16 @@
 .works img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: contain; background: var(--panel); border-radius: 6px; border: 1px solid var(--line); }
 .works figcaption { font-size: 11px; color: var(--muted); }
 .works figcaption a { color: inherit; }
+/* a dynasty's reigns, as a strip of bars */
+.reigns { margin: 6px 0 8px; }
+.reigns svg { display: block; width: 100%; height: auto; overflow: visible; }
+.reigns rect { fill: color-mix(in srgb, var(--p-a) 28%, transparent); stroke: var(--p-a); stroke-width: 0.6; }
+.reigns rect.noted { fill: color-mix(in srgb, var(--p-a) 75%, transparent); }
+.reigns a:hover rect, .reigns a:focus-visible rect { fill: var(--accent); stroke: var(--accent); }
+.reigns a { outline: none; }
+.reigns .now { stroke: var(--accent); stroke-width: 1.5; }
+.reigns text { font: 500 10px var(--font-body); fill: var(--muted); }
+.reigns figcaption { font-size: 11px; color: var(--muted); margin-top: 2px; }
 /* coins: a grid of small pictures, both faces side by side */
 .coins { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
 .coins .coin p { margin: 0; font-size: 13px; line-height: 1.4; }

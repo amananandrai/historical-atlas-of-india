@@ -40,10 +40,10 @@ Every monument pin opens that monument's 3D model on the
   Kashmir and Ladakh (2019), and today's 28 states and 8 union territories.
 - **A pin for every monument standing by the chosen year**, with its style and the ruler it was built under:
   all 225 monuments of the monuments site, from Dholavira and Lothal to the New Pamban Bridge.
-- **Rulers and dynasties:** 129 dynasties and 1,798 rulers, from the Haryankas to the Prime Ministers
+- **Rulers and dynasties:** 132 dynasties and 1,821 rulers, from the Haryankas to the Prime Ministers
   of the Republic, each with a card (reign, capitals, the monuments built in their time, their battles).
-  171 rulers are written up with a note; the rest, with their reigns and titles, come from the
-  BharatRajya list of kings (`tools/import-rulers.py`). The era card lists who ruled in the chosen year,
+  Most reigns and titles come from the BharatRajya list of kings (`tools/import-rulers.py`), the rest
+  from the standard histories, and 371 rulers have a note. The era card lists who ruled in the chosen year,
   region by region, and a **dynasty chart** shows every region's dynasties across the era.
 - **Coins** (`#coins`): 15 coins of the Mauryas, Indo-Greeks, Kushans, Guptas and Mughals, from
   punch-marked silver to Jahangir's zodiac coins, on their dynasties' and rulers' cards. Each picture is
@@ -70,7 +70,7 @@ Every monument pin opens that monument's 3D model on the
 - **Compare two years** (`#compare/1605/1805`): two maps side by side, the slider moving the first,
   and a card of what changed between them: the dynasties gone, new and lasting, and the monuments
   built and battles fought in between.
-- **Map layers** to switch on and off: borders, monuments, capitals, 30 battles, the schools of art,
+- **Map layers** to switch on and off: borders, monuments, capitals, 56 battles, the schools of art,
   travellers and trade routes.
 - **Search** across rulers, dynasties, capitals, styles, glossary terms, battles, schools of art and
   their works, travellers, trade routes, tours, monuments, eras and
