@@ -89,6 +89,7 @@ A static site with no build step: `index.html`, `css/` and ES modules in `js/`.
 | `js/atlas/routes.js`, `tours.js` | Travellers and trade routes; the guided tours |
 | `js/atlas/sources.js`, `search.js` | The sources page, and the search index |
 | `js/i18n.js`, `js/i18n/hi.js` | The choice of English or Hindi, and the Hindi |
+| `img/icons.svg`, `js/icons.js` | The section icons (rulers, dynasties, styles, glossary, art, tours, battles, capitals, travellers, trade, monuments, sources…), one SVG sprite drawn in `currentColor`, and the helper that places them |
 | `js/timeline-map.js` | Generated: land, rivers, India's boundary today, and which file holds each older border |
 | `data/borders/*.json` | Generated: the borders drawn for the eras before 1939, one file per date, fetched when needed |
 | `data/units/*.json` | Generated: the provinces and states of 1939, 1947 and every date of the Republic, fetched when needed |

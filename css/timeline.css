@@ -388,3 +388,10 @@
 :root:lang(hi) .tl-card h3 { font-size: 13.5px; }
 :root:lang(hi) .tl-card .eyebrow { font-size: 13px; }
 .en-only { font-size: 12.5px; }
+
+/* Section icons (img/icons.svg): drawn in the colour of their text, sized to it. */
+.ic { display: inline-block; width: 1.25em; height: 1.25em; flex: none; vertical-align: -0.28em; }
+.tl-nav .btn .ic { width: 16px; height: 16px; color: var(--accent); }
+.tl-legend summary .ic { width: 15px; height: 15px; margin-right: 5px; color: var(--accent); vertical-align: -3px; }
+.tl-card h3 .ic, .tl-card .eyebrow .ic { width: 15px; height: 15px; margin-right: 6px; color: var(--accent); vertical-align: -3px; }
+.q-kind .ic { display: block; width: 16px; height: 16px; margin-bottom: 2px; color: var(--accent); }
