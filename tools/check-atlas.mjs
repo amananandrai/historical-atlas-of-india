@@ -133,7 +133,11 @@ for (const c of COINS) {
   if (!c.name || !c.date || !c.about || !c.where) bad(`coin ${c.id}: lacks its name, date, note or museum`);
   // Wikimedia Commons pictures may also be CC BY or CC BY-SA, which need the author's name and a link to the licence.
   const attributed = /^CC BY(-SA)? [0-9.]+$/.test(c.licence) && /^https:\/\/creativecommons\.org\//.test(c.licenceUrl || '') && c.where === 'Wikimedia Commons';
-  if (!((OPEN.includes(c.licence) || attributed) && c.credit && /^https:\/\//.test(c.img || '') && /^https:\/\//.test(c.record || ''))) bad(`coin ${c.id}: needs an https picture, a credit, its record and an open licence (CC0, public domain, or CC BY / CC BY-SA with its link)`);
+  if (!((OPEN.includes(c.licence) || attributed) && c.credit && /^https:\/\//.test(c.record || ''))) bad(`coin ${c.id}: needs a credit, its record and an open licence (CC0, public domain, or CC BY / CC BY-SA with its link)`);
+  // A museum's picture is linked; a Commons picture is the atlas's own copy of the file's thumbnail.
+  if (c.where === 'Wikimedia Commons') {
+    if (!/^https:\/\/thumb\.wikimedia\.org\//.test(c.from || '') || c.img !== `img/coins/${c.id}.webp` || !file(c.img)) bad(`coin ${c.id}: no ${c.img} from its Commons thumbnail (tools/sync-commons-coins.py)`);
+  } else if (!/^https:\/\//.test(c.img || '')) bad(`coin ${c.id}: needs an https picture`);
 }
 
 // Travellers and trade routes: dates, places in the frame, links.
