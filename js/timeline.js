@@ -17,6 +17,7 @@ import { BATTLES } from './atlas/battles.js';
 import { ART, ART_KINDS, artOf, artAt } from './atlas/art.js';
 import { COINS, coinsOf } from './atlas/coins.js';
 import { PORTRAITS, portraitsOf } from './atlas/portraits.js';
+import { VIEWS, viewsOf } from './atlas/views.js';
 import { TRAVELLERS, ROUTES, routesOf } from './atlas/routes.js';
 import { TOURS } from './atlas/tours.js';
 import { SOURCES, NOT_YET, ISSUES } from './atlas/sources.js';
@@ -25,7 +26,7 @@ import { HI, T, yearText as formatYear, localise, localisePage } from './i18n.js
 
 // In Hindi, the names, the eras' text and every description are put in place before anything is drawn.
 localise({ monuments: MONUMENTS, dynasties: DYNASTIES, rulers: RULERS, styles: STYLES, families: FAMILIES, lanes: LANES, artKinds: ART_KINDS, eras: ERAS, mapsOf: (e) => e.maps || (e.map ? [e.map] : []),
-  terms: TERMS, battles: BATTLES, art: ART, travellers: TRAVELLERS, routes: ROUTES, tours: TOURS, sources: SOURCES, coins: COINS, portraits: PORTRAITS });
+  terms: TERMS, battles: BATTLES, art: ART, travellers: TRAVELLERS, routes: ROUTES, tours: TOURS, sources: SOURCES, coins: COINS, portraits: PORTRAITS, views: VIEWS });
 localisePage(document);
 
 const TYPES = { sacred: T('Temples & shrines'), fort: T('Forts & palaces'), memorial: T('Tombs & memorials'), civic: T('Civic & engineering') };
@@ -551,6 +552,10 @@ const builtList = (ids) => {
   const ms = ids.map((id) => byId.get(id)).filter(Boolean).sort((a, b) => a.year - b.year);
   return ms.length ? `<div class="thumbs">${ms.map(thumb).join('')}</div>` : '';
 };
+// Paintings of a ruler, or old views of a monument: each picture with its title, date and artist, credited
+// and linked to its museum record.
+const pictureList = (items) => `<ul class="works pictures">${items.map((p) => `<li class="work"><figure><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"><figcaption><a href="${esc(p.record)}" rel="noopener" target="_blank">${esc(p.credit)}</a> · ${esc(p.licence)}</figcaption></figure>
+  <p><strong>${esc(p.name)}</strong> <span class="muted">${esc(p.date)}</span></p>${p.artist ? `<p class="muted">${esc(p.artist)}</p>` : ''}</li>`).join('')}</ul>`;
 // Coins as a grid of pictures, each credited and linked to its museum record; `withRuler` names the
 // ruler who struck each, for the coins page.
 const coinGrid = (coins, withRuler = false) => `<ul class="coins">${coins.map((c) => {
@@ -573,8 +578,7 @@ const CARDS = {
       <h2>${esc(r.name)}</h2><p class="span">${esc(T('Reigned {span}', { span: reignText(r) }))}</p>
       ${r.title ? `<p class="ruler-title">${esc(T(r.title))}</p>` : ''}
       ${r.note ? `<p>${esc(r.note)}</p>` : ''}${r.listed ? `<p class="muted">${r.title ? T('Reign and title from the BharatRajya list of kings.') : T('Reign from the BharatRajya list of kings.')} <a class="src-link" href="#sources">${T('All sources →')}</a></p>` : ''}
-      ${portraitsOf(r.id).length ? `<h3>${T('In paintings')}</h3><ul class="works portraits">${portraitsOf(r.id).map((p) => `<li class="work"><figure><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"><figcaption><a href="${esc(p.record)}" rel="noopener" target="_blank">${esc(p.credit)}</a> · ${esc(p.licence)}</figcaption></figure>
-        <p><strong>${esc(p.name)}</strong> <span class="muted">${esc(p.date)}</span></p>${p.artist ? `<p class="muted">${esc(p.artist)}</p>` : ''}</li>`).join('')}</ul>` : ''}
+      ${portraitsOf(r.id).length ? `<h3>${T('In paintings')}</h3>${pictureList(portraitsOf(r.id))}` : ''}
       ${(r.built || []).length ? `<h3>${T('Built in this reign')}</h3>${builtList(r.built)}` : ''}
       ${coinsOf('ruler', r.id).length ? `<h3>${T('Coins of this reign')}</h3>${coinGrid(coinsOf('ruler', r.id))}` : ''}
       ${near.length ? `<h3>${esc(T('Other rulers of the {dynasty}', { dynasty: d.name }))}</h3><ul class="built">${near.map(rulerItem).join('')}</ul>
@@ -673,6 +677,7 @@ CARDS.monument = (m) => {
   return `${back()}<p class="eyebrow">${icon('monument')}${T('Monument')} · ${esc(TYPES[m.type])}</p>
     <h2>${esc(m.name)}</h2><p class="span">${esc(m.built)}</p><p class="muted">${esc(m.place)}</p>
     <a class="lead" href="${MONUMENTS_SITE}/#${m.id}"><img src="img/monuments/${m.id}.webp" alt="" width="800" height="450" loading="lazy"><span class="lead-text"><span class="go">${T('Open the 3D model →')}</span></span></a>
+    ${viewsOf(m.id).length ? `<h3>${T('In old views')}</h3>${pictureList(viewsOf(m.id))}` : ''}
     ${st ? `<h3>${T('Style')}</h3><p><a href="#style/${st.id}">${esc(st.name)}</a></p>` : ''}
     ${by ? `<h3>${T('Built under')}</h3><p>${by.ruler ? `<a href="#ruler/${by.ruler.id}">${esc(by.ruler.name)}</a>, ` : ''}<a href="#dynasty/${by.dynasty.id}">${esc(by.dynasty.builtAs || by.dynasty.name)}</a></p>` : ''}`;
 };
@@ -776,8 +781,9 @@ const PAGES = {
   home: () => {
     const m = ofTheDay(MONUMENTS), tour = TOURS[0];
     const stats = [[ERAS.length, T('eras')], [DYNASTIES.length, T('dynasties')], [RULERS.length.toLocaleString('en-IN'), T('rulers')], [MONUMENTS.length, T('monuments')], [BATTLES.length, T('battles')], [ART.length, T('schools of art')]];
+    const pic = PORTRAITS.find((p) => p.id === 'jahangir-books');
     return page(`
-    <section class="hero">
+    <section class="hero${pic ? ' with-pic' : ''}">
       <img class="hero-mark" src="img/logo/mark.svg" alt="" width="132" height="132">
       <div>
         <h1>${T('Historical Atlas of India')}</h1>
@@ -785,6 +791,7 @@ const PAGES = {
         <p class="lede">${T('Five thousand years of the subcontinent on one map: who held power in each era, where their borders ran, and which monuments stood.')}</p>
         <p class="cta"><a class="btn btn-go" href="#map">${icon('map')}<span>${T('Open the map')}</span></a><a class="btn" href="#tour/${tour.id}/1">${icon('tours')}<span>${T('Take a guided tour')}</span></a></p>
       </div>
+      ${pic ? `<figure class="hero-pic"><img src="${pic.img}" alt="${esc(pic.name)}" width="621" height="900"><figcaption><a href="#ruler/${pic.ruler}">${esc(pic.name)}</a>, ${esc(pic.date)} · <a href="${esc(pic.record)}" rel="noopener" target="_blank">${esc(pic.credit)}</a> · ${esc(pic.licence)}</figcaption></figure>` : ''}
     </section>
     <ul class="stats">${stats.map(([n, w]) => `<li><strong>${n}</strong><span>${w}</span></li>`).join('')}</ul>
     <section class="home-block">
