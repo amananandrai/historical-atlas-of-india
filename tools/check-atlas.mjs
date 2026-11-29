@@ -7,11 +7,13 @@ import { DYNASTIES, LANES } from '../js/atlas/dynasties.js';
 import { STYLES, FAMILIES, TERMS } from '../js/atlas/styles.js';
 import { BATTLES } from '../js/atlas/battles.js';
 import { ART, ART_KINDS } from '../js/atlas/art.js';
+import { COINS } from '../js/atlas/coins.js';
 import { TRAVELLERS, ROUTES } from '../js/atlas/routes.js';
 import { TOURS } from '../js/atlas/tours.js';
 import { SOURCES } from '../js/atlas/sources.js';
 import { MONUMENTS } from '../js/monuments.js';
 import { UI, NAMES, MAP_WORDS, ERAS as ERAS_HI } from '../js/i18n/hi.js';
+import { TEXT } from '../js/i18n/hi-text.js';
 
 const problems = [];
 const bad = (msg) => problems.push(msg);
@@ -91,6 +93,18 @@ for (const a of ART) {
   for (const m of a.monuments || []) if (!monuments.has(m)) bad(`art ${a.id}: no monument ${m}`);
 }
 
+// Coins: each in a known dynasty, within its span; its ruler of that dynasty; its picture under an open
+// licence, with its museum record.
+for (const c of COINS) {
+  unique('coin', c.id);
+  const d = DYNASTIES.find((x) => x.id === c.dynasty);
+  if (!d) { bad(`coin ${c.id}: unknown dynasty ${c.dynasty}`); continue; }
+  if (!(c.year >= d.start - 30 && c.year <= d.end)) bad(`coin ${c.id}: year ${c.year} outside the ${d.id} (${d.start}–${d.end})`);
+  if (c.ruler && !d.rulers.some((r) => r.id === c.ruler)) bad(`coin ${c.id}: no ruler ${c.ruler} in the ${d.id}`);
+  if (!c.name || !c.date || !c.about || !c.where) bad(`coin ${c.id}: lacks its name, date, note or museum`);
+  if (!(OPEN.includes(c.licence) && c.credit && /^https:\/\//.test(c.img || '') && /^https:\/\//.test(c.record || ''))) bad(`coin ${c.id}: needs an https picture, a credit, its museum record and a CC0 or public-domain licence`);
+}
+
 // Travellers and trade routes: dates, places in the frame, links.
 const placesOk = (what, pts) => {
   if (pts.length < 2) bad(`${what}: fewer than two places`);
@@ -118,7 +132,7 @@ for (const g of SOURCES) for (const it of g.items) {
   sourceCount++;
   for (const [h] of it.at || []) {
     const [kind, id] = h.split('/');
-    if (id ? !(known[kind] && known[kind].has(id)) : !(/^-?\d+$/.test(kind) || ['glossary', 'styles', 'art', 'tours', 'sources', 'dynasties'].includes(kind))) bad(`source ${it.id}: bad link #${h}`);
+    if (id ? !(known[kind] && known[kind].has(id)) : !(/^-?\d+$/.test(kind) || ['glossary', 'styles', 'art', 'tours', 'sources', 'dynasties', 'coins'].includes(kind))) bad(`source ${it.id}: bad link #${h}`);
   }
 }
 
@@ -172,6 +186,47 @@ for (const e of ERAS) {
   h.maps.forEach((m, i) => { if (!m.title || !m.certainty) bad(`hindi: era ${e.id} map ${i + 1} lacks its title or note`); });
   for (const m of maps) for (const w of [...(m.key || []).map(([, k]) => k), ...(m.fills || []).map(([, , n]) => n).filter(Boolean)]) if (!MAP_WORDS[w]) bad(`hindi: no map word for “${w}”`);
 }
+// Hindi descriptions (js/i18n/hi-text.js): every English description has its Hindi, field for field,
+// and the Hindi names nothing that is not there.
+const FIELDS = {
+  dynasty: ['summary'], ruler: ['note'], lane: ['note'], style: ['region', 'summary'], term: ['name', 'def'],
+  battle: ['name', 'sides', 'result'], art: ['name', 'region', 'summary', 'look'], traveller: ['name', 'from', 'account', 'summary'],
+  route: ['name', 'summary', 'goods'], tour: ['name', 'summary'], monument: ['place', 'built'], coin: ['name', 'date', 'about'],
+};
+const LISTS = { art: ['works', ['name', 'date', 'where']], tour: ['steps', ['title', 'text']] };
+function hindiText(kind, items) {
+  const h = TEXT[kind] || {}, ids = new Set(items.map((x) => x.id));
+  for (const id of Object.keys(h)) if (!ids.has(id)) bad(`hindi text: no ${kind} ${id}`);
+  for (const x of items) {
+    const t = h[x.id] || {};
+    for (const f of FIELDS[kind]) if (x[f] && !t[f]) bad(`hindi text: ${kind} ${x.id} has no ${f}`);
+    if (LISTS[kind]) {
+      const [list, fs] = LISTS[kind], hs = t[list] || [];
+      if (hs.length !== x[list].length) bad(`hindi text: ${kind} ${x.id} has ${hs.length} ${list}, not ${x[list].length}`);
+      x[list].forEach((y, i) => { for (const f of fs) if (y[f] && !(hs[i] || {})[f]) bad(`hindi text: ${kind} ${x.id} ${list} ${i + 1} has no ${f}`); });
+    }
+  }
+}
+hindiText('dynasty', DYNASTIES);
+hindiText('ruler', DYNASTIES.flatMap((d) => d.rulers));
+hindiText('lane', LANES);
+hindiText('style', STYLES);
+hindiText('term', TERMS);
+hindiText('battle', BATTLES);
+hindiText('art', ART);
+hindiText('traveller', TRAVELLERS);
+hindiText('route', ROUTES);
+hindiText('tour', TOURS);
+hindiText('monument', MONUMENTS);
+hindiText('coin', COINS);
+if ((TEXT.sourceGroup || []).length !== SOURCES.length) bad(`hindi text: ${(TEXT.sourceGroup || []).length} source groups, not ${SOURCES.length}`);
+SOURCES.forEach((g, i) => {
+  const t = (TEXT.sourceGroup || [])[i] || {};
+  if (!t.group) bad(`hindi text: source group ${i + 1} has no name`);
+  if (g.note && !t.note) bad(`hindi text: source group ${i + 1} has no note`);
+  for (const it of g.items) if (it.use && !(TEXT.source[it.id] || {}).use) bad(`hindi text: source ${it.id} has no use`);
+});
+
 // The interface words: the art kinds, the rulers' titles, and every T('...') and data-t of the page.
 const words = new Set([...ART_KINDS.map((k) => k.name), ...DYNASTIES.flatMap((d) => d.rulers.map((r) => r.title).filter(Boolean))]);
 const unescape = (s) => s.replace(/\\'/g, "'").replace(/&amp;/g, '&');
@@ -185,7 +240,7 @@ for (const w of words) if (!(w in UI)) bad(`hindi: no interface word for “${w}
 for (const w of Object.keys(UI)) if (!words.has(w)) bad(`hindi: the interface word “${w}” is not used`);
 
 const rulers = DYNASTIES.reduce((n, d) => n + d.rulers.length, 0);
-console.log(`${DYNASTIES.length} dynasties, ${rulers} rulers, ${STYLES.length} styles, ${TERMS.length} terms, ${BATTLES.length} battles, ${ART.length} schools of art, ${TRAVELLERS.length} travellers, ${ROUTES.length} trade routes, ${TOURS.length} tours, ${sourceCount} sources, ${mapCount} era maps`);
+console.log(`${DYNASTIES.length} dynasties, ${rulers} rulers, ${STYLES.length} styles, ${TERMS.length} terms, ${BATTLES.length} battles, ${ART.length} schools of art, ${COINS.length} coins, ${TRAVELLERS.length} travellers, ${ROUTES.length} trade routes, ${TOURS.length} tours, ${sourceCount} sources, ${mapCount} era maps`);
 // exitCode rather than exit(), so that a long report is not cut off when piped.
 if (problems.length) {
   console.log(problems.map((p) => `  ${p}`).join('\n'));

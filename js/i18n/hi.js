@@ -1,6 +1,6 @@
 // The atlas in Hindi (हिन्दी): its interface, its thirteen eras and the names of its monuments,
-// dynasties, rulers and styles. The rest (rulers' notes, styles' summaries, art, battles, tours and the
-// sources) is still in English, and the cards that show it say so. js/i18n.js puts this in place when
+// dynasties, rulers and styles. The descriptions (rulers' notes, styles' summaries, art, battles, tours,
+// monuments' places and the sources) are in js/i18n/hi-text.js. js/i18n.js puts this in place when
 // the reader picks Hindi; `node tools/check-atlas.mjs` checks that it covers everything the page asks for.
 //
 // The interface's words (UI) are keyed by the English they replace, with {name} for what is filled in.
@@ -154,7 +154,6 @@ export const UI = {
 
   // the other cards
   '← Back to {era}, {year}': '← वापस: {era}, {year}',
-  'This description is in English for now.': 'यह विवरण अभी अंग्रेज़ी में ही है।',
   'Ruler': 'शासक',
   'Reigned {span}': 'शासनकाल {span}',
   'Built in this reign': 'इस शासनकाल में निर्मित',
@@ -264,6 +263,12 @@ export const UI = {
   'Era': 'युग',
   '{n} schools of Indian art': 'भारतीय कला की {n} शाखाएँ',
   'Guided tours, travellers and trade routes': 'निर्देशित भ्रमण, यात्री और व्यापार मार्ग',
+
+  // coins
+  'Coins': 'सिक्के', 'Coin': 'सिक्का', 'Coins of this reign': 'इस शासनकाल के सिक्के', 'All coins →': 'सभी सिक्के →',
+  'Coins of the dynasties': 'राजवंशों के सिक्के',
+  '{n} coins of {d} dynasties, from Mauryan punch-marked silver to Jahangir’s zodiac coins. Every picture is from the open-access collection of the Cleveland Museum of Art or the Metropolitan Museum of Art, and links to the museum’s record.':
+    '{d} राजवंशों के {n} सिक्के, मौर्य काल के चाँदी के आहत सिक्कों से जहाँगीर के राशि-सिक्कों तक। हर चित्र क्लीवलैंड म्यूज़ियम ऑफ़ आर्ट या मेट्रोपॉलिटन म्यूज़ियम ऑफ़ आर्ट के खुले संग्रह से है, और संग्रहालय के अभिलेख से जुड़ा है।',
 
   // rulers from the list of kings, and their titles
   'Reign and title from the BharatRajya list of kings.': 'शासनकाल और उपाधि भारतराज्य की राजाओं की सूची से।',
@@ -386,7 +391,8 @@ export const NAMES = {
   ruler: {
     'bimbisara': 'बिंबिसार', 'ajatashatru': 'अजातशत्रु', 'mahapadma-nanda': 'महापद्म नंद', 'dhana-nanda': 'धनानंद', 'chandragupta-maurya': 'चंद्रगुप्त मौर्य',
     'bindusara': 'बिंदुसार', 'ashoka': 'अशोक', 'pushyamitra-shunga': 'पुष्यमित्र शुंग', 'menander': 'मेनांडर प्रथम', 'gautamiputra-satakarni': 'गौतमीपुत्र सातकर्णी',
-    'vasishthiputra-pulumavi': 'वासिष्ठीपुत्र पुलुमावी', 'kujula-kadphises': 'कुजुल कडफ़िसेस', 'kanishka': 'कनिष्क', 'rudradaman': 'रुद्रदामन प्रथम',
+    'vasishthiputra-pulumavi': 'वासिष्ठीपुत्र पुलुमावी', 'kujula-kadphises': 'कुजुल कडफ़िसेस', 'vima-kadphises': 'विम कडफ़िसेस', 'kanishka': 'कनिष्क', 'huvishka': 'हुविष्क',
+    'vasudeva-i': 'वासुदेव प्रथम', 'vasudeva-ii': 'वासुदेव द्वितीय', 'demetrius-i': 'दिमित्रियस प्रथम', 'eukratides-i': 'यूक्रेटाइडीज़ प्रथम', 'rudradaman': 'रुद्रदामन प्रथम',
     'chandragupta-i': 'चंद्रगुप्त प्रथम', 'samudragupta': 'समुद्रगुप्त', 'chandragupta-ii': 'चंद्रगुप्त द्वितीय', 'kumaragupta-i': 'कुमारगुप्त प्रथम',
     'skandagupta': 'स्कंदगुप्त', 'prabhavatigupta': 'प्रभावतीगुप्ता', 'harishena': 'हरिषेण', 'krishnaraja-kalachuri': 'कृष्णराज', 'buddharaja': 'बुद्धराज',
     'mahendravarman-i': 'महेंद्रवर्मन प्रथम', 'narasimhavarman-i': 'नरसिंहवर्मन प्रथम', 'narasimhavarman-ii': 'नरसिंहवर्मन द्वितीय', 'pulakeshin-ii': 'पुलकेशिन द्वितीय',
