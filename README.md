@@ -70,10 +70,11 @@ Every monument pin opens that monument's 3D model on the
   their works, travellers, trade routes, tours, monuments, eras and
   years (`1605`, `250 BCE`); press `/` to start typing.
 - **In Hindi** (हिन्दी, the button in the header, or `?lang=hi`): the interface, the thirteen eras with
-  their maps' notes, and the names of the monuments, dynasties, rulers and styles. Rulers' notes, styles,
-  art, battles, tours and the sources are still in English, and their cards say so. Search finds names in
-  either script, and years such as `250 ई.पू.`. The Hindi is all in `js/i18n/hi.js`, for a Hindi reader to
-  review.
+  their maps' notes, the names of the monuments, dynasties, rulers and styles, and every description:
+  rulers' and dynasties' notes, styles and the glossary, battles, schools of art and their works, travellers,
+  trade routes, tours, monuments' places and dates, and the sources (whose citations stay as published).
+  Search finds names in either script, and years such as `250 ई.पू.`. The Hindi is in `js/i18n/hi.js` (the
+  interface, eras and names) and `js/i18n/hi-text.js` (the descriptions), for a Hindi reader to review.
 - **A sources page** (`#sources`) listing every map, inscription and history the atlas rests on, what
   each is used for and under what terms, with links to where it shows; each map's note links to it.
 - **Direct links** to everything: a year (`#1605`), a ruler (`#ruler/akbar`), a dynasty
@@ -94,7 +95,7 @@ A static site with no build step: `index.html`, `css/` and ES modules in `js/`.
 | `js/atlas/dynasties.js`, `styles.js`, `battles.js`, `art.js` | Rulers and dynasties, architecture styles and the glossary, battles, schools of sculpture and painting |
 | `js/atlas/routes.js`, `tours.js` | Travellers and trade routes; the guided tours |
 | `js/atlas/sources.js`, `search.js` | The sources page, and the search index |
-| `js/i18n.js`, `js/i18n/hi.js` | The choice of English or Hindi, and the Hindi |
+| `js/i18n.js`, `js/i18n/hi.js`, `js/i18n/hi-text.js` | The choice of English or Hindi; the Hindi interface, eras and names; and the Hindi descriptions |
 | `img/icons.svg`, `js/icons.js` | The section icons (rulers, dynasties, styles, glossary, art, tours, battles, capitals, travellers, trade, monuments, sources…), one SVG sprite drawn in `currentColor`, and the helper that places them |
 | `js/timeline-map.js` | Generated: land, rivers, India's boundary today, and which file holds each older border |
 | `data/borders/*.json` | Generated: the borders drawn for the eras before 1939, one file per date, fetched when needed |

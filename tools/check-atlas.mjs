@@ -12,6 +12,7 @@ import { TOURS } from '../js/atlas/tours.js';
 import { SOURCES } from '../js/atlas/sources.js';
 import { MONUMENTS } from '../js/monuments.js';
 import { UI, NAMES, MAP_WORDS, ERAS as ERAS_HI } from '../js/i18n/hi.js';
+import { TEXT } from '../js/i18n/hi-text.js';
 
 const problems = [];
 const bad = (msg) => problems.push(msg);
@@ -172,6 +173,46 @@ for (const e of ERAS) {
   h.maps.forEach((m, i) => { if (!m.title || !m.certainty) bad(`hindi: era ${e.id} map ${i + 1} lacks its title or note`); });
   for (const m of maps) for (const w of [...(m.key || []).map(([, k]) => k), ...(m.fills || []).map(([, , n]) => n).filter(Boolean)]) if (!MAP_WORDS[w]) bad(`hindi: no map word for “${w}”`);
 }
+// Hindi descriptions (js/i18n/hi-text.js): every English description has its Hindi, field for field,
+// and the Hindi names nothing that is not there.
+const FIELDS = {
+  dynasty: ['summary'], ruler: ['note'], lane: ['note'], style: ['region', 'summary'], term: ['name', 'def'],
+  battle: ['name', 'sides', 'result'], art: ['name', 'region', 'summary', 'look'], traveller: ['name', 'from', 'account', 'summary'],
+  route: ['name', 'summary', 'goods'], tour: ['name', 'summary'], monument: ['place', 'built'],
+};
+const LISTS = { art: ['works', ['name', 'date', 'where']], tour: ['steps', ['title', 'text']] };
+function hindiText(kind, items) {
+  const h = TEXT[kind] || {}, ids = new Set(items.map((x) => x.id));
+  for (const id of Object.keys(h)) if (!ids.has(id)) bad(`hindi text: no ${kind} ${id}`);
+  for (const x of items) {
+    const t = h[x.id] || {};
+    for (const f of FIELDS[kind]) if (x[f] && !t[f]) bad(`hindi text: ${kind} ${x.id} has no ${f}`);
+    if (LISTS[kind]) {
+      const [list, fs] = LISTS[kind], hs = t[list] || [];
+      if (hs.length !== x[list].length) bad(`hindi text: ${kind} ${x.id} has ${hs.length} ${list}, not ${x[list].length}`);
+      x[list].forEach((y, i) => { for (const f of fs) if (y[f] && !(hs[i] || {})[f]) bad(`hindi text: ${kind} ${x.id} ${list} ${i + 1} has no ${f}`); });
+    }
+  }
+}
+hindiText('dynasty', DYNASTIES);
+hindiText('ruler', DYNASTIES.flatMap((d) => d.rulers));
+hindiText('lane', LANES);
+hindiText('style', STYLES);
+hindiText('term', TERMS);
+hindiText('battle', BATTLES);
+hindiText('art', ART);
+hindiText('traveller', TRAVELLERS);
+hindiText('route', ROUTES);
+hindiText('tour', TOURS);
+hindiText('monument', MONUMENTS);
+if ((TEXT.sourceGroup || []).length !== SOURCES.length) bad(`hindi text: ${(TEXT.sourceGroup || []).length} source groups, not ${SOURCES.length}`);
+SOURCES.forEach((g, i) => {
+  const t = (TEXT.sourceGroup || [])[i] || {};
+  if (!t.group) bad(`hindi text: source group ${i + 1} has no name`);
+  if (g.note && !t.note) bad(`hindi text: source group ${i + 1} has no note`);
+  for (const it of g.items) if (it.use && !(TEXT.source[it.id] || {}).use) bad(`hindi text: source ${it.id} has no use`);
+});
+
 const words = new Set(ART_KINDS.map((k) => k.name));
 const unescape = (s) => s.replace(/\\'/g, "'").replace(/&amp;/g, '&');
 for (const f of ['../js/timeline.js', '../js/atlas/search.js', '../js/i18n.js']) {

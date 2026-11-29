@@ -1,7 +1,9 @@
 // The atlas in English or in Hindi (हिन्दी). Hindi covers the interface, the thirteen eras and the
-// names of the monuments, dynasties, rulers and styles (js/i18n/hi.js); the rest is still in English.
+// names of the monuments, dynasties, rulers and styles (js/i18n/hi.js), and every description
+// (js/i18n/hi-text.js); only citations and licence terms stay in English.
 // ?lang=hi or ?lang=en in the address chooses, and the choice is remembered in the browser.
 import { UI, NAMES, MAP_WORDS, ERAS as ERAS_HI } from './i18n/hi.js';
+import { TEXT } from './i18n/hi-text.js';
 
 function chosen() {
   try {
@@ -21,8 +23,33 @@ export const yearText = (y) => (y < 0 ? `${-y} ${T('BCE')}` : y < 1000 ? `${y} $
 
 // In Hindi, the names of monuments, dynasties, rulers, styles and lanes, and the eras' text, take the
 // place of the English, which is kept as `en` so that search still finds the English names.
-export function localise({ monuments, dynasties, rulers, styles, families, lanes, artKinds, eras, mapsOf }) {
+export function localise({ monuments, dynasties, rulers, styles, families, lanes, artKinds, eras, mapsOf, terms = [], battles = [], art = [], travellers = [], routes = [], tours = [], sources = [] }) {
   if (!HI) return;
+  // The descriptions: each field that TEXT gives replaces the English. A name or a place replaced here
+  // keeps its English as `en` or `enPlace`, so that search still finds it.
+  const put = (x, t) => {
+    if (!t) return;
+    for (const [f, v] of Object.entries(t)) {
+      if (Array.isArray(v)) { (x[f] || []).forEach((y, i) => put(y, v[i])); continue; }
+      if (f === 'name' && x.en === undefined) x.en = x.name;
+      if (f === 'place') x.enPlace = x.place;
+      x[f] = v;
+    }
+  };
+  const text = (items, kind) => { for (const x of items) put(x, TEXT[kind][x.id]); };
+  text(dynasties, 'dynasty');
+  text(dynasties.flatMap((d) => d.rulers), 'ruler');
+  text(rulers, 'ruler');
+  text(lanes, 'lane');
+  text(styles, 'style');
+  text(terms, 'term');
+  text(battles, 'battle');
+  text(art, 'art');
+  text(travellers, 'traveller');
+  text(routes, 'route');
+  text(tours, 'tour');
+  text(monuments, 'monument');
+  sources.forEach((g, i) => { put(g, TEXT.sourceGroup[i]); for (const it of g.items) put(it, TEXT.source[it.id]); });
   const rename = (items, names) => { for (const x of items) if (names[x.id]) { x.en = x.name; x.name = names[x.id]; } };
   rename(monuments, NAMES.monument);
   rename(dynasties, NAMES.dynasty);

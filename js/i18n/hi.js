@@ -1,6 +1,6 @@
 // The atlas in Hindi (हिन्दी): its interface, its thirteen eras and the names of its monuments,
-// dynasties, rulers and styles. The rest (rulers' notes, styles' summaries, art, battles, tours and the
-// sources) is still in English, and the cards that show it say so. js/i18n.js puts this in place when
+// dynasties, rulers and styles. The descriptions (rulers' notes, styles' summaries, art, battles, tours,
+// monuments' places and the sources) are in js/i18n/hi-text.js. js/i18n.js puts this in place when
 // the reader picks Hindi; `node tools/check-atlas.mjs` checks that it covers everything the page asks for.
 //
 // The interface's words (UI) are keyed by the English they replace, with {name} for what is filled in.
@@ -151,7 +151,6 @@ export const UI = {
 
   // the other cards
   '← Back to {era}, {year}': '← वापस: {era}, {year}',
-  'This description is in English for now.': 'यह विवरण अभी अंग्रेज़ी में ही है।',
   'Ruler': 'शासक',
   'Reigned {span}': 'शासनकाल {span}',
   'Built in this reign': 'इस शासनकाल में निर्मित',

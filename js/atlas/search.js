@@ -35,18 +35,18 @@ export function buildIndex({ monuments, eras, formatYear, spanText }) {
   }
   for (const s of STYLES) add('styles', T('Style'), s.name, `${spanText(s.start, s.end)} · ${s.region}`, `#style/${s.id}`, `${FAMILIES.find((f) => f.id === s.family).name} ${s.en || ''}`);
   for (const f of FAMILIES) add('styles', T('Styles'), f.name, STYLES.filter((s) => s.family === f.id).map((s) => s.name).join(', '), '#styles');
-  for (const t of TERMS) add('book', T('Glossary'), t.name, t.def, `#term/${t.id}`);
-  for (const b of BATTLES) add('battle', T('Battle'), b.name, `${b.c ? T('c. ') : ''}${formatYear(b.year)} · ${b.sides}`, `#battle/${b.id}`);
+  for (const t of TERMS) add('book', T('Glossary'), t.name, t.def, `#term/${t.id}`, t.en || '');
+  for (const b of BATTLES) add('battle', T('Battle'), b.name, `${b.c ? T('c. ') : ''}${formatYear(b.year)} · ${b.sides}`, `#battle/${b.id}`, b.en || '');
   for (const a of ART) {
-    add('art', T('Art'), a.name, `${a.kind === 'sculpture' ? T('Sculpture') : T('Painting')}, ${spanText(a.start, a.end, a.c)} · ${a.region}`, `#art/${a.id}`, `${a.kind} ${a.centres.map(([n]) => n).join(' ')}`);
-    for (const w of a.works) add('art', T('Artwork'), w.name, `${a.name} · ${w.date} · ${w.where}`, `#art/${a.id}`);
+    add('art', T('Art'), a.name, `${a.kind === 'sculpture' ? T('Sculpture') : T('Painting')}, ${spanText(a.start, a.end, a.c)} · ${a.region}`, `#art/${a.id}`, `${a.kind} ${a.en || ''} ${a.centres.map(([n]) => n).join(' ')}`);
+    for (const w of a.works) add('art', T('Artwork'), w.name, `${a.name} · ${w.date} · ${w.where}`, `#art/${a.id}`, w.en || '');
   }
   add('art', T('Art'), T('Sculpture and painting'), T('{n} schools of Indian art', { n: ART.length }), '#art', 'art painting sculpture bronze');
-  for (const t of TRAVELLERS) add('traveller', T('Traveller'), t.name, `${t.from}, ${T('in India {span}', { span: spanText(t.start, t.end, t.c) })}`, `#traveller/${t.id}`, `${t.account} ${t.stops.map(([n]) => n).join(' ')}`);
-  for (const r of ROUTES) add('trade', T('Trade route'), r.name, `${r.kind === 'sea' ? T('By sea') : T('By land')}, ${spanText(r.start, r.end, r.c)}`, `#route/${r.id}`, `trade ${r.goods} ${r.paths.flat().map(([n]) => n).join(' ')}`);
-  for (const t of TOURS) add('tours', T('Tour'), t.name, t.summary, `#tour/${t.id}/1`, 'tour');
+  for (const t of TRAVELLERS) add('traveller', T('Traveller'), t.name, `${t.from}, ${T('in India {span}', { span: spanText(t.start, t.end, t.c) })}`, `#traveller/${t.id}`, `${t.en || ''} ${t.account} ${t.stops.map(([n]) => n).join(' ')}`);
+  for (const r of ROUTES) add('trade', T('Trade route'), r.name, `${r.kind === 'sea' ? T('By sea') : T('By land')}, ${spanText(r.start, r.end, r.c)}`, `#route/${r.id}`, `trade ${r.en || ''} ${r.goods} ${r.paths.flat().map(([n]) => n).join(' ')}`);
+  for (const t of TOURS) add('tours', T('Tour'), t.name, t.summary, `#tour/${t.id}/1`, `tour ${t.en || ''}`);
   add('tours', T('Tours'), T('Tours and journeys'), T('Guided tours, travellers and trade routes'), '#tours', 'tour travellers trade routes');
-  for (const m of monuments) add('monument', T('Monument'), m.name, `${m.place} · ${m.built}`, `#monument/${m.id}`, `${m.place} ${m.en || ''}`);
+  for (const m of monuments) add('monument', T('Monument'), m.name, `${m.place} · ${m.built}`, `#monument/${m.id}`, `${m.place} ${m.enPlace || ''} ${m.en || ''}`);
   for (const e of eras) add('era', T('Era'), e.name, e.span, `#${Math.min(e.end, e.start + Math.round((e.end - e.start) * 0.6))}`, `${e.short} ${e.en || ''}`);
   return items;
 }
