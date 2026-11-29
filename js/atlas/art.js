@@ -28,6 +28,8 @@ export const ART = [
       { name: '“Priest-King”, steatite bust', date: 'c. 2200 BCE', where: 'National Museum of Pakistan, Karachi' },
       { name: 'Pashupati seal', date: 'c. 2200 BCE', where: 'National Museum, New Delhi' },
     ],
+    monuments: ['dholavira', 'lothal'],
+    styles: ['harappan'],
   },
   {
     id: 'mauryan', kind: 'sculpture', name: 'Mauryan', start: -322, end: -185,
@@ -41,6 +43,8 @@ export const ART = [
       { name: 'Didarganj Yakshi, a chauri-bearer (its date is argued: Mauryan or a century or two later)', date: 'c. 3rd–1st century BCE', where: 'Bihar Museum, Patna' },
     ],
     dynasties: ['maurya'],
+    monuments: ['barabar-caves', 'ashokan-pillar-vaishali'],
+    styles: ['stupa-cave'],
   },
   {
     id: 'early-buddhist', kind: 'sculpture', name: 'Bharhut and Sanchi', start: -200, end: 50, c: true,
@@ -122,8 +126,8 @@ export const ART = [
       { name: 'Ravana shaking Mount Kailasa, Kailasa temple', date: '8th century', where: 'In place at Ellora' },
     ],
     dynasties: ['badami-chalukya', 'rashtrakuta'],
-    monuments: ['kailasa-temple'],
-    styles: ['rashtrakuta'],
+    monuments: ['elephanta-caves', 'kailasa-temple'],
+    styles: ['stupa-cave', 'badami-chalukya', 'rashtrakuta'],
   },
   {
     id: 'pallava-sculpture', kind: 'sculpture', name: 'Pallava', start: 600, end: 900,
@@ -137,7 +141,7 @@ export const ART = [
       { name: 'Somaskanda panels, Kailasanatha temple', date: 'early 8th century', where: 'In place at Kanchipuram' },
     ],
     dynasties: ['pallava'],
-    monuments: ['shore-temple'],
+    monuments: ['pancha-rathas', 'kailasanathar-temple', 'shore-temple'],
     styles: ['pallava'],
   },
   {
@@ -152,7 +156,8 @@ export const ART = [
       { name: 'Palm-leaf manuscripts of the Perfection of Wisdom (Prajnaparamita)', date: '11th–12th century', where: 'Asiatic Society, Kolkata; and many collections abroad' },
     ],
     dynasties: ['pala'],
-    monuments: ['nalanda-mahavihara', 'mahabodhi-temple'],
+    monuments: ['nalanda-mahavihara', 'mahabodhi-temple', 'vikramshila-mahavihara'],
+    styles: ['pala'],
   },
   {
     id: 'khajuraho-sculpture', kind: 'sculpture', name: 'Khajuraho', start: 950, end: 1100,
@@ -180,7 +185,7 @@ export const ART = [
       { name: 'Wall paintings in the passage around the sanctum, Brihadeeswara', date: 'c. 1010', where: 'In place at Thanjavur' },
     ],
     dynasties: ['chola'],
-    monuments: ['brihadeeswara-temple'],
+    monuments: ['brihadeeswara-temple', 'gangaikonda-cholapuram', 'airavatesvara-temple'],
     styles: ['chola'],
   },
   {
@@ -194,7 +199,7 @@ export const ART = [
       { name: 'Wheels, horses and musicians of the Sun temple', date: 'c. 1250', where: 'In place at Konark; some in the National Museum, New Delhi' },
     ],
     dynasties: ['eastern-ganga'],
-    monuments: ['konark-sun-temple'],
+    monuments: ['mukteswara-temple', 'lingaraja-temple', 'konark-sun-temple'],
     styles: ['kalinga'],
   },
   {
@@ -208,7 +213,7 @@ export const ART = [
       { name: 'Friezes of the Hoysaleswara temple', date: '12th century', where: 'In place at Halebidu' },
     ],
     dynasties: ['hoysala'],
-    monuments: ['chennakesava-temple'],
+    monuments: ['hoysaleswara-temple', 'chennakesava-temple'],
     styles: ['hoysala'],
   },
 
@@ -252,8 +257,8 @@ export const ART = [
       { name: 'Ramayana murals, Mattancherry Palace', date: '16th–17th century', where: 'In place at Kochi' },
     ],
     dynasties: ['vijayanagara', 'madurai-nayak'],
-    monuments: ['vittala-temple-hampi'],
-    styles: ['temple-towns'],
+    monuments: ['vittala-temple-hampi', 'lepakshi-temple', 'mattancherry-palace', 'vadakkunnathan-temple'],
+    styles: ['temple-towns', 'kerala'],
   },
   {
     id: 'mughal-painting', kind: 'painting', name: 'Mughal', start: 1560, end: 1800,

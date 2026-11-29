@@ -56,7 +56,7 @@ export const ERAS = [
     powers: 'A society of cities with no known kings: Harappa, Mohenjo-daro, Dholavira, Rakhigarhi and Lothal.',
     change: 'Planned cities rise along the Indus and the Ghaggar-Hakra, with grid streets, covered drains, standard weights and a script nobody has yet read.',
     dates: ['Cities at their height c. 2600–1900 BCE', 'Cities abandoned by c. 1300 BCE'],
-    lead: null, leadNote: 'No 3D model yet. Planned: the Great Bath of Mohenjo-daro.',
+    lead: 'dholavira',
     map: {
       title: 'The Harappan world, c. 2600–1900 BCE', certainty: 'The spread of excavated mature Harappan sites, from Sutkagen Dor on the Makran coast to Manda, Alamgirpur and Bhagatrav; the trading post of Shortugai and late Harappan Daimabad, often given as the southern limit, are left out. A culture area: no borders or kingdoms are known.',
       fills: [['harappan-2500bce', 'a', 'Mature Harappan sites']],
