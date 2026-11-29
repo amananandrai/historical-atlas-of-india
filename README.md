@@ -53,30 +53,13 @@ and years (`1605`, `250 BCE`) in either script; press `/` to start. Everything h
 address, such as `#1605`, `#ruler/akbar`, `#dynasty/chola`, `#monument/taj-mahal` or
 `#compare/1605/1805`.
 
-## How it is built
-
-A static site with no build step: `index.html`, `css/` and ES modules in `js/`.
-
-| Where | What |
-| --- | --- |
-| `js/timeline.js` | The page: the map, the slider, the cards and the section pages |
-| `js/timeline-data.js` | The eras: their text, dates and what each map draws |
-| `js/atlas/` | Dynasties and rulers, styles, battles, art, coins, paintings, travellers, trade routes, tours, sources and search |
-| `js/i18n.js`, `js/i18n/` | The choice of language, and the Hindi, fetched only when it is chosen |
-| `js/monuments.js`, `js/timeline-map.js`, `js/atlas/ruler-lists.js`, `data/` | Generated: the monuments, the land and rivers, the rulers from the list of kings, and the borders of each date |
-| `img/` | The section icons, and the atlas's copies of the monuments' screenshots and the paintings |
-| `tools/` | The scripts that make the generated files, and the checker ([tools/README.md](tools/README.md)) |
-
-`node tools/check-atlas.mjs` checks the data before it is published: dates, places and links, that
-every picture is openly licensed and credited, and that the Hindi covers everything the page shows.
-
 ## Sources
 
 The atlas's **Sources** page (`#sources`) lists every source with what it is used for. In short:
 
 - **Borders:** C. Collin Davies, *An Historical Atlas of the Indian Peninsula* (1949), followed by
-  eye, and C. Joppen, *Historical Atlas of India* (1914, public domain), traced. Each shape names its
-  sources in `tools/build-timeline-map.py`, and each era's card says how certain its map is.
+  eye, and C. Joppen, *Historical Atlas of India* (1914, public domain), traced. Each era's card
+  says how certain its map is.
 - **Provinces and states from 1939 on:** the [DataMeet](https://github.com/datameet/maps) 2011
   census districts ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 - **Land, rivers and international borders:** [Natural Earth](https://www.naturalearthdata.com)
@@ -84,7 +67,7 @@ The atlas's **Sources** page (`#sources`) lists every source with what it is use
 - **History:** the standard general histories, among them R. C. Majumdar's *History and Culture of
   the Indian People*, Romila Thapar's *Early India* and Satish Chandra's *Medieval India*, and the
   inscriptions and texts each era rests on. Most rulers' reigns and titles come from the BharatRajya
-  list of kings (`tools/import-rulers.py`).
+  list of kings.
 - **Pictures:** the open-access collections of the Cleveland Museum of Art (CC0), the Metropolitan
   Museum of Art (public domain) and the Smithsonian (CC0), and the 3D models of the monuments site.
 
