@@ -273,8 +273,8 @@ export const UI = {
   // coins
   'Coins': 'सिक्के', 'Coin': 'सिक्का', 'Coins of this reign': 'इस शासनकाल के सिक्के', 'All coins →': 'सभी सिक्के →',
   'Coins of the dynasties': 'राजवंशों के सिक्के',
-  '{n} coins of {d} dynasties, from Mauryan punch-marked silver to Jahangir’s zodiac coins. Every picture is from the open-access collection of the Cleveland Museum of Art or the Metropolitan Museum of Art, and links to the museum’s record.':
-    '{d} राजवंशों के {n} सिक्के, मौर्य काल के चाँदी के आहत सिक्कों से जहाँगीर के राशि-सिक्कों तक। हर चित्र क्लीवलैंड म्यूज़ियम ऑफ़ आर्ट या मेट्रोपॉलिटन म्यूज़ियम ऑफ़ आर्ट के खुले संग्रह से है, और संग्रहालय के अभिलेख से जुड़ा है।',
+  '{n} coins of {d} dynasties, from Mauryan punch-marked silver to a wartime pice of George VI. The pictures are from the open-access collections of the Cleveland Museum of Art and the Metropolitan Museum of Art, and from Wikimedia Commons; each is credited and links to its record.':
+    '{d} राजवंशों के {n} सिक्के, मौर्य काल के चाँदी के आहत सिक्कों से जॉर्ज षष्ठ के युद्धकालीन पैसे तक। चित्र क्लीवलैंड म्यूज़ियम ऑफ़ आर्ट और मेट्रोपॉलिटन म्यूज़ियम ऑफ़ आर्ट के खुले संग्रहों से, और विकिमीडिया कॉमन्स से हैं; हर चित्र का श्रेय दिया गया है और वह अपने अभिलेख से जुड़ा है।',
 
   // rulers from the list of kings, and their titles
   'Reign and title from the BharatRajya list of kings.': 'शासनकाल और उपाधि भारतराज्य की राजाओं की सूची से।',

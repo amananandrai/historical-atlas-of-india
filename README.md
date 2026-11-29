@@ -18,7 +18,7 @@ map opens its 3D model on the [monuments site](https://monuments-of-india-nu.ver
 | Architecture | 40 styles in 10 families, and a glossary of 50 building parts |
 | Battles | 56, from the Hydaspes to the Bangladesh war |
 | Art | 26 schools of sculpture and painting, with 85 of their works |
-| Pictures | works of art for 20 schools, 15 coins, 9 paintings of rulers and 12 old views of monuments, all openly licensed |
+| Pictures | works of art for 20 schools, 30 coins, 9 paintings of rulers and 12 old views of monuments, all openly licensed |
 | Stories | 8 guided tours, 11 travellers' journeys and 8 trade routes |
 | Sources | 34, each listed with what it is used for |
 
@@ -41,8 +41,8 @@ and opening a style shows only its monuments on the map.
 
 **Art, coins and paintings.** Each school of art has its centres, what to look for and some of its
 best-known works, with where they are now. The pictures come from the Cleveland Museum of Art,
-the Metropolitan Museum of Art and the Smithsonian, each credited and linked to the museum's
-record.
+the Metropolitan Museum of Art and the Smithsonian, and some coins from Wikimedia Commons, each
+credited and linked to its record.
 
 **Hindi** (हिन्दी, the button in the header, or `?lang=hi`). The whole atlas is in Hindi, from the
 interface and the eras to every name and description. Citations, licence terms and the place
