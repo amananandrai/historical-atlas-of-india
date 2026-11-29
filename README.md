@@ -121,11 +121,6 @@ checks the dynasties, styles, battles, schools of art, travellers, trade routes,
 Vercel serves the repository as it is: framework preset "Other", no build command, output
 directory `.` (the root). Every push to `main` deploys.
 
-## Roadmap
-
-[ROADMAP.md](ROADMAP.md): rulers and dynasties, architecture and art styles, more border snapshots,
-events and guided tours.
-
 ## Licence
 
 Code: [MIT](LICENSE). Derived map data keeps its sources' terms: DataMeet's CC BY 4.0 asks for the
