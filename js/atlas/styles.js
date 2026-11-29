@@ -1,7 +1,7 @@
 // Architecture styles of the atlas: families, the styles in them, and a glossary of the parts that tell
 // them apart. Each style lists its monuments (ids in js/monuments.js); every monument belongs to one
 // style, which `node tools/check-atlas.mjs` checks. Glossary pictures are the monuments site's renders
-// of its shared 3D parts (img/<name>.jpg there). Years below zero are BCE.
+// of its shared 3D parts (copied to img/parts/). Years below zero are BCE.
 
 export const FAMILIES = [
   { id: 'indus', name: 'The Indus cities' },
@@ -315,17 +315,19 @@ export const STYLES = [
   },
 ];
 
-// The parts of a building that tell the styles apart. `img` is a picture on the monuments site.
+// The parts of a building that tell the styles apart. `img` is a picture of one of the monuments site's
+// 3D parts (img/parts/<img>.jpg), `view` a screenshot of a monument that shows the part
+// (img/monuments/<view>.webp); tools/sync-monument-images.py copies both from the monuments site.
 export const TERMS = [
-  { id: 'citadel', name: 'Citadel', def: 'The raised, walled quarter of a Harappan city, built up on a platform of brick or stone above the lower town.' },
+  { id: 'citadel', name: 'Citadel', def: 'The raised, walled quarter of a Harappan city, built up on a platform of brick or stone above the lower town.', view: 'dholavira' },
   { id: 'covered-drain', name: 'Covered drain', def: 'A brick-lined channel under a Harappan street, roofed with bricks or slabs and fed by drains from the houses, carrying waste water out of the town.' },
   { id: 'stupa', name: 'Stupa', def: 'A solid dome over relics of the Buddha or a saint, walked around in worship.', img: 'dharma-wheel' },
-  { id: 'torana', name: 'Torana', def: 'A carved gateway of two posts and three crossbars, as at Sanchi.' },
-  { id: 'chaitya', name: 'Chaitya', def: 'A Buddhist prayer hall with a stupa at the far end, often cut into rock, under a vaulted roof.' },
-  { id: 'chorten', name: 'Chorten', def: 'The Tibetan stupa: a whitewashed shrine of stepped base, rounded body and tall spire, often set in rows at the gate of a monastery.' },
-  { id: 'gompa', name: 'Gompa', def: 'A Tibetan Buddhist monastery: an assembly hall and chapels, with the monks’ quarters climbing the hillside around them.' },
-  { id: 'monolith', name: 'Monolith', def: 'A figure or a building carved out of a single mass of stone, like the Gommateshwara or the Pancha Rathas of Mamallapuram.' },
-  { id: 'kayotsarga', name: 'Kayotsarga', def: 'The Jain posture of standing meditation, arms hanging straight at the sides, held so long, the story goes, that creepers climb the legs.' },
+  { id: 'torana', name: 'Torana', def: 'A carved gateway of two posts and three crossbars, as at Sanchi.', img: 'torana' },
+  { id: 'chaitya', name: 'Chaitya', def: 'A Buddhist prayer hall with a stupa at the far end, often cut into rock, under a vaulted roof.', view: 'karla-caves' },
+  { id: 'chorten', name: 'Chorten', def: 'The Tibetan stupa: a whitewashed shrine of stepped base, rounded body and tall spire, often set in rows at the gate of a monastery.', img: 'chorten' },
+  { id: 'gompa', name: 'Gompa', def: 'A Tibetan Buddhist monastery: an assembly hall and chapels, with the monks’ quarters climbing the hillside around them.', view: 'thiksey-monastery' },
+  { id: 'monolith', name: 'Monolith', def: 'A figure or a building carved out of a single mass of stone, like the Gommateshwara or the Pancha Rathas of Mamallapuram.', view: 'pancha-rathas' },
+  { id: 'kayotsarga', name: 'Kayotsarga', def: 'The Jain posture of standing meditation, arms hanging straight at the sides, held so long, the story goes, that creepers climb the legs.', img: 'statue-bahubali' },
   { id: 'garbhagriha', name: 'Garbhagriha', def: 'The womb-chamber: the small, dark sanctum that holds the image of the deity.', img: 'temple-doorway' },
   { id: 'shikhara', name: 'Shikhara', def: 'The curved tower over the sanctum of a northern (Nagara) temple.', img: 'shikhara' },
   { id: 'amalaka', name: 'Amalaka', def: 'The ribbed stone disc that caps a shikhara, named after the amla fruit.', img: 'nagara-temple' },
@@ -333,14 +335,14 @@ export const TERMS = [
   { id: 'gopuram', name: 'Gopuram', def: 'The towering gateway in the walls of a southern temple, often taller than the vimana.', img: 'gopuram' },
   { id: 'mandapa', name: 'Mandapa', def: 'A pillared hall in front of the sanctum, for worshippers, music and dance.', img: 'mandap' },
   { id: 'yali', name: 'Yali', def: 'A leaping mythical beast, part lion, carved on the pillars of southern temples.', img: 'yali-pillar' },
-  { id: 'sreekovil', name: 'Sreekovil', def: 'The sanctum of a Kerala temple, often round or apsidal, standing alone in its courtyard under a conical roof of copper or tile.' },
-  { id: 'trefoil-arch', name: 'Trefoil arch', def: 'An arch of three lobes set in a tall pointed gable: the mark of the stone temples of Kashmir.' },
-  { id: 'peristyle', name: 'Peristyle', def: 'A courtyard ringed by a colonnade, as the Martand temple is ringed by its 84 fluted columns.' },
-  { id: 'tiered-roof', name: 'Tiered roof', def: 'Roofs of wooden shingles stacked in diminishing tiers and crowned by a metal finial, on the temples of the western Himalaya.' },
-  { id: 'nilachal-dome', name: 'Nilachal dome', def: 'The beehive-shaped dome of Assam’s temples, raised over the sanctum as at Kamakhya on Nilachal hill.' },
-  { id: 'chala', name: 'Chala', def: 'A curved roof that copies the bent bamboo and thatch of the Bengal hut: with two slopes (do-chala), four (char-chala), or two huts joined (jor-bangla).' },
-  { id: 'ratna', name: 'Ratna', def: 'A tower crowning a Bengal temple: five on a pancharatna, nine on a navaratna such as Dakshineswar.' },
-  { id: 'vav', name: 'Vav (stepwell)', def: 'A well reached by long flights of steps and pavilions, storing water through the dry months.' },
+  { id: 'sreekovil', name: 'Sreekovil', def: 'The sanctum of a Kerala temple, often round or apsidal, standing alone in its courtyard under a conical roof of copper or tile.', view: 'vadakkunnathan-temple' },
+  { id: 'trefoil-arch', name: 'Trefoil arch', def: 'An arch of three lobes set in a tall pointed gable: the mark of the stone temples of Kashmir.', view: 'martand-sun-temple' },
+  { id: 'peristyle', name: 'Peristyle', def: 'A courtyard ringed by a colonnade, as the Martand temple is ringed by its 84 fluted columns.', view: 'martand-sun-temple' },
+  { id: 'tiered-roof', name: 'Tiered roof', def: 'Roofs of wooden shingles stacked in diminishing tiers and crowned by a metal finial, on the temples of the western Himalaya.', view: 'hidimba-devi-temple' },
+  { id: 'nilachal-dome', name: 'Nilachal dome', def: 'The beehive-shaped dome of Assam’s temples, raised over the sanctum as at Kamakhya on Nilachal hill.', view: 'kamakhya-temple' },
+  { id: 'chala', name: 'Chala', def: 'A curved roof that copies the bent bamboo and thatch of the Bengal hut: with two slopes (do-chala), four (char-chala), or two huts joined (jor-bangla).', view: 'bishnupur-temples' },
+  { id: 'ratna', name: 'Ratna', def: 'A tower crowning a Bengal temple: five on a pancharatna, nine on a navaratna such as Dakshineswar.', view: 'dakshineswar-kali-temple' },
+  { id: 'vav', name: 'Vav (stepwell)', def: 'A well reached by long flights of steps and pavilions, storing water through the dry months.', view: 'rani-ki-vav' },
   { id: 'arch', name: 'True arch', def: 'An arch of wedge-shaped stones held by a keystone, brought by the sultans in place of the corbelled arch.', img: 'arch' },
   { id: 'minaret', name: 'Minaret', def: 'A slender tower beside a mosque or tomb, from which the call to prayer was given.', img: 'minaret' },
   { id: 'iwan', name: 'Iwan (pishtaq)', def: 'A tall vaulted portal set in a rectangular frame, the grand entrance of Persian and Mughal buildings.', img: 'iwan' },
@@ -351,21 +353,21 @@ export const TERMS = [
   { id: 'chhajja', name: 'Chhajja', def: 'A deep sloping eave on brackets that shades walls and windows from sun and rain.', img: 'chhajja' },
   { id: 'jali', name: 'Jali', def: 'A stone screen pierced in geometric or floral patterns, letting in air and light.', img: 'window-jali' },
   { id: 'guldasta', name: 'Guldasta', def: 'A small decorative pinnacle shaped like a bouquet, at the corners of Awadhi and Deccani buildings.', img: 'guldasta' },
-  { id: 'charbagh', name: 'Charbagh', def: 'A garden divided into four by water channels, the setting of Mughal tombs.' },
-  { id: 'pietra-dura', name: 'Pietra dura', def: 'Inlay of cut coloured stone set into marble, as on Itmad-ud-Daulah’s tomb and the Taj Mahal.' },
+  { id: 'charbagh', name: 'Charbagh', def: 'A garden divided into four by water channels, the setting of Mughal tombs.', view: 'humayuns-tomb' },
+  { id: 'pietra-dura', name: 'Pietra dura', def: 'Inlay of cut coloured stone set into marble, as on Itmad-ud-Daulah’s tomb and the Taj Mahal.', img: 'inlay-border' },
   { id: 'merlons', name: 'Merlons', def: 'The solid teeth of a battlement, between which defenders shot.', img: 'merlons' },
-  { id: 'bastion', name: 'Bastion', def: 'A part of a fort wall that juts out, angled so that its guns can sweep the face of the wall beside it.' },
+  { id: 'bastion', name: 'Bastion', def: 'A part of a fort wall that juts out, angled so that its guns can sweep the face of the wall beside it.', img: 'rampart' },
   { id: 'gate-spikes', name: 'Gate spikes', def: 'Iron spikes set in the leaves of a fort gate against the charge of war elephants.' },
-  { id: 'laterite', name: 'Laterite', def: 'A red, iron-rich stone of the Konkan and Kerala coasts, soft to cut and hard once dry: the stone of Goa’s churches and the coast’s forts and walls.' },
-  { id: 'wada', name: 'Wada', def: 'A mansion of the Maratha nobility built round courtyards, with carved teak pillars and brackets, behind high walls.' },
-  { id: 'nalukettu', name: 'Nalukettu', def: 'A Kerala house or palace built round an open courtyard, its four wings under steep tiled roofs, as at Mattancherry.' },
-  { id: 'boat-roof', name: 'Boat roof', def: 'A roof curved like an upturned boat, as on the Rang Ghar of the Ahom kings.' },
-  { id: 'living-root-bridge', name: 'Living root bridge', def: 'A bridge grown from the aerial roots of rubber fig trees, guided across a stream until they take root on the far bank; it grows stronger with age.' },
+  { id: 'laterite', name: 'Laterite', def: 'A red, iron-rich stone of the Konkan and Kerala coasts, soft to cut and hard once dry: the stone of Goa’s churches and the coast’s forts and walls.', view: 'basilica-of-bom-jesus' },
+  { id: 'wada', name: 'Wada', def: 'A mansion of the Maratha nobility built round courtyards, with carved teak pillars and brackets, behind high walls.', view: 'shaniwar-wada' },
+  { id: 'nalukettu', name: 'Nalukettu', def: 'A Kerala house or palace built round an open courtyard, its four wings under steep tiled roofs, as at Mattancherry.', view: 'mattancherry-palace' },
+  { id: 'boat-roof', name: 'Boat roof', def: 'A roof curved like an upturned boat, as on the Rang Ghar of the Ahom kings.', view: 'rang-ghar' },
+  { id: 'living-root-bridge', name: 'Living root bridge', def: 'A bridge grown from the aerial roots of rubber fig trees, guided across a stream until they take root on the far bank; it grows stronger with age.', view: 'living-root-bridge-nongriat' },
   { id: 'retablo', name: 'Retablo', def: 'A carved and gilded wooden screen behind a church altar, rising in tiers of columns and saints, as in Goa’s Bom Jesus.' },
-  { id: 'portico', name: 'Portico', def: 'A porch of columns across the front of a building, carrying a roof under a triangular pediment.' },
-  { id: 'classical-order', name: 'Classical order', def: 'A column with its base, shaft, capital and the beam above, in one of the Greek and Roman kinds: plain Doric, scrolled Ionic or leafy Corinthian.' },
+  { id: 'portico', name: 'Portico', def: 'A porch of columns across the front of a building, carrying a roof under a triangular pediment.', img: 'porch' },
+  { id: 'classical-order', name: 'Classical order', def: 'A column with its base, shaft, capital and the beam above, in one of the Greek and Roman kinds: plain Doric, scrolled Ionic or leafy Corinthian.', img: 'column' },
   { id: 'gothic-window', name: 'Gothic window', def: 'A pointed-arch window with tracery, from the Gothic Revival of the Raj’s public buildings.', img: 'gothic-window' },
-  { id: 'streamline', name: 'Streamline', def: 'Art Deco’s look of speed: rounded corners, bands running round the building and upright fins, in render or stone.' },
+  { id: 'streamline', name: 'Streamline', def: 'Art Deco’s look of speed: rounded corners, bands running round the building and upright fins, in render or stone.', view: 'eros-cinema' },
   { id: 'lotus-dome', name: 'Lotus dome', def: 'A dome shaped as an opening lotus.', img: 'lotus-dome' },
 ];
 

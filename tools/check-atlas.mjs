@@ -1,6 +1,6 @@
-// Checks the atlas's data: dynasties and rulers, styles and glossary, battles, schools of art, travellers, trade routes, tours and the eras' maps. Exits 1 on a problem.
+// Checks the atlas's data: dynasties and rulers, styles and glossary (and their pictures), battles, schools of art, travellers, trade routes, tours and the eras' maps. Exits 1 on a problem.
 //   node tools/check-atlas.mjs
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { ERAS } from '../js/timeline-data.js';
 import { TMAP } from '../js/timeline-map.js';
 import { DYNASTIES, LANES } from '../js/atlas/dynasties.js';
@@ -38,6 +38,15 @@ for (const d of DYNASTIES) {
     if (r.start < d.start - 30 || r.end > d.end || r.start > r.end) bad(`ruler ${r.id}: ${r.start}–${r.end} outside ${d.id} ${d.start}–${d.end}`);
     for (const id of r.built || []) if (!monuments.has(id)) bad(`ruler ${r.id}: no monument ${id}`);
   }
+}
+
+// Pictures: every monument's screenshot and every glossary picture is in img/ (tools/sync-monument-images.py).
+const file = (path) => existsSync(new URL(`../${path}`, import.meta.url));
+for (const m of MONUMENTS) if (!file(`img/monuments/${m.id}.webp`)) bad(`monument ${m.id}: no img/monuments/${m.id}.webp`);
+for (const t of TERMS) {
+  if (t.img && t.view) bad(`term ${t.id}: both img and view`);
+  if (t.img && !file(`img/parts/${t.img}.jpg`)) bad(`term ${t.id}: no img/parts/${t.img}.jpg`);
+  if (t.view && !monuments.has(t.view)) bad(`term ${t.id}: no monument ${t.view}`);
 }
 
 const families = new Set(FAMILIES.map((f) => f.id));

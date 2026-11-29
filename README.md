@@ -40,8 +40,8 @@ Every monument pin opens that monument's 3D model on the
   region by region, and a **dynasty chart** shows every region's dynasties across the era.
 - **Architecture styles:** 40 styles in 10 families, from the Harappan cities, stupas and Nagara temples
   to Mughal, Gothic Revival and Indo-Saracenic, each with what to look for and its monuments; opening a style shows only its
-  monuments on the map. A **glossary** of 50 building parts, 21 of them illustrated with the
-  monuments site's 3D models, gives every style its "what to look for".
+  monuments on the map. A **glossary** of 50 building parts, 47 of them illustrated with the
+  monuments site's 3D models (a part, or a monument that shows it), gives every style its "what to look for".
 - **Sculpture and painting:** 26 schools of Indian art, from the Harappan seals, Gandhara and Mathura to
   Chola bronzes, Mughal, Rajasthani and Pahari painting, the Bengal School and the Progressive Artists
   of 1947. Each has its centres, what to look for, some of its best-known works and where they are
@@ -95,6 +95,7 @@ A static site with no build step: `index.html`, `css/` and ES modules in `js/`.
 | `data/plates/*.json` | Generated: the snapshots traced from Joppen's plates, fetched when needed |
 | `tools/plates/` | The traced plates and the tools that fit and check them ([how](tools/plates/README.md)) |
 | `js/monuments.js` | Generated: the monuments pinned on the map |
+| `img/monuments/`, `img/parts/` | Copied: each monument's screenshot (WebP) and the glossary's pictures of 3D parts, from the monuments site's repository (`tools/sync-monument-images.py`) |
 | `css/base.css`, `css/timeline.css` | The shared look (matching the monuments site) and the page layout |
 
 The generated files are made by the scripts in [`tools/`](tools/README.md); `node tools/check-atlas.mjs`
