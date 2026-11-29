@@ -30,6 +30,9 @@
   border-bottom: 1px solid var(--line);
 }
 .tl-head > div { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.tl-head .brand { align-items: center; gap: 12px; flex-wrap: nowrap; }
+.tl-head .brand-text { display: flex; align-items: baseline; gap: 4px 14px; flex-wrap: wrap; }
+.tl-head .logo { flex: none; width: 40px; height: 40px; }
 .tl-head h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.1; }
 .tl-head .hi { margin: 0; color: var(--accent); font-size: 15px; }
 .tl-head .btn { text-decoration: none; flex: none; }
@@ -347,6 +350,7 @@
   .tl-legend { left: 10px; bottom: 10px; padding: 5px 8px; font-size: 11px; max-width: 60%; }
   .tl-key { top: 10px; left: 10px; font-size: 10px; padding: 5px 8px; gap: 1px; max-width: 46%; }
   .tl-head h1 { font-size: 22px; }
+  .tl-head .logo { width: 32px; height: 32px; }
 }
 
 /* ---------- compare two years ---------- */

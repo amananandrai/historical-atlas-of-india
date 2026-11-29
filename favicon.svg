@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The atlas's mark, simplified to read at 16 pixels: a pointed arch with the bands of time in it. -->
+  <defs>
+    <clipPath id="o"><path d="M11 27V16.5C11 13 13 10.6 16 8.4C19 10.6 21 13 21 16.5V27Z"/></clipPath>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="#b8590c"/>
+  <path d="M7 28V16C7 11 10.5 7.6 16 4C21.5 7.6 25 11 25 16V28Z" fill="#f6ead3"/>
+  <g clip-path="url(#o)">
+    <rect x="9" y="7" width="14" height="21" fill="#1c1f30"/>
+    <circle cx="16" cy="15" r="2.2" fill="#f2a03d"/>
+    <rect x="9" y="19" width="14" height="2.6" fill="#cf5f12"/>
+    <rect x="9" y="21.6" width="14" height="2.6" fill="#2d6aa6"/>
+    <rect x="9" y="24.2" width="14" height="3" fill="#2c8452"/>
+  </g>
+</svg>
