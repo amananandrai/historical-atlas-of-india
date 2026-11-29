@@ -11,7 +11,7 @@ import { MONUMENTS, MONUMENTS_SITE } from './monuments.js';
 import { icon } from './icons.js';
 import { ERAS } from './timeline-data.js';
 import { TMAP, project } from './timeline-map.js';
-import { DYNASTIES, LANES, RULERS, reigningAt, capitalsAt } from './atlas/dynasties.js';
+import { DYNASTIES, LANES, RULERS, reigningAt, capitalsAt, reignsOf, rulerAt } from './atlas/dynasties.js';
 import { FAMILIES, STYLES, TERMS, styleOf } from './atlas/styles.js';
 import { BATTLES } from './atlas/battles.js';
 import { ART, ART_KINDS, artOf, artAt } from './atlas/art.js';
@@ -78,7 +78,9 @@ for (const d of DYNASTIES) {
   for (const id of d.built || []) if (!builder.has(id)) builder.set(id, { dynasty: d });
   for (const r of d.rulers) for (const id of r.built || []) builder.set(id, { ruler: r, dynasty: d });
 }
-const rulerAt = (d, year) => d.rulers.find((r) => r.start <= year && year <= r.end);
+// A ruler's reigns as text: "1966–1977, 1980–1984".
+const reignText = (r) => reignsOf(r).map(([a, b]) => spanText(a, b, r.c)).join(', ');
+const rulerItem = (r) => `<li><a href="#ruler/${r.id}">${esc(r.name)}</a> <span>${esc(reignText(r))}</span></li>`;
 
 /* ---------- the slider's scale ---------- */
 // Every era gets an equal stretch of the slider, so three years of Partition are as easy to reach
@@ -411,9 +413,12 @@ function drawChart(era, year) {
     const n = Math.max(1, ends.length);
     return { lane, ds, slots, n, h: n === 1 ? 24 : n * 12 + 4 };
   });
-  const W = 1000, L = 92, top = 22, H = top + lanes.reduce((t, l) => t + l.h, 0) + 4;
+  // Drawn at the panel's own width, so that its text keeps its size; a tall chart scrolls in the panel.
+  const W = Math.max(640, Math.round(chart.clientWidth - 24) || 1000), L = 92, top = 22, H = top + lanes.reduce((t, l) => t + l.h, 0) + 4;
   const x = (yv) => L + ((yv - a) / (b - a)) * (W - L - 8);
   chartSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  chartSvg.setAttribute('width', W);
+  chartSvg.setAttribute('height', H);
   chartSvg.replaceChildren();
   // Axis: a round step giving about six ticks.
   const raw = (b - a) / 6, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 5, 10].map((s) => s * mag).find((s) => s >= raw);
@@ -446,6 +451,8 @@ function setChart(open) {
   if (open) drawChart(ERAS[eraAt(+range.value)], current.year);
 }
 navChart.addEventListener('click', () => setChart(!chartOpen));
+let chartWidth = 0;
+new ResizeObserver(() => { if (chartOpen && chart.clientWidth !== chartWidth) { chartWidth = chart.clientWidth; drawChart(ERAS[eraAt(+range.value)], current.year); } }).observe(chart);
 
 /* ---------- the era card ---------- */
 const kindName = (k) => (k === 'sculpture' ? T('Sculpture') : T('Painting'));
@@ -535,12 +542,16 @@ const termGrid = (terms) => `<div class="terms">${terms.map((t) => { const pic =
 const CARDS = {
   ruler(r) {
     const d = r.dynasty;
-    const others = d.rulers.filter((o) => o !== r);
+    // The rulers before and after, up to five each way; the dynasty's card lists them all.
+    const i = d.rulers.findIndex((o) => o.id === r.id);
+    const near = d.rulers.slice(Math.max(0, i - 5), i + 6).filter((o) => o.id !== r.id);
     return `${back()}<p class="eyebrow">${icon('crown')}${T('Ruler')} · <a href="#dynasty/${d.id}">${esc(d.name)}</a></p>
-      <h2>${esc(r.name)}</h2><p class="span">${esc(T('Reigned {span}', { span: spanText(r.start, r.end, r.c) }))}</p>
-      ${enOnly()}<p>${esc(r.note)}</p>
+      <h2>${esc(r.name)}</h2><p class="span">${esc(T('Reigned {span}', { span: reignText(r) }))}</p>
+      ${r.title ? `<p class="ruler-title">${esc(T(r.title))}</p>` : ''}
+      ${r.note ? `${enOnly()}<p>${esc(r.note)}</p>` : `<p class="muted">${r.title ? T('Reign and title from the BharatRajya list of kings.') : T('Reign from the BharatRajya list of kings.')} <a class="src-link" href="#sources">${T('All sources →')}</a></p>`}
       ${(r.built || []).length ? `<h3>${T('Built in this reign')}</h3>${builtList(r.built)}` : ''}
-      ${others.length ? `<h3>${esc(T('Other rulers of the {dynasty}', { dynasty: d.name }))}</h3><ul class="built">${others.map((o) => `<li><a href="#ruler/${o.id}">${esc(o.name)}</a> <span>${esc(spanText(o.start, o.end, o.c))}</span></li>`).join('')}</ul>` : ''}`;
+      ${near.length ? `<h3>${esc(T('Other rulers of the {dynasty}', { dynasty: d.name }))}</h3><ul class="built">${near.map(rulerItem).join('')}</ul>
+        ${near.length < d.rulers.length - 1 ? `<p><a href="#dynasty/${d.id}">${esc(T('All {n} rulers of the {dynasty} →', { n: d.rulers.length, dynasty: d.name }))}</a></p>` : ''}` : ''}`;
   },
   dynasty(d) {
     const lane = LANES.find((l) => l.id === d.lane);
@@ -550,7 +561,7 @@ const CARDS = {
       <h2>${esc(d.name)}</h2><p class="span">${esc(spanText(d.start, d.end, d.c))}</p>
       ${enOnly()}<p>${esc(d.summary)}</p>
       <h3>${d.capitals.length > 1 ? T('Capitals') : T('Capital')}</h3><p>${capitalsText(d)}</p>
-      <h3>${T('Rulers')}</h3><ul class="built">${d.rulers.map((r) => `<li><a href="#ruler/${r.id}">${esc(r.name)}</a> <span>${esc(spanText(r.start, r.end, r.c))}</span></li>`).join('')}</ul>
+      <h3>${T('Rulers')}</h3><ul class="built">${d.rulers.map(rulerItem).join('')}</ul>
       ${built.length ? `<h3>${T('Monuments of the dynasty')}</h3>${builtList(built)}` : ''}
       ${battles.length ? `<h3>${T('Battles')}</h3><ul class="built">${battles.map((b) => `<li><a href="#battle/${b.id}">${esc(b.name)}</a> <span>${esc(formatYear(b.year))}</span></li>`).join('')}</ul>` : ''}
       ${artOf('dynasties', d.id).length ? `<h3>${esc(T('Art under the {dynasty}', { dynasty: d.name }))}</h3>${artList(artOf('dynasties', d.id))}` : ''}
@@ -722,7 +733,7 @@ const ofTheDay = (list) => list[Math.floor(Date.now() / 864e5) % list.length];
 
 const SECTIONS = () => [
   ['#map', 'map', T('Map'), T('Drag the slider from the Indus cities to the Republic and watch the borders move.'), T('{n} eras', { n: ERAS.length })],
-  ['#dynasties', 'dynasty', T('Dynasties'), T('Who ruled where and when, region by region, with each ruler’s reign.'), T('{n} dynasties · {r} rulers', { n: DYNASTIES.length, r: RULERS.length })],
+  ['#dynasties', 'dynasty', T('Dynasties'), T('Who ruled where and when, region by region, with each ruler’s reign.'), T('{n} dynasties · {r} rulers', { n: DYNASTIES.length, r: RULERS.length.toLocaleString('en-IN') })],
   ['#styles', 'styles', T('Styles'), T('From stupas and Nagara temples to Mughal domes and Indo-Saracenic towers.'), T('{n} styles', { n: STYLES.length })],
   ['#monuments', 'monument', T('Monuments'), T('Every monument on the map, each with its own 3D model.'), T('{n} monuments', { n: MONUMENTS.length })],
   ['#battles', 'battle', T('Battles'), T('The battles that redrew the map, and what each one decided.'), T('{n} battles', { n: BATTLES.length })],
@@ -736,7 +747,7 @@ const SECTIONS = () => [
 const PAGES = {
   home: () => {
     const m = ofTheDay(MONUMENTS), tour = TOURS[0];
-    const stats = [[ERAS.length, T('eras')], [DYNASTIES.length, T('dynasties')], [RULERS.length, T('rulers')], [MONUMENTS.length, T('monuments')], [BATTLES.length, T('battles')], [ART.length, T('schools of art')]];
+    const stats = [[ERAS.length, T('eras')], [DYNASTIES.length, T('dynasties')], [RULERS.length.toLocaleString('en-IN'), T('rulers')], [MONUMENTS.length, T('monuments')], [BATTLES.length, T('battles')], [ART.length, T('schools of art')]];
     return page(`
     <section class="hero">
       <img class="hero-mark" src="img/logo/mark.svg" alt="" width="132" height="132">
@@ -768,7 +779,7 @@ const PAGES = {
       </div>
     </section>`);
   },
-  dynasties: () => page(`${pageHead('dynasty', T('Rulers'), T('Dynasties'), T('{n} dynasties and {r} rulers, region by region. Each opens on the map at its time, with its rulers, capitals, monuments and battles.', { n: DYNASTIES.length, r: RULERS.length }))}
+  dynasties: () => page(`${pageHead('dynasty', T('Rulers'), T('Dynasties'), T('{n} dynasties and {r} rulers, region by region. Each opens on the map at its time, with its rulers, capitals, monuments and battles.', { n: DYNASTIES.length, r: RULERS.length.toLocaleString('en-IN') }))}
     <p class="page-tools"><a class="btn" href="#chart">${icon('dynasty')}<span>${T('See them on the dynasty chart')}</span></a></p>
     ${LANES.map((lane) => {
       const ds = DYNASTIES.filter((d) => d.lane === lane.id).sort((p, q) => p.start - q.start);

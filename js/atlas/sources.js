@@ -55,6 +55,11 @@ export const SOURCES = [
       { id: 'thapar', cite: 'Romila Thapar, Early India: From the Origins to AD 1300. Penguin, 2002.' },
       { id: 'chandra', cite: 'Satish Chandra, Medieval India: From Sultanat to the Mughals. 2 vols. Har-Anand, 1997–99.' },
       { id: 'joppen-text', cite: 'The notes to each map in Joppen’s Historical Atlas of India (1914), drawing on V. A. Smith, The Early History of India, and J. Grant Duff, History of the Mahrattas.', url: 'https://archive.org/details/historicalatlaso00jopprich' },
+      {
+        id: 'bharatrajya', cite: 'BharatRajya, List of Kings: a spreadsheet of the kingdoms of the subcontinent and their rulers, with titles and reigns.',
+        use: 'The rulers of each dynasty beyond those written up here, with their reigns and titles (tools/import-rulers.py), and the dynasties added from it. Where it and the histories above differ, the histories are followed.',
+        at: [['dynasties', 'Dynasties']],
+      },
     ],
   },
   {

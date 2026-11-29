@@ -6,6 +6,9 @@
 // The interface's words (UI) are keyed by the English they replace, with {name} for what is filled in.
 // Years use Western digits, as most Hindi print does; ई.पू. is BCE and ई. CE. A Hindi reader's
 // corrections are welcome in the atlas's issue tracker.
+//
+// The names of the rulers from the BharatRajya list of kings are in hi-ruler-lists.js, beside it.
+import { LISTED_NAMES } from './hi-ruler-lists.js';
 
 export const UI = {
   // the page
@@ -261,6 +264,27 @@ export const UI = {
   'Era': 'युग',
   '{n} schools of Indian art': 'भारतीय कला की {n} शाखाएँ',
   'Guided tours, travellers and trade routes': 'निर्देशित भ्रमण, यात्री और व्यापार मार्ग',
+
+  // rulers from the list of kings, and their titles
+  'Reign and title from the BharatRajya list of kings.': 'शासनकाल और उपाधि भारतराज्य की राजाओं की सूची से।',
+  'Reign from the BharatRajya list of kings.': 'शासनकाल भारतराज्य की राजाओं की सूची से।',
+  'All {n} rulers of the {dynasty} →': '{dynasty} के सभी {n} शासक →',
+  'King': 'राजा', 'Raja': 'राजा', 'Maharaja': 'महाराजा', 'Rani': 'रानी', 'Queen regnant': 'शासन करने वाली रानी', 'Emperor': 'सम्राट',
+  'Child king': 'बाल राजा', 'Nominal king': 'नाममात्र के राजा', 'Nominal ruler': 'नाममात्र के शासक', 'Titular ruler': 'केवल उपाधिधारी शासक',
+  'Puppet ruler': 'कठपुतली शासक', 'Dependent ruler': 'आश्रित शासक', 'De facto ruler': 'वास्तविक शासक', 'Contested ruler': 'विवादित शासक',
+  'Conquering ruler': 'विजेता शासक', 'Co-ruler': 'सह-शासक', 'Branch ruler': 'शाखा के शासक', 'Usurper': 'सत्ता हड़पने वाले',
+  'Minister who took the throne': 'सिंहासन लेने वाले मंत्री', 'Rebel / claimant ruler': 'विद्रोही / दावेदार शासक',
+  'Regent': 'संरक्षक', 'Prince regent': 'संरक्षक राजकुमार', 'Rani (regent)': 'रानी (संरक्षिका)', 'Regent / queen': 'संरक्षिका / रानी',
+  'Regent / claimant': 'संरक्षक / दावेदार', 'Regent / de facto ruler': 'संरक्षक / वास्तविक शासक', 'Regent / military ruler': 'संरक्षक / सैनिक शासक',
+  'Paramabhattaraka Maharajadhiraja Paramesvara': 'परमभट्टारक महाराजाधिराज परमेश्वर', 'Paramabhattarika Maharajadhiraja Paramesvari': 'परमभट्टारिका महाराजाधिराज परमेश्वरी',
+  'King of Kashmir': 'कश्मीर के राजा', 'Telugu-Choda occupant of Vengi': 'वेंगी पर क़ाबिज़ तेलुगु-चोड़', 'Rawal': 'रावल', 'Nayaka': 'नायक', 'Nayak': 'नायक',
+  'Gyalpo': 'ग्यालपो (राजा)', 'Chogyal': 'चोग्याल (राजा)', 'Meidingu': 'मैदिंगु (राजा)', 'Chhatrapati': 'छत्रपति', 'Peshwa': 'पेशवा',
+  'Sultan': 'सुल्तान', 'Sultan of Ghazni': 'ग़ज़नी के सुल्तान', 'Shah': 'शाह', 'Nawab': 'नवाब', 'Nizam': 'निज़ाम', 'Mir': 'मीर', 'Mughal governor': 'मुग़ल सूबेदार',
+  'Governor': 'गवर्नर', 'Acting Governor': 'कार्यवाहक गवर्नर', 'Interim Governor': 'अंतरिम गवर्नर', 'Governor of Bengal': 'बंगाल के गवर्नर',
+  'Governor-General': 'गवर्नर-जनरल', 'Interim Governor-General': 'अंतरिम गवर्नर-जनरल', 'Acting Commissioner': 'कार्यवाहक आयुक्त',
+  'Viceroy': 'वायसराय', 'Viceroy of India': 'भारत के वायसराय', 'Governor and Captain-General of India': 'भारत के गवर्नर और कैप्टन-जनरल',
+  'Viceroy and Captain-General of India': 'भारत के वायसराय और कैप्टन-जनरल', 'Head of the governing council': 'शासी परिषद के प्रमुख',
+  'Empress of India': 'भारत की साम्राज्ञी', 'Emperor of India': 'भारत के सम्राट', 'Prime Minister': 'प्रधानमंत्री', 'Acting Prime Minister': 'कार्यवाहक प्रधानमंत्री',
 };
 
 // Names, by id.
@@ -342,10 +366,22 @@ export const NAMES = {
     'gujarat-sultanate': 'गुजरात सल्तनत', 'malwa-sultanate': 'मालवा सल्तनत', 'sisodia': 'मेवाड़ के सिसोदिया', 'rathore': 'मारवाड़ के राठौड़', 'bhati': 'जैसलमेर के भाटी',
     'kachwaha': 'आमेर और जयपुर के कछवाहा', 'tomar-gwalior': 'ग्वालियर के तोमर', 'bundela': 'ओरछा के बुंदेला', 'katoch': 'कांगड़ा के कटोच', 'namgyal': 'लद्दाख के नामग्याल',
     'ahom': 'अहोम', 'koch': 'कोच', 'manikya': 'त्रिपुरा के माणिक्य', 'meitei': 'मणिपुर के निंगथौजा राजा', 'malla-bishnupur': 'बिष्णुपुर के मल्ल',
-    'deccan-sultanates': 'दक्कन की सल्तनतें', 'keladi': 'केलदि नायक', 'madurai-nayak': 'मदुरै के नायक', 'mughal': 'मुग़ल', 'sur': 'सूर', 'maratha': 'मराठा',
+    'ahmadnagar': 'अहमदनगर के निज़ामशाही', 'berar': 'बरार के इमादशाही', 'bidar': 'बीदर के बरीदशाही', 'bijapur': 'बीजापुर के आदिलशाही',
+    'golconda': 'गोलकुंडा के क़ुतुबशाही', 'sayyid': 'सैयद', 'keladi': 'केलदि नायक', 'madurai-nayak': 'मदुरै के नायक', 'mughal': 'मुग़ल', 'sur': 'सूर', 'maratha': 'मराठा',
     'awadh': 'अवध के नवाब', 'nizam': 'हैदराबाद के निज़ाम', 'mysore': 'मैसूर', 'travancore': 'त्रावणकोर', 'gaekwad': 'बड़ौदा के गायकवाड़', 'bengal-nawabs': 'बंगाल के नवाब',
     'scindia': 'ग्वालियर के सिंधिया', 'bhopal': 'भोपाल के नवाब और बेगमें', 'sikh-empire': 'सिख साम्राज्य', 'portuguese-india': 'पुर्तगाली भारत',
-    'french-india': 'फ़्रांसीसी भारत', 'east-india-company': 'ईस्ट इंडिया कंपनी', 'british-raj': 'ब्रिटिश ताज',
+    'french-india': 'फ़्रांसीसी भारत', 'east-india-company': 'ईस्ट इंडिया कंपनी', 'british-raj': 'ब्रिटिश ताज', 'republic-india': 'भारत गणराज्य',
+    // the dynasties added with the BharatRajya list of kings
+    'kadamba': 'बनवासी के कदंब', 'aulikara': 'दशपुर के औलिकर', 'alchon': 'आलखोन हूण', 'maitraka': 'वलभी के मैत्रक', 'later-gupta': 'मगध के उत्तर गुप्त',
+    'vishnukundin': 'विष्णुकुंडिन', 'maukhari': 'मौखरि', 'kamarupa': 'कामरूप', 'pandya': 'पांड्य', 'gauda': 'गौड़ (शशांक)', 'eastern-chalukya': 'वेंगी के पूर्वी चालुक्य',
+    'sindh-chach': 'सिंध का ब्राह्मण राजवंश', 'guhila': 'मेवाड़ के गुहिल', 'tomara-delhi': 'दिल्ली के तोमर', 'bhauma-kara': 'भौम-कर', 'hindu-shahi': 'हिंदू शाही',
+    'kalachuri-tripuri': 'त्रिपुरी के कलचुरि', 'chera-perumal': 'महोदयपुरम के चेर पेरुमाल', 'utpala': 'कश्मीर के उत्पल', 'chudasama': 'जूनागढ़ के चूड़ासमा',
+    'lohara': 'कश्मीर के लोहर', 'sena': 'सेन', 'gahadavala': 'गाहड़वाल', 'chutia': 'सदिया के चुटिया', 'ranthambhor': 'रणथंभौर के चौहान', 'vaghela': 'वाघेला',
+    'reddy': 'कोंडविडु के रेड्डी', 'kashmir-sultanate': 'कश्मीर सल्तनत', 'khandesh': 'ख़ानदेश के फ़ारूक़ी', 'jaunpur': 'जौनपुर के शर्क़ी', 'gajapati': 'गजपति (सूर्यवंशी)',
+    'kumaon-chand': 'कुमाऊँ के चंद', 'bikaner': 'बीकानेर के राठौड़', 'garha': 'गढ़ा के गोंड राजा', 'garhwal': 'गढ़वाल के पंवार', 'kachari': 'दिमासा कछारी',
+    'thanjavur-nayak': 'तंजावुर के नायक', 'sikkim': 'सिक्किम के नामग्याल', 'thanjavur-maratha': 'तंजावुर के भोंसले', 'bharatpur': 'भरतपुर के जाट राजा',
+    'kolhapur': 'कोल्हापुर के भोंसले', 'arcot': 'कर्नाटक (आरकॉट) के नवाब', 'patiala': 'पटियाला के फुलकियाँ', 'holkar': 'इंदौर के होलकर', 'bhonsle-nagpur': 'नागपुर के भोंसले',
+    'durrani': 'दुर्रानी', 'jhansi': 'झाँसी के नेवालकर', 'talpur': 'सिंध के तालपुर मीर', 'dogra': 'जम्मू और कश्मीर के डोगरा',
   },
   ruler: {
     'bimbisara': 'बिंबिसार', 'ajatashatru': 'अजातशत्रु', 'mahapadma-nanda': 'महापद्म नंद', 'dhana-nanda': 'धनानंद', 'chandragupta-maurya': 'चंद्रगुप्त मौर्य',
@@ -386,6 +422,7 @@ export const NAMES = {
     'francois-martin': 'फ़्रांस्वा मार्तें', 'dupleix': 'जोसेफ़-फ़्रांस्वा डुप्ले', 'warren-hastings': 'वॉरेन हेस्टिंग्स', 'wellesley': 'लॉर्ड वेलेज़ली',
     'dalhousie': 'लॉर्ड डलहौज़ी', 'canning': 'लॉर्ड कैनिंग', 'dufferin': 'लॉर्ड डफ़रिन', 'curzon': 'लॉर्ड कर्ज़न', 'hardinge': 'लॉर्ड हार्डिंग',
     'mountbatten': 'लॉर्ड माउंटबेटन',
+    ...LISTED_NAMES,
   },
   style: {
     'harappan': 'हड़प्पा', 'stupa-cave': 'स्तूप, स्तंभ और शैलकृत कक्ष', 'gupta': 'गुप्त', 'pala': 'पाल', 'tibetan': 'तिब्बती बौद्ध', 'nagara': 'नागर',
