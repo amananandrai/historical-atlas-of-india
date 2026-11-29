@@ -554,7 +554,7 @@ const builtList = (ids) => {
 // ruler who struck each, for the coins page.
 const coinGrid = (coins, withRuler = false) => `<ul class="coins">${coins.map((c) => {
   const r = c.ruler && rulerById.get(c.ruler);
-  return `<li class="coin"><figure><img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy"><figcaption><a href="${esc(c.record)}" rel="noopener" target="_blank">${esc(c.credit)}</a> · ${esc(c.licence)}</figcaption></figure>
+  return `<li class="coin"><figure><img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy"><figcaption><a href="${esc(c.record)}" rel="noopener" target="_blank">${esc(c.credit)}</a> · ${c.licenceUrl ? `<a href="${esc(c.licenceUrl)}" rel="noopener license" target="_blank">${esc(c.licence)}</a>` : esc(c.licence)}</figcaption></figure>
     <p><strong>${esc(c.name)}</strong> <span class="muted">${esc(c.date)}</span></p>${withRuler && r ? `<p><a href="#ruler/${r.id}">${esc(r.name)}</a></p>` : ''}<p>${esc(c.about)}</p></li>`;
 }).join('')}</ul>`;
 const capitalsText = (d) => d.capitals.map(([n, , , from, to]) => `${esc(n)}${from != null ? ` <span class="muted">(${esc(spanText(from, to))})</span>` : ''}`).join(', ');

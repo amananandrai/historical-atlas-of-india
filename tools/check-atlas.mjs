@@ -110,7 +110,9 @@ for (const c of COINS) {
   if (!(c.year >= d.start - 30 && c.year <= d.end)) bad(`coin ${c.id}: year ${c.year} outside the ${d.id} (${d.start}–${d.end})`);
   if (c.ruler && !d.rulers.some((r) => r.id === c.ruler)) bad(`coin ${c.id}: no ruler ${c.ruler} in the ${d.id}`);
   if (!c.name || !c.date || !c.about || !c.where) bad(`coin ${c.id}: lacks its name, date, note or museum`);
-  if (!(OPEN.includes(c.licence) && c.credit && /^https:\/\//.test(c.img || '') && /^https:\/\//.test(c.record || ''))) bad(`coin ${c.id}: needs an https picture, a credit, its museum record and a CC0 or public-domain licence`);
+  // Wikimedia Commons pictures may also be CC BY or CC BY-SA, which need the author's name and a link to the licence.
+  const attributed = /^CC BY(-SA)? [0-9.]+$/.test(c.licence) && /^https:\/\/creativecommons\.org\//.test(c.licenceUrl || '') && c.where === 'Wikimedia Commons';
+  if (!((OPEN.includes(c.licence) || attributed) && c.credit && /^https:\/\//.test(c.img || '') && /^https:\/\//.test(c.record || ''))) bad(`coin ${c.id}: needs an https picture, a credit, its record and an open licence (CC0, public domain, or CC BY / CC BY-SA with its link)`);
 }
 
 // Travellers and trade routes: dates, places in the frame, links.
