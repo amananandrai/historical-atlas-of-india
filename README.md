@@ -78,7 +78,7 @@ Every monument pin opens that monument's 3D model on the
 - **In Hindi** (हिन्दी, the button in the header, or `?lang=hi`): the interface, the thirteen eras with
   their maps' notes, the names of the monuments, dynasties, rulers and styles, and every description:
   rulers' and dynasties' notes, styles and the glossary, battles, schools of art and their works, travellers,
-  trade routes, tours, monuments' places and dates, and the sources (whose citations stay as published).
+  trade routes, tours, monuments' places and dates, coins, and the sources (whose citations stay as published).
   Search finds names in either script, and years such as `250 ई.पू.`. The Hindi is in `js/i18n/hi.js` (the
   interface, eras and names) and `js/i18n/hi-text.js` (the descriptions), for a Hindi reader to review.
 - **A sources page** (`#sources`) listing every map, inscription and history the atlas rests on, what

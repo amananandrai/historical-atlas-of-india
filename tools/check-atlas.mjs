@@ -191,7 +191,7 @@ for (const e of ERAS) {
 const FIELDS = {
   dynasty: ['summary'], ruler: ['note'], lane: ['note'], style: ['region', 'summary'], term: ['name', 'def'],
   battle: ['name', 'sides', 'result'], art: ['name', 'region', 'summary', 'look'], traveller: ['name', 'from', 'account', 'summary'],
-  route: ['name', 'summary', 'goods'], tour: ['name', 'summary'], monument: ['place', 'built'],
+  route: ['name', 'summary', 'goods'], tour: ['name', 'summary'], monument: ['place', 'built'], coin: ['name', 'date', 'about'],
 };
 const LISTS = { art: ['works', ['name', 'date', 'where']], tour: ['steps', ['title', 'text']] };
 function hindiText(kind, items) {
@@ -218,6 +218,7 @@ hindiText('traveller', TRAVELLERS);
 hindiText('route', ROUTES);
 hindiText('tour', TOURS);
 hindiText('monument', MONUMENTS);
+hindiText('coin', COINS);
 if ((TEXT.sourceGroup || []).length !== SOURCES.length) bad(`hindi text: ${(TEXT.sourceGroup || []).length} source groups, not ${SOURCES.length}`);
 SOURCES.forEach((g, i) => {
   const t = (TEXT.sourceGroup || [])[i] || {};

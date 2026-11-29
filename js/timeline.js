@@ -24,7 +24,7 @@ import { HI, T, yearText as formatYear, localise, localisePage } from './i18n.js
 
 // In Hindi, the names, the eras' text and every description are put in place before anything is drawn.
 localise({ monuments: MONUMENTS, dynasties: DYNASTIES, rulers: RULERS, styles: STYLES, families: FAMILIES, lanes: LANES, artKinds: ART_KINDS, eras: ERAS, mapsOf: (e) => e.maps || (e.map ? [e.map] : []),
-  terms: TERMS, battles: BATTLES, art: ART, travellers: TRAVELLERS, routes: ROUTES, tours: TOURS, sources: SOURCES });
+  terms: TERMS, battles: BATTLES, art: ART, travellers: TRAVELLERS, routes: ROUTES, tours: TOURS, sources: SOURCES, coins: COINS });
 localisePage(document);
 
 const TYPES = { sacred: T('Temples & shrines'), fort: T('Forts & palaces'), memorial: T('Tombs & memorials'), civic: T('Civic & engineering') };
@@ -797,7 +797,7 @@ const PAGES = {
     }).join('')}`),
   coins: () => {
     const ds = DYNASTIES.filter((d) => coinsOf('dynasty', d.id).length).sort((p, q) => p.start - q.start);
-    return page(`${pageHead('coin', T('Rulers'), T('Coins of the dynasties'), T('{n} coins of {d} dynasties, from Mauryan punch-marked silver to Jahangir’s zodiac coins. Every picture is from the open-access collection of the Cleveland Museum of Art or the Metropolitan Museum of Art, and links to the museum’s record.', { n: COINS.length, d: ds.length }))}${enOnly()}
+    return page(`${pageHead('coin', T('Rulers'), T('Coins of the dynasties'), T('{n} coins of {d} dynasties, from Mauryan punch-marked silver to Jahangir’s zodiac coins. Every picture is from the open-access collection of the Cleveland Museum of Art or the Metropolitan Museum of Art, and links to the museum’s record.', { n: COINS.length, d: ds.length }))}
     ${ds.map((d) => `<section class="page-block"><h2><a href="#dynasty/${d.id}">${esc(d.name)}</a> <span class="muted">${esc(spanText(d.start, d.end, d.c))}</span></h2>${coinGrid(coinsOf('dynasty', d.id), true)}</section>`).join('')}`);
   },
   styles: () => page(`${pageHead('styles', T('Architecture'), T('Styles'), T('Every monument on the map belongs to one style. A style opens with what to look for and its monuments, and the map then shows only those. See also the {glossary} of building parts.', { glossary: `<a href="#glossary">${T('glossary')}</a>` }))}
