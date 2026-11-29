@@ -1,8 +1,7 @@
 // The atlas in English or in Hindi (हिन्दी). Hindi covers the interface, the thirteen eras and the
 // names of the monuments, dynasties, rulers and styles (js/i18n/hi.js); the rest is still in English.
-// ?lang=hi or ?lang=en in the address chooses, and the choice is remembered in the browser.
-import { UI, NAMES, MAP_WORDS, ERAS as ERAS_HI } from './i18n/hi.js';
-
+// ?lang=hi or ?lang=en in the address chooses, and the choice is remembered in the browser. The Hindi
+// is fetched only when it is chosen.
 function chosen() {
   try {
     const asked = new URLSearchParams(location.search).get('lang');
@@ -12,6 +11,7 @@ function chosen() {
 }
 export const LANG = typeof location === 'undefined' ? 'en' : chosen();
 export const HI = LANG === 'hi';
+const { UI, NAMES, MAP_WORDS, ERAS: ERAS_HI } = HI ? await import('./i18n/hi.js') : { UI: {} };
 
 // The interface's words. The English is the key; {name} in it is filled in from `vars`.
 export const T = (en, vars = {}) => ((HI && UI[en]) || en).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));

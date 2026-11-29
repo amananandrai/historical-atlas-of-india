@@ -40,8 +40,10 @@ Every monument pin opens that monument's 3D model on the
   Kashmir and Ladakh (2019), and today's 28 states and 8 union territories.
 - **A pin for every monument standing by the chosen year**, with its style and the ruler it was built under:
   all 225 monuments of the monuments site, from Dholavira and Lothal to the New Pamban Bridge.
-- **Rulers and dynasties:** 74 dynasties and 165 rulers, from the Haryankas to the Portuguese and
-  French in India, each with a card (reign, capitals, the monuments built in their time, their battles). The era card lists who ruled in the chosen year,
+- **Rulers and dynasties:** 129 dynasties and 1,792 rulers, from the Haryankas to the Prime Ministers
+  of the Republic, each with a card (reign, capitals, the monuments built in their time, their battles).
+  165 rulers are written up with a note; the rest, with their reigns and titles, come from the
+  BharatRajya list of kings (`tools/import-rulers.py`). The era card lists who ruled in the chosen year,
   region by region, and a **dynasty chart** shows every region's dynasties across the era.
 - **Architecture styles:** 40 styles in 10 families, from the Harappan cities, stupas and Nagara temples
   to Mughal, Gothic Revival and Indo-Saracenic, each with what to look for and its monuments; opening a style shows only its
@@ -92,9 +94,10 @@ A static site with no build step: `index.html`, `css/` and ES modules in `js/`.
 | `js/timeline-data.js` | The eras: their text, dates and what each map draws |
 | `js/timeline.js` | The page: map, slider, era card, pins |
 | `js/atlas/dynasties.js`, `styles.js`, `battles.js`, `art.js` | Rulers and dynasties, architecture styles and the glossary, battles, schools of sculpture and painting |
+| `js/atlas/ruler-lists.js` | Generated: the rest of each dynasty's rulers, from the BharatRajya list of kings |
 | `js/atlas/routes.js`, `tours.js` | Travellers and trade routes; the guided tours |
 | `js/atlas/sources.js`, `search.js` | The sources page, and the search index |
-| `js/i18n.js`, `js/i18n/hi.js` | The choice of English or Hindi, and the Hindi |
+| `js/i18n.js`, `js/i18n/hi.js`, `hi-ruler-lists.js` | The choice of English or Hindi, and the Hindi (fetched only when chosen) |
 | `img/icons.svg`, `js/icons.js` | The section icons (rulers, dynasties, styles, glossary, art, tours, battles, capitals, travellers, trade, monuments, sources…), one SVG sprite drawn in `currentColor`, and the helper that places them |
 | `js/timeline-map.js` | Generated: land, rivers, India's boundary today, and which file holds each older border |
 | `data/borders/*.json` | Generated: the borders drawn for the eras before 1939, one file per date, fetched when needed |

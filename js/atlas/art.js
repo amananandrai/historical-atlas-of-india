@@ -303,7 +303,7 @@ export const ART = [
       { name: 'Nujum al-Ulum, the Stars of the Sciences', date: '1570', where: 'Chester Beatty Library, Dublin' },
       { name: 'Sultan Abdullah Qutb Shah of Golconda on horseback', date: 'c. 1635', where: 'Cleveland Museum of Art', img: 'https://openaccess-cdn.clevelandart.org/2013.287/2013.287_web.jpg', credit: 'Cleveland Museum of Art, 2013.287', licence: 'CC0', record: 'https://clevelandart.org/art/2013.287' },
     ],
-    dynasties: ['deccan-sultanates'],
+    dynasties: ['ahmadnagar', 'bijapur', 'golconda'],
     monuments: ['gol-gumbaz', 'golconda-fort'],
     styles: ['deccani'],
   },

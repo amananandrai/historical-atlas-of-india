@@ -172,7 +172,8 @@ for (const e of ERAS) {
   h.maps.forEach((m, i) => { if (!m.title || !m.certainty) bad(`hindi: era ${e.id} map ${i + 1} lacks its title or note`); });
   for (const m of maps) for (const w of [...(m.key || []).map(([, k]) => k), ...(m.fills || []).map(([, , n]) => n).filter(Boolean)]) if (!MAP_WORDS[w]) bad(`hindi: no map word for “${w}”`);
 }
-const words = new Set(ART_KINDS.map((k) => k.name));
+// The interface words: the art kinds, the rulers' titles, and every T('...') and data-t of the page.
+const words = new Set([...ART_KINDS.map((k) => k.name), ...DYNASTIES.flatMap((d) => d.rulers.map((r) => r.title).filter(Boolean))]);
 const unescape = (s) => s.replace(/\\'/g, "'").replace(/&amp;/g, '&');
 for (const f of ['../js/timeline.js', '../js/atlas/search.js', '../js/i18n.js']) {
   for (const m of readFileSync(new URL(f, import.meta.url), 'utf8').matchAll(/\bT\(\s*'((?:[^'\\]|\\.)*)'/g)) words.add(unescape(m[1]));
@@ -185,8 +186,8 @@ for (const w of Object.keys(UI)) if (!words.has(w)) bad(`hindi: the interface wo
 
 const rulers = DYNASTIES.reduce((n, d) => n + d.rulers.length, 0);
 console.log(`${DYNASTIES.length} dynasties, ${rulers} rulers, ${STYLES.length} styles, ${TERMS.length} terms, ${BATTLES.length} battles, ${ART.length} schools of art, ${TRAVELLERS.length} travellers, ${ROUTES.length} trade routes, ${TOURS.length} tours, ${sourceCount} sources, ${mapCount} era maps`);
+// exitCode rather than exit(), so that a long report is not cut off when piped.
 if (problems.length) {
   console.log(problems.map((p) => `  ${p}`).join('\n'));
-  process.exit(1);
-}
-console.log('all good');
+  process.exitCode = 1;
+} else console.log('all good');
