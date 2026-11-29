@@ -2,7 +2,7 @@
 // collections (CC0), the National Museum of Asian Art and the Smithsonian American Art Museum, each linked
 // to the museum's record. The title, date and painter are the museum's; a "?" is the museum's doubt.
 // The atlas keeps its own copy of each picture (img/portraits/, made from `from` by
-// tools/sync-portrait-images.py).
+// tools/sync-smithsonian-images.py).
 const IDS = (ids) => `https://ids.si.edu/ids/deliveryService?id=${ids}&max=1200`;
 const NMAA = (acc, ids) => ({
   where: 'National Museum of Asian Art, Smithsonian Institution', from: IDS(ids),

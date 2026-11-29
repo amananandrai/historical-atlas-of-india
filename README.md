@@ -18,7 +18,7 @@ map opens its 3D model on the [monuments site](https://monuments-of-india-nu.ver
 | Architecture | 40 styles in 10 families, and a glossary of 50 building parts |
 | Battles | 56, from the Hydaspes to the Bangladesh war |
 | Art | 26 schools of sculpture and painting, with 85 of their works |
-| Pictures | works of art for 20 schools, 15 coins and 9 paintings of rulers, all openly licensed |
+| Pictures | works of art for 20 schools, 15 coins, 9 paintings of rulers and 12 old views of monuments, all openly licensed |
 | Stories | 8 guided tours, 11 travellers' journeys and 8 trade routes |
 | Sources | 34, each listed with what it is used for |
 
@@ -36,7 +36,7 @@ reign. The era card lists who ruled in the chosen year,
 region by region, and the **dynasty chart** sets every region's dynasties side by side.
 
 **Monuments and architecture.** Every monument has a card with its style and, where known, the
-ruler or government it was built under. Every style has what to look for, illustrated from the glossary,
+ruler or government it was built under; ten have Thomas Daniell's views of them from about 1800. Every style has what to look for, illustrated from the glossary,
 and opening a style shows only its monuments on the map.
 
 **Art, coins and paintings.** Each school of art has its centres, what to look for and some of its
