@@ -18,7 +18,8 @@ import { ART, ART_KINDS, artOf, artAt } from './atlas/art.js';
 import { COINS, coinsOf } from './atlas/coins.js';
 import { PORTRAITS, portraitsOf } from './atlas/portraits.js';
 import { VIEWS, viewsOf } from './atlas/views.js';
-import { TRAVELLERS, ROUTES, routesOf } from './atlas/routes.js';
+import { TRAVELLERS, ROUTES, routesOf, pathsAt, pathsOf, stopAt, isStop, placesOf } from './atlas/routes.js';
+import { smoothPath } from './map/geo.js';
 import { TOURS } from './atlas/tours.js';
 import { SOURCES, NOT_YET, ISSUES } from './atlas/sources.js';
 import { buildIndex, search, parseYear } from './atlas/search.js';
@@ -326,19 +327,31 @@ function drawArt(year, focus) {
 }
 
 // Trade routes in use in the chosen year, as lines: solid for roads, dashed for sea lanes.
-const linePath = (pts) => pts.map(([, lat, lng], i) => { const [x, y] = project(lat, lng); return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; }).join('');
-const isSea = (name) => name.startsWith('to ') || /^(off |Bay of|Gulf of)/.test(name);
+// A line is one smooth curve through its points; the unnamed ones only shape it (js/atlas/routes.js).
+const linePath = (pts) => smoothPath(pts.map(([, lat, lng]) => project(lat, lng)));
+// A dot at each place of a line that is shown in the year, once each.
+function stopDots(to, pts, year, r = 2.6) {
+  const seen = new Set();
+  for (const p of pts) {
+    if (!isStop(p) || !stopAt(p, year) || seen.has(p[0])) continue;
+    seen.add(p[0]);
+    const [x, y] = project(p[1], p[2]);
+    to.appendChild(el('circle', { class: 'stop', cx: x.toFixed(1), cy: y.toFixed(1), r }));
+  }
+}
 function drawRoutes(year, focus) {
   routesG.replaceChildren();
   if (!layers.trade) return;
   for (const r of ROUTES) {
     if (year < r.start || year > r.end) continue;
     const a = el('a', { href: `#route/${r.id}`, class: `route k-${r.kind}${r.id === focus ? ' focus' : ''}`, 'aria-label': T('{name}, trade route', { name: r.name }) });
-    for (const pts of r.paths) {
+    for (const { pts } of pathsAt(r, year)) {
       const d = linePath(pts);
       a.appendChild(el('path', { class: 'hit', d }));
       a.appendChild(el('path', { class: 'line', d }));
     }
+    // The places of a route are dotted only when it is the one opened: seven routes' worth would crowd the map.
+    if (r.id === focus) for (const { pts } of pathsAt(r, year)) stopDots(a, pts, year, 2.2);
     withTip(a, () => `<strong>${esc(r.name)}</strong><span>${r.kind === 'sea' ? T('Sea route') : T('Road')} · ${esc(spanText(r.start, r.end, r.c))}</span><span>${esc(r.goods)}</span><span>${T('Open the route')}</span>`);
     routesG.appendChild(a);
   }
@@ -357,16 +370,11 @@ function drawJourneys(year, focus) {
     const d = linePath(t.stops);
     a.appendChild(el('path', { class: 'hit', d }));
     a.appendChild(el('path', { class: 'line', d }));
-    const seen = new Set();
-    for (const [name, lat, lng] of t.stops) {
-      if (isSea(name) || seen.has(name)) continue;
-      seen.add(name);
-      const [x, y] = project(lat, lng);
-      a.appendChild(el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 2.6 }));
-    }
-    const [lx, ly] = project(t.stops[0][1], t.stops[0][2]);
+    stopDots(a, t.stops, year);
+    const first = t.stops.find(isStop) || t.stops[0];
+    const [lx, ly] = project(first[1], first[2]);
     a.appendChild(el('text', { class: 'lab journey-name', x: lx + 5, y: ly - 5 }, t.name));
-    withTip(a, () => `<strong>${esc(t.name)}</strong><span>${esc(t.from)} · ${esc(T('in India {span}', { span: spanText(t.start, t.end, t.c) }))}</span><span>${esc(t.stops.filter(([n]) => !isSea(n)).map(([n]) => n).join(' → '))}</span><span>${T('Open the journey')}</span>`);
+    withTip(a, () => `<strong>${esc(t.name)}</strong><span>${esc(t.from)} · ${esc(T('in India {span}', { span: spanText(t.start, t.end, t.c) }))}</span><span>${esc(placesOf(t.stops).join(' → '))}</span><span>${T('Open the journey')}</span>`);
     journeysG.appendChild(a);
   }
 }
@@ -619,7 +627,7 @@ const CARDS = {
       ${kin.length ? `<h3>${T('Related styles')}</h3><p>${kin.map((o) => `<a href="#style/${o.id}">${esc(o.name)}</a>`).join(', ')}</p>` : ''}`;
   },
   traveller(t) {
-    const places = [...new Set(t.stops.filter(([n]) => !isSea(n)).map(([n]) => n))];
+    const places = placesOf(t.stops);
     const others = TRAVELLERS.filter((o) => o !== t).sort((p, q) => p.start - q.start);
     return `${back()}<p class="eyebrow">${icon('traveller')}${T('Traveller')} · ${esc(t.from)}</p>
       <h2>${esc(t.name)}</h2><p class="span">${esc(T('In India {span}', { span: spanText(t.start, t.end, t.c) }))}</p>
@@ -630,7 +638,7 @@ const CARDS = {
       <h3>${T('Other travellers')}</h3><ul class="built">${others.map((o) => `<li><a href="#traveller/${o.id}">${esc(o.name)}</a> <span>${esc(spanText(o.start, o.end, o.c))}</span></li>`).join('')}</ul>`;
   },
   route(r) {
-    const places = r.paths.map((p) => p.filter(([n]) => !isSea(n) || n.startsWith('to ')).map(([n]) => esc(n)).join(' → '));
+    const places = pathsOf(r).map((p) => `${placesOf(p.pts, true).map(esc).join(' → ')}${p.from != null || p.to != null ? ` <span class="muted">(${esc(spanText(p.from ?? r.start, p.to ?? r.end))})</span>` : ''}`);
     const kin = ROUTES.filter((o) => o !== r && o.start < r.end && o.end > r.start);
     return `${back()}<p class="eyebrow">${icon('trade')}${T('Trade route')} · ${r.kind === 'sea' ? T('By sea') : T('By land')}</p>
       <h2>${esc(r.name)}</h2><p class="span">${esc(T('In use {span}', { span: spanText(r.start, r.end, r.c) }))}</p>

@@ -6,7 +6,7 @@ import { FAMILIES, STYLES, TERMS } from './styles.js';
 import { BATTLES } from './battles.js';
 import { ART } from './art.js';
 import { COINS } from './coins.js';
-import { TRAVELLERS, ROUTES } from './routes.js';
+import { TRAVELLERS, ROUTES, pathsOf } from './routes.js';
 import { TOURS } from './tours.js';
 import { T } from '../i18n.js';
 
@@ -45,8 +45,8 @@ export function buildIndex({ monuments, eras, formatYear, spanText }) {
     for (const w of a.works) add('art', T('Artwork'), w.name, `${a.name} · ${w.date} · ${w.where}`, `#art/${a.id}`, w.en || '');
   }
   add('art', T('Art'), T('Sculpture and painting'), T('{n} schools of Indian art', { n: ART.length }), '#art', 'art painting sculpture bronze');
-  for (const t of TRAVELLERS) add('traveller', T('Traveller'), t.name, `${t.from}, ${T('in India {span}', { span: spanText(t.start, t.end, t.c) })}`, `#traveller/${t.id}`, `${t.en || ''} ${t.account} ${t.stops.map(([n]) => n).join(' ')}`);
-  for (const r of ROUTES) add('trade', T('Trade route'), r.name, `${r.kind === 'sea' ? T('By sea') : T('By land')}, ${spanText(r.start, r.end, r.c)}`, `#route/${r.id}`, `trade ${r.en || ''} ${r.goods} ${r.paths.flat().map(([n]) => n).join(' ')}`);
+  for (const t of TRAVELLERS) add('traveller', T('Traveller'), t.name, `${t.from}, ${T('in India {span}', { span: spanText(t.start, t.end, t.c) })}`, `#traveller/${t.id}`, `${t.en || ''} ${t.account} ${t.stops.map(([n]) => n || '').join(' ')}`);
+  for (const r of ROUTES) add('trade', T('Trade route'), r.name, `${r.kind === 'sea' ? T('By sea') : T('By land')}, ${spanText(r.start, r.end, r.c)}`, `#route/${r.id}`, `trade ${r.en || ''} ${r.goods} ${pathsOf(r).flatMap((p) => p.pts).map(([n]) => n || '').join(' ')}`);
   for (const t of TOURS) add('tours', T('Tour'), t.name, t.summary, `#tour/${t.id}/1`, `tour ${t.en || ''}`);
   add('tours', T('Tours'), T('Tours and journeys'), T('Guided tours, travellers and trade routes'), '#tours', 'tour travellers trade routes');
   for (const m of monuments) add('monument', T('Monument'), m.name, `${m.place} · ${m.built}`, `#monument/${m.id}`, `${m.place} ${m.enPlace || ''} ${m.en || ''}`);

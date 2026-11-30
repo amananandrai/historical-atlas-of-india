@@ -35,7 +35,7 @@ export const TOURS = [
     id: 'pilgrims', name: 'Pilgrims’ India',
     summary: 'The Buddhist world of north India through the eyes of two Chinese monks, three centuries apart.',
     steps: [
-      { year: -250, title: 'Sanchi', text: 'Ashoka builds the first stupas over the Buddha’s relics. Their gateways, carved later, tell his life without ever showing him.', open: 'art/early-buddhist', layers: ['art'] },
+      { year: -250, title: 'Sanchi', text: 'Ashoka builds the first stupas over the Buddha’s relics. Their gateways, carved later, tell his life without ever showing him.', open: 'monument/sanchi-stupa' },
       { year: 127, title: 'Kanishka and the Silk Road', text: 'Under the Kushans, the passes of the north-west join India to the Silk Road, and Buddhism begins its journey to China.', open: 'route/silk-road', layers: ['trade'] },
       { year: 405, title: 'Faxian walks to India', text: 'Faxian crosses the mountains to find the monastic rules. He finds the Gupta lands peaceful, with free hospitals at Pataliputra.', open: 'traveller/faxian', layers: ['travellers'] },
       { year: 450, title: 'The Gupta Buddha', text: 'At Sarnath and Mathura, sculptors give the Buddha the calm, inward face that becomes the model across Asia.', open: 'art/gupta-sculpture', layers: ['art'] },
