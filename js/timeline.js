@@ -4,9 +4,12 @@
 // (a pin opens the monument's 3D model on the monuments site). Rulers, dynasties, styles, battles,
 // schools of art, travellers and routes open in the side card, each at its own address: #ruler/akbar,
 // #dynasty/chola, #style/mughal, #battle/plassey, #art/pahari, #traveller/xuanzang, #route/silk-road,
-// Guided tours step through the map at #tour/<id>/<step>. The homepage (#home) and the section pages
-// (#dynasties, #styles, #monuments, #battles, #art, #tours, #glossary, #sources) fill the window in place
-// of the map; see "the homepage and the section pages" below.
+// The map serves three views. On the atlas's own (#map, #<year>) it is all India, with every layer. A
+// dynasty (#dynasty/chola, #ruler/akbar) has a view of its own, in which only what is the dynasty's is
+// shown and every other power is greyed. A tour (#tour/<id>/<step>) fills the window and shows only what
+// each step is about. A journey or a route opens alone on the atlas's map. See "scenes" below.
+// The homepage (#home) and the section pages (#dynasties, #tours, #explore, #monuments, …) fill the
+// window in place of the map; the glossary, the sources and the note about the atlas are reference.html.
 import { MONUMENTS, MONUMENTS_SITE } from './monuments.js';
 import { icon } from './icons.js';
 import { ERAS } from './timeline-data.js';
@@ -332,7 +335,7 @@ function drawCapitals(year) {
     const [x, y] = project(c.lat, c.lng);
     // Where a dynasty has no territory of its own on the map, a ring marks where it was seated.
     if (scene && scene.seats) capitalsG.appendChild(anchor(el('circle', { class: 'seat', cx: x, cy: y, r: 22 }), x, y));
-    const a = anchor(el('a', { href: `#dynasty/${c.dynasty.id}`, class: 'capital', 'aria-label': T('{name}, capital of the {dynasty}', { name: c.name, dynasty: c.dynasty.name }) }), x, y);
+    const a = anchor(el('a', { href: `#dynasty/${c.dynasty.id}/${year}`, class: 'capital', 'aria-label': T('{name}, capital of the {dynasty}', { name: c.name, dynasty: c.dynasty.name }) }), x, y);
     const pts = [...Array(10)].map((_, k) => { const r = k % 2 ? 2.4 : 5.6, t = (Math.PI / 5) * k - Math.PI / 2; return `${(x + r * Math.cos(t)).toFixed(1)},${(y + r * Math.sin(t)).toFixed(1)}`; }).join(' ');
     a.appendChild(el('polygon', { points: pts }));
     if (scene) noteBoxes.push([x * noteScale + 7, y * noteScale - 10, c.name.length * 6.5 + 10]);
@@ -600,7 +603,7 @@ function drawRuling(year) {
   $('c-ruling').innerHTML = ds.map((d) => {
     const r = rulerAt(d, year);
     const lane = LANES.find((l) => l.id === d.lane).name;
-    return `<li><span class="lane-tag">${esc(lane)}</span><span><a href="#dynasty/${d.id}">${esc(d.name)}</a>${r ? ` · <a href="#ruler/${r.id}">${esc(r.name)}</a>` : ''}</span></li>`;
+    return `<li><span class="lane-tag">${esc(lane)}</span><span><a href="#dynasty/${d.id}/${year}">${esc(d.name)}</a>${r ? ` · <a href="#ruler/${r.id}">${esc(r.name)}</a>` : ''}</span></li>`;
   }).join('');
 }
 
@@ -978,13 +981,15 @@ pageEl.addEventListener('click', (ev) => {
 });
 
 const narrow = matchMedia('(max-width: 900px)');
-function openDetail(html) {
+function openDetail(html, { reveal: bring = true } = {}) {
   detail.innerHTML = html;
   detail.hidden = false;
   eraCard.hidden = true;
   $('tl-card').scrollTop = 0;
-  // On a phone the card sits below the map: bring it into view.
-  if (narrow.matches) detail.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  // On a phone the card sits below the map: bring it into view. A dynasty's view opens on its map instead.
+  if (!narrow.matches) return;
+  if (bring) detail.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  else scrollTo(0, 0);
 }
 function closeDetail() {
   detail.hidden = true;
@@ -1043,6 +1048,7 @@ function show(pos, { url = true, exact, keep = false, focus = null } = {}) {
   const i = eraAt(pos), era = ERAS[i], year = exact ?? yearAt(pos);
   // Moving the slider leaves a journey's or a route's own view for the map of all India.
   if (!keep && scene) leaveScene(500);
+  if (!keep && document.body.dataset.view === 'map' && compareB == null) setView('map', 'map');
   current.year = year;
   current.focus = focus;
   $('tl-year').textContent = formatYear(year);
@@ -1141,7 +1147,7 @@ function fitOptions() {
     if (narrow.matches) inset.bottom = cap.offsetHeight + 16; else inset.left = cap.offsetWidth + 40;
   }
   if (view === 'dynasty') { inset.bottom = 76; inset.top = 70; }
-  return { inset, minSize: scene && (scene.fit === 'points' || scene.seats) ? 300 : 130, maxZoom: 6 };
+  return { inset, minSize: scene && (scene.fit === 'points' || (scene.fit === 'territory' && !mainMap.lit.length)) ? 300 : 130, maxZoom: 6 };
 }
 function fitScene(duration = 900) {
   if (!scene || !scene.box) return;
@@ -1303,7 +1309,11 @@ function dynastyYear(d, asked) {
     const a = Math.max(d.start, m.from ?? e.start), b = Math.min(d.end, (ms[i + 1] && ms[i + 1].from) ?? e.end), mid = Math.round((a + b) / 2);
     if (b > a && hasTerritory(m, d.id, mid) && (!best || b - a > best[0])) best = [b - a, mid];
   });
-  return best ? best[1] : Math.round(d.start + Math.min(60, (d.end - d.start) / 2));
+  if (best) return best[1];
+  // With no territory to show, a year in which it had a capital to mark.
+  const y = Math.round(d.start + Math.min(60, (d.end - d.start) / 2));
+  const seated = (v) => d.capitals.some(([, , , from = d.start, to = d.end]) => v >= from && v <= to);
+  return seated(y) || !d.capitals.length ? y : Math.min(d.end, (d.capitals[0][3] ?? d.start) + 10);
 }
 
 /* ---------- a dynasty's own view ---------- */
@@ -1341,7 +1351,7 @@ function openDynasty(d, asked, ruler) {
   $('dy-to').textContent = d.end >= NOW ? T('today') : formatYear(d.end);
   $('dy-legend-name').textContent = d.name;
   const year = ruler ? Math.max(d.start, Math.min(d.end, ruler.start)) : dynastyYear(d, asked);
-  openDetail(ruler ? CARDS.ruler(ruler) : CARDS.dynasty(d));
+  openDetail(ruler ? CARDS.ruler(ruler) : CARDS.dynasty(d), { reveal: !!ruler && !fresh });
   showDynastyYear(d, year, { fresh, url: !ruler });
 }
 dyRange.addEventListener('input', () => { if (dyOpen) showDynastyYear(dyOpen, +dyRange.value); });

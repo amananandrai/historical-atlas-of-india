@@ -22,6 +22,12 @@ map opens its 3D model on the [monuments site](https://monuments-of-india-nu.ver
 | Stories | 8 guided tours, 11 travellers' journeys and 8 trade routes |
 | Sources | 34, each listed with what it is used for |
 
+**Four parts.** The menu has *India through time* (one map of the whole subcontinent with the year
+slider), *Dynasties* (one dynasty at a time, in a view of its own), *Tours* (stories told on the map
+a step at a time) and *Explore* (the monuments, styles, battles, art, coins, travellers and trade
+routes as lists). The glossary, the sources and a note about the atlas are apart, on a plain
+**Reference** page (`reference.html`).
+
 **The map.** Drag the slider and the borders change. Before 1800 they are drawn after C. Collin
 Davies's historical atlas and the evidence of each era. Eight snapshots, from 1022 to 1856, are
 traced from Joppen's atlas of 1914. Then come the provinces and princely states of 1939 and 1947,
@@ -29,7 +35,12 @@ and every reorganisation of the Republic's states down to today's 28 states and 
 territories. Layers show the monuments, capitals, battles, centres of art, travellers and trade
 routes, and **Compare** puts two years side by side with what changed between them.
 
-**Rulers and dynasties.** Each dynasty has a card with its capitals, its rulers on a reign
+**Rulers and dynasties.** A dynasty opens in its own view. The map zooms to its territory, which
+keeps its colour while every other power of the time is greyed and unnamed, and shows only its own
+capitals, monuments, battles, art, travellers and roads; a bar under the map moves through the
+dynasty's years. Which territory belongs to which dynasty is in `js/atlas/polities.js`. About half
+the dynasties never have a border of their own on any map, and their view rings the capital
+instead. Beside the map is the dynasty's card, with its capitals, its rulers on a reign
 timeline and, where the atlas has them, its monuments, battles, art and coins. Each ruler has a card
 with their reign and, where known, their title and a note, with any coins or paintings of their
 reign. The era card lists who ruled in the chosen year,
@@ -44,18 +55,31 @@ best-known works, with where they are now. The pictures come from the Cleveland 
 the Metropolitan Museum of Art and the Smithsonian, and some coins from Wikimedia Commons, each
 credited and linked to its record.
 
+**Tours.** A tour fills the window. Each step zooms the map to its place and shows only what the
+step is about (a monument and its builders' territory, a battle and the powers that fought it, a
+journey with its places named), and lines draw themselves in. Nothing moves until the reader asks:
+Next, Back, the dots, or the arrow keys. Readers who ask for reduced motion get no animation.
+
+**Travellers and trade routes.** Each opens alone on the map with its places named. A line is a
+smooth curve through the places an account names and through unnamed shaping points that keep a
+road to its pass or valley and a sea lane off the land; `node tools/check-atlas.mjs` fails if a sea
+leg crosses land. A port or a road appears from the year it was opened (the Cape route reaches
+Madras in 1639 and Calcutta in 1690). The lines are the atlas's reading of the accounts, not
+surveys, and the shaping points between named places have not each been checked against the texts.
+
 **Hindi** (हिन्दी, the button in the header, or `?lang=hi`). The whole atlas is in Hindi, from the
 interface and the eras to every name and description. Citations, licence terms and the place
 names on the map stay as published. The Hindi is machine-written, and a Hindi reader's corrections are welcome.
 
 **Search and links.** Search finds rulers, dynasties, places, styles, battles, works, monuments
 and years (`1605`, `250 BCE`) in either script; press `/` to start. Everything has its own
-address, such as `#1605`, `#ruler/akbar`, `#dynasty/chola`, `#monument/taj-mahal` or
-`#compare/1605/1805`.
+address, such as `#1605`, `#ruler/akbar`, `#dynasty/chola` (or `#dynasty/chola/1025` for a year),
+`#tour/first-empire/2`, `#traveller/xuanzang`, `#monument/taj-mahal` or `#compare/1605/1805`. The
+older addresses `#glossary`, `#sources` and `#term/jali` lead on to the Reference page.
 
 ## Sources
 
-The atlas's **Sources** page (`#sources`) lists every source with what it is used for. In short:
+The atlas's **Sources** (`reference.html#sources`) list every source with what it is used for. In short:
 
 - **Borders:** C. Collin Davies, *An Historical Atlas of the Indian Peninsula* (1949), followed by
   eye, and C. Joppen, *Historical Atlas of India* (1914, public domain), traced. Each era's card

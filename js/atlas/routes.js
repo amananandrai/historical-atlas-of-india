@@ -15,6 +15,8 @@
 //
 // The lines are the atlas's reading of the sources, not surveys: between two named places a road is
 // taken along the pass, river or coast that the journey is known or generally held to have followed.
+// The named places and their order follow the accounts as they are generally summarised; the unnamed
+// shaping points were placed by hand and have not each been checked against the translations below.
 //
 // Sources: the travellers' own accounts in standard translations (J. W. McCrindle, Ancient India as
 // Described by Megasthenes and Arrian, 1877; James Legge, A Record of Buddhistic Kingdoms, 1886;

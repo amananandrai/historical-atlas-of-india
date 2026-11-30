@@ -666,3 +666,15 @@ body[data-view="tour"] .tour-cap {
 .tl-map .note.road-name { fill: var(--route); }
 .tl-stage[data-scene="dynasty"] .polity.lit .tint { fill: var(--accent); stroke: var(--accent); }
 body[data-view="dynasty"] .tl-era { display: none; }
+
+@media (max-width: 900px) {
+  /* The menu takes a line of its own and wraps; its icons give way to the words. */
+  .tl-nav { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; gap: 5px; }
+  .tl-nav .btn .ic { display: none; }
+  .tl-nav .btn { padding: 0 9px; font-size: 13.5px; }
+  /* On the map of a tour or a dynasty, names are a little larger than the small map would make them. */
+  .tl-stage.focused .note, .tl-stage.focused .capital-name { font-size: 15px; }
+  .tl-stage.focused .lab.main { font-size: 19px; }
+}
+.tour-cap .tour-nav .btn { white-space: nowrap; flex: none; }
+.tour-cap .tour-dots { flex: 1; }
