@@ -4,9 +4,12 @@
 // (a pin opens the monument's 3D model on the monuments site). Rulers, dynasties, styles, battles,
 // schools of art, travellers and routes open in the side card, each at its own address: #ruler/akbar,
 // #dynasty/chola, #style/mughal, #battle/plassey, #art/pahari, #traveller/xuanzang, #route/silk-road,
-// Guided tours step through the map at #tour/<id>/<step>. The homepage (#home) and the section pages
-// (#dynasties, #styles, #monuments, #battles, #art, #tours, #glossary, #sources) fill the window in place
-// of the map; see "the homepage and the section pages" below.
+// The map serves three views. On the atlas's own (#map, #<year>) it is all India, with every layer. A
+// dynasty (#dynasty/chola, #ruler/akbar) has a view of its own, in which only what is the dynasty's is
+// shown and every other power is greyed. A tour (#tour/<id>/<step>) fills the window and shows only what
+// each step is about. A journey or a route opens alone on the atlas's map. See "scenes" below.
+// The homepage (#home) and the section pages (#dynasties, #tours, #explore, #monuments, …) fill the
+// window in place of the map; the glossary, the sources and the note about the atlas are reference.html.
 import { MONUMENTS, MONUMENTS_SITE } from './monuments.js';
 import { icon } from './icons.js';
 import { ERAS } from './timeline-data.js';
@@ -18,15 +21,17 @@ import { ART, ART_KINDS, artOf, artAt } from './atlas/art.js';
 import { COINS, coinsOf } from './atlas/coins.js';
 import { PORTRAITS, portraitsOf } from './atlas/portraits.js';
 import { VIEWS, viewsOf } from './atlas/views.js';
-import { TRAVELLERS, ROUTES, routesOf } from './atlas/routes.js';
+import { TRAVELLERS, ROUTES, routesOf, pathsAt, pathsOf, stopAt, isStop, placesOf } from './atlas/routes.js';
+import { smoothPath, bboxOfPath, unionBounds } from './map/geo.js';
+import { createCamera } from './map/camera.js';
+import { setDynasties, keyOf, dynastiesOf, hasTerritory } from './atlas/polities.js';
 import { TOURS } from './atlas/tours.js';
-import { SOURCES, NOT_YET, ISSUES } from './atlas/sources.js';
 import { buildIndex, search, parseYear } from './atlas/search.js';
 import { HI, T, yearText as formatYear, localise, localisePage } from './i18n.js';
 
 // In Hindi, the names, the eras' text and every description are put in place before anything is drawn.
 localise({ monuments: MONUMENTS, dynasties: DYNASTIES, rulers: RULERS, styles: STYLES, families: FAMILIES, lanes: LANES, artKinds: ART_KINDS, eras: ERAS, mapsOf: (e) => e.maps || (e.map ? [e.map] : []),
-  terms: TERMS, battles: BATTLES, art: ART, travellers: TRAVELLERS, routes: ROUTES, tours: TOURS, sources: SOURCES, coins: COINS, portraits: PORTRAITS, views: VIEWS });
+  terms: TERMS, battles: BATTLES, art: ART, travellers: TRAVELLERS, routes: ROUTES, tours: TOURS, coins: COINS, portraits: PORTRAITS, views: VIEWS });
 localisePage(document);
 
 const TYPES = { sacred: T('Temples & shrines'), fort: T('Forts & palaces'), memorial: T('Tombs & memorials'), civic: T('Civic & engineering') };
@@ -122,6 +127,11 @@ const posOf = (year) => {
 const layers = { borders: true, monuments: true, capitals: false, battles: true, art: false, travellers: false, trade: false };
 try { Object.assign(layers, JSON.parse(localStorage.getItem('atlas-layers') || '{}')); } catch (e) { /* private window */ }
 let styleFilter = null;          // a style id: only its monuments are pinned
+// A focused view of the map: a dynasty's own view, a tour step, or one journey or route. It names what is
+// to be seen (see dynastyScene, tourScene and lineScene below) and the layer switches are set aside; null
+// is the atlas's overview of all India.
+let scene = null;
+setDynasties(DYNASTIES);
 
 /* ---------- the map ---------- */
 const svg = $('tl-map');
@@ -143,9 +153,15 @@ svg.innerHTML = `
   <g id="tl-capitals"></g>
   <g id="tl-art"></g>
   <g id="tl-battles"></g>
-  <g id="tl-pins"></g>`;
-const fillsG = $('tl-fills'), labelsG = $('tl-labels'), pinsG = $('tl-pins'), capitalsG = $('tl-capitals'), battlesG = $('tl-battles'), artG = $('tl-art'), routesG = $('tl-routes'), journeysG = $('tl-journeys');
+  <g id="tl-pins"></g>
+  <g id="tl-notes"></g>
+  <g id="tl-masks"></g>`;
+const fillsG = $('tl-fills'), labelsG = $('tl-labels'), pinsG = $('tl-pins'), capitalsG = $('tl-capitals'), battlesG = $('tl-battles'), artG = $('tl-art'), routesG = $('tl-routes'), journeysG = $('tl-journeys'), notesG = $('tl-notes'), masksG = $('tl-masks');
 const todayPath = svg.querySelector('.today');
+const FRAME = { x: 0, y: 0, w: TMAP.width, h: TMAP.height };
+const camera = createCamera(svg, FRAME, reduceMotion);
+// A marker or a name keeps its size on screen when the map zooms: it is scaled about its own point.
+const anchor = (node, x, y) => { node.classList.add('mk'); node.style.transformOrigin = `${(+x).toFixed(1)}px ${(+y).toFixed(1)}px`; return node; };
 const tip = $('tl-tip');
 
 function showTip(anchor, html) {
@@ -171,6 +187,7 @@ const pins = MONUMENTS.map((m) => {
   const [x, y] = project(m.lat, m.lng);
   const a = el('a', { href: `${MONUMENTS_SITE}/#${m.id}`, class: `pin t-${m.type}`, 'aria-label': T('{name}, {place}, {built}. Open the 3D model', { name: m.name, place: m.place, built: m.built }) });
   a.appendChild(el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 3 }));
+  anchor(a, x, y);
   const st = styleOf(m.id), by = builder.get(m.id);
   withTip(a, () => `<strong>${esc(m.name)}</strong><span>${esc(m.place)} · ${esc(m.built)}</span>`
     + `<span>${esc(st ? st.name : TYPES[m.type])}${by ? ` · ${esc(by.ruler ? T('under {ruler}', { ruler: by.ruler.name }) : by.dynasty.builtAs || by.dynasty.name)}` : ''}</span><span>${T('Open in 3D')}</span>`);
@@ -201,38 +218,53 @@ function fetchSets(map) {
 }
 
 // Draws a map's borders, labels and key into a target: the main map, or one side of the compare view.
-function paint(to, map) {
+// In a scene whose borders are 'focus', only the territories of the scene's dynasties keep their colour
+// and are named; every other is a plain grey with no name. `year` picks which house holds a territory.
+function paint(to, map, sc = null, year = 0) {
   to.fills.replaceChildren();
   to.labels.replaceChildren();
-  if (to.key) { to.key.replaceChildren(); to.key.hidden = !(map && map.key); }
+  to.lit = [];
+  if (to.key) { to.key.replaceChildren(); to.key.hidden = !(map && map.key) || !!sc; }
   // India's boundary today stays as a dashed reference, unless the map is drawn from it.
   to.today.style.display = map && (map.units || (map.fills || []).some(([s]) => s === 'india')) ? 'none' : '';
   if (!map) return;
   fetchSets(map);
+  const focus = sc && sc.borders === 'focus';
   // `units` or `plate` names a set of shapes, each with its label point.
   const set = setOf(map), units = set && Array.isArray(sets[set]) ? sets[set] : [];
-  const fills = [...(map.fills || []), ...units.map(([shape, cls, name, note]) => [shape, cls, note && note !== name && note !== 'main' ? `${name} (${note})` : name])];
-  for (const [shape, cls, name] of fills) {
+  const fills = [...(map.fills || []).map(([shape, cls, name]) => [shape, cls, name, name]), ...units.map(([shape, cls, name, note, lat, lng]) => [shape, cls, note && note !== name && note !== 'main' ? `${name} (${note})` : name, name, lat, lng])];
+  for (const [shape, cls, title, name, lat, lng] of fills) {
     if (!TMAP.shapes[shape]) continue;            // still on its way
-    const g = el('g', { class: `polity ${cls}` });
+    const lit = focus && dynastiesOf(map, keyOf(map, shape, name), cls, year).some((id) => sc.dynasties.has(id));
+    const g = el('g', { class: `polity ${cls}${focus && !lit ? ' dim' : ''}${lit ? ' lit' : ''}` });
     g.appendChild(el('path', { class: 'tint', d: TMAP.shapes[shape] }));
-    g.appendChild(el('path', { class: 'hatched', d: TMAP.shapes[shape], fill: `url(#hatch-${cls})` }));
-    g.appendChild(el('title', {}, name));
+    if (!focus) {
+      g.appendChild(el('path', { class: 'hatched', d: TMAP.shapes[shape], fill: `url(#hatch-${cls})` }));
+      g.appendChild(el('title', {}, title));
+    }
+    if (lit) {
+      const box = bboxOfPath(TMAP.shapes[shape], FRAME);
+      to.lit.push(box);
+      // Named at its own label point, or else in the middle of what is on the map.
+      const [x, y] = lat != null ? project(lat, lng) : [box.x + box.w / 2, box.y + box.h / 2];
+      if (!map.units) to.labels.appendChild(anchor(el('text', { class: 'lab main', x, y, 'text-anchor': 'middle' }, name), x, y));
+    }
     to.fills.appendChild(g);
   }
+  if (sc && !(sc.borders === 'all' && sc.mapLabels)) return;
   const unitLabels = units.filter((u) => u.length > 4 && !(map.unlabelled || []).includes(u[2]))
     .map(([, cls, name, note, lat, lng]) => [name, lat, lng, map.plate ? (note === 'main' ? 'main' : 'in') : (map.unitKinds || {})[cls] || 'unit']);
   for (const [name, lat, lng, kind] of [...unitLabels, ...(map.labels || [])]) {
     const [x, y] = project(lat, lng);
     if (kind.startsWith('city')) {
       const left = kind === 'city-left';
-      to.labels.appendChild(el('rect', { class: 'city-dot', x: x - 2.2, y: y - 2.2, width: 4.4, height: 4.4 }));
-      to.labels.appendChild(el('text', { class: 'lab city', x: x + (left ? -5.5 : 5.5), y: y + 3.4, 'text-anchor': left ? 'end' : 'start' }, name));
+      to.labels.appendChild(anchor(el('rect', { class: 'city-dot', x: x - 2.2, y: y - 2.2, width: 4.4, height: 4.4 }), x, y));
+      to.labels.appendChild(anchor(el('text', { class: 'lab city', x: x + (left ? -5.5 : 5.5), y: y + 3.4, 'text-anchor': left ? 'end' : 'start' }, name), x, y));
       continue;
     }
     // A long name breaks into two lines.
     const words = name.split(' '), two = words.length > 1 && name.length > (kind === 'main' ? 16 : 14);
-    const t = el('text', { class: `lab ${kind}`, x, y, 'text-anchor': 'middle' });
+    const t = anchor(el('text', { class: `lab ${kind}`, x, y, 'text-anchor': 'middle' }), x, y);
     if (two) {
       const half = Math.ceil(words.length / 2);
       t.appendChild(el('tspan', { x, dy: '-0.55em' }, words.slice(0, half).join(' ')));
@@ -240,7 +272,7 @@ function paint(to, map) {
     } else t.textContent = name;
     to.labels.appendChild(t);
   }
-  if (to.key) for (const [cls, text] of map.key || []) {
+  if (to.key && !sc) for (const [cls, text] of map.key || []) {
     const li = document.createElement('li');
     li.innerHTML = `<span class="swatch ${cls}"></span>${esc(text)}`;
     to.key.appendChild(li);
@@ -248,43 +280,65 @@ function paint(to, map) {
 }
 
 let shownMap;
-const mainMap = { fills: fillsG, labels: labelsG, key: keyG, today: todayPath };
+const mainMap = { fills: fillsG, labels: labelsG, key: keyG, today: todayPath, lit: [] };
 function drawMap(map) {
-  if (map === shownMap) return;
-  shownMap = map;
-  paint(mainMap, map);
+  // A scene's map is drawn afresh each time: which territories are lit changes with the year.
+  if (map === shownMap && !scene) return;
+  shownMap = scene ? undefined : map;
+  sceneMap = map;
+  paint(mainMap, map, scene, current.year);
 }
-whenLoaded.push((path) => { if (shownMap && filesOf(shownMap).includes(path)) { const m = shownMap; shownMap = undefined; drawMap(m); } });
+let sceneMap;
+whenLoaded.push((path) => {
+  if (scene && sceneMap && filesOf(sceneMap).includes(path)) { render(); return fitScene(600); }
+  if (shownMap && filesOf(shownMap).includes(path)) { const m = shownMap; shownMap = undefined; drawMap(m); }
+});
+
+// Names written beside the things a scene shows: monuments, battles and the places of a journey. A name
+// that would sit on top of one already written is left out. Sizes are in screen pixels, at the zoom the
+// camera is going to (`noteScale`, pixels per map unit).
+let noteScale = 1, noteBoxes = [];
+function note(x, y, text, cls = '') {
+  const w = text.length * 6.2 + 10, h = 13, bx = x * noteScale + 7, by = y * noteScale - 10;
+  if (noteBoxes.some((b) => bx < b[0] + b[2] && bx + w > b[0] && by < b[1] + h && by + h > b[1])) return;
+  noteBoxes.push([bx, by, w]);
+  notesG.appendChild(anchor(el('text', { class: `lab note ${cls}`, x: x + 6, y: y + 3.5 }, text), x, y));
+}
 
 function drawPins(year, era) {
   const frag = document.createDocumentFragment();
   let standing = 0;
   for (const p of pins) {
     if (p.m.year > year) break;
-    if (styleFilter && p.style !== styleFilter) continue;
+    if (scene ? !scene.monuments.has(p.m.id) : styleFilter && p.style !== styleFilter) continue;
     standing++;
-    const fresh = p.m.year >= era.start;
+    const fresh = scene ? true : p.m.year >= era.start;
     p.a.classList.toggle('fresh', fresh);
     p.circle.setAttribute('r', fresh ? 4.6 : 2.6);
     frag.appendChild(p.a);          // sorted by year, so the era's own pins are drawn on top
+    if (scene && scene.names) { const [x, y] = project(p.m.lat, p.m.lng); note(x, y, p.m.name, 'pin-name'); }
   }
-  if (layers.monuments) pinsG.replaceChildren(frag); else pinsG.replaceChildren();
+  if (scene || layers.monuments) pinsG.replaceChildren(frag); else pinsG.replaceChildren();
   return standing;
 }
 
 // A small star for each capital in use that year; it opens its dynasty.
 function drawCapitals(year) {
   capitalsG.replaceChildren();
-  if (!layers.capitals) return;
+  if (scene ? !scene.capitals : !layers.capitals) return;
   const seen = new Set();
   for (const c of capitalsAt(year)) {
+    if (scene && !scene.dynasties.has(c.dynasty.id)) continue;
     const key = `${c.lat},${c.lng}`;
     if (seen.has(key)) continue;
     seen.add(key);
     const [x, y] = project(c.lat, c.lng);
-    const a = el('a', { href: `#dynasty/${c.dynasty.id}`, class: 'capital', 'aria-label': T('{name}, capital of the {dynasty}', { name: c.name, dynasty: c.dynasty.name }) });
+    // Where a dynasty has no territory of its own on the map, a ring marks where it was seated.
+    if (scene && scene.seats) capitalsG.appendChild(anchor(el('circle', { class: 'seat', cx: x, cy: y, r: 22 }), x, y));
+    const a = anchor(el('a', { href: `#dynasty/${c.dynasty.id}/${year}`, class: 'capital', 'aria-label': T('{name}, capital of the {dynasty}', { name: c.name, dynasty: c.dynasty.name }) }), x, y);
     const pts = [...Array(10)].map((_, k) => { const r = k % 2 ? 2.4 : 5.6, t = (Math.PI / 5) * k - Math.PI / 2; return `${(x + r * Math.cos(t)).toFixed(1)},${(y + r * Math.sin(t)).toFixed(1)}`; }).join(' ');
     a.appendChild(el('polygon', { points: pts }));
+    if (scene) noteBoxes.push([x * noteScale + 7, y * noteScale - 10, c.name.length * 6.5 + 10]);
     a.appendChild(el('text', { class: 'lab capital-name', x: x + 7, y: y + 3.5 }, c.name));
     withTip(a, () => `<strong>${esc(c.name)}</strong><span>${esc(T('Capital of the {dynasty}', { dynasty: c.dynasty.name }))}</span><span>${T('Open the dynasty')}</span>`);
     capitalsG.appendChild(a);
@@ -294,11 +348,12 @@ function drawCapitals(year) {
 // Battles of the era fought by the chosen year, each a crossed mark.
 function drawBattles(year, era, focus) {
   battlesG.replaceChildren();
-  if (!layers.battles) return;
+  if (!scene && !layers.battles) return;
   for (const b of BATTLES) {
-    if (b.year < era.start || b.year > year || b.year > era.end) continue;
+    if (scene ? !scene.battles.has(b.id) || b.year > year : b.year < era.start || b.year > year || b.year > era.end) continue;
     const [x, y] = project(b.lat, b.lng);
-    const a = el('a', { href: `#battle/${b.id}`, class: `battle${b.id === focus ? ' focus' : ''}`, 'aria-label': `${b.name}, ${formatYear(b.year)}` });
+    const a = anchor(el('a', { href: `#battle/${b.id}`, class: `battle${b.id === focus ? ' focus' : ''}`, 'aria-label': `${b.name}, ${formatYear(b.year)}` }), x, y);
+    if (scene && scene.names) note(x + 3, y, b.name, 'battle-name');
     a.appendChild(el('circle', { cx: x, cy: y, r: 6.5 }));
     a.appendChild(el('path', { d: `M${x - 3.3} ${y - 3.3}L${x + 3.3} ${y + 3.3}M${x + 3.3} ${y - 3.3}L${x - 3.3} ${y + 3.3}` }));
     withTip(a, () => `<strong>${esc(b.name)}</strong><span>${b.c ? T('c. ') : ''}${esc(formatYear(b.year))} · ${esc(b.sides)}</span><span>${T('Open the battle')}</span>`);
@@ -310,14 +365,15 @@ function drawBattles(year, era, focus) {
 // open for painting. A centre shared by two schools gets one mark per school, side by side.
 function drawArt(year, focus) {
   artG.replaceChildren();
-  if (!layers.art) return;
+  if (!scene && !layers.art) return;
   const used = new Map();
-  for (const s of artAt(year)) {
+  for (const s of scene ? ART.filter((a) => scene.art.has(a.id) && a.start <= year) : artAt(year)) {
     for (const [name, lat, lng] of s.centres) {
       const key = `${lat},${lng}`, n = used.get(key) || 0;
       used.set(key, n + 1);
       const [px, py] = project(lat, lng), x = px + n * 9, y = py;
-      const a = el('a', { href: `#art/${s.id}`, class: `art k-${s.kind}${s.id === focus ? ' focus' : ''}`, 'aria-label': T('{place}: {school}, {kind}', { place: name, school: s.name, kind: kindName(s.kind) }) });
+      const a = anchor(el('a', { href: `#art/${s.id}`, class: `art k-${s.kind}${s.id === focus ? ' focus' : ''}`, 'aria-label': T('{place}: {school}, {kind}', { place: name, school: s.name, kind: kindName(s.kind) }) }), px, py);
+      if (scene && scene.names) note(x + 2, y, name, 'art-name');
       a.appendChild(el('path', { d: `M${x} ${y - 5.5}L${x + 5.5} ${y}L${x} ${y + 5.5}L${x - 5.5} ${y}Z` }));
       withTip(a, () => `<strong>${esc(s.name)}</strong><span>${esc(ART_KINDS.find((k) => k.id === s.kind).name)} · ${esc(name)}</span><span>${esc(spanText(s.start, s.end, s.c))}</span><span>${T('Open the school')}</span>`);
       artG.appendChild(a);
@@ -326,19 +382,43 @@ function drawArt(year, focus) {
 }
 
 // Trade routes in use in the chosen year, as lines: solid for roads, dashed for sea lanes.
-const linePath = (pts) => pts.map(([, lat, lng], i) => { const [x, y] = project(lat, lng); return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; }).join('');
-const isSea = (name) => name.startsWith('to ') || /^(off |Bay of|Gulf of)/.test(name);
+// A line is one smooth curve through its points; the unnamed ones only shape it (js/atlas/routes.js).
+const linePath = (pts) => smoothPath(pts.map(([, lat, lng]) => project(lat, lng)));
+// A dot at each place of a line that is shown in the year, once each.
+function stopDots(to, pts, year, r = 2.6, cls = 'stop-name') {
+  const seen = new Set();
+  for (const p of pts) {
+    if (!isStop(p) || !stopAt(p, year) || seen.has(p[0])) continue;
+    seen.add(p[0]);
+    const [x, y] = project(p[1], p[2]);
+    to.appendChild(anchor(el('circle', { class: 'stop', cx: x.toFixed(1), cy: y.toFixed(1), r }), x, y));
+    if (scene && scene.names) note(x, y, p[0], cls);
+  }
+}
+// In a scene that has just opened, a line draws itself in from its first place: the group is shown
+// through a mask whose own copy of the line is drawn by css/timeline.css (.reveal).
+let maskN = 0;
+function reveal(group, ds) {
+  if (!stage.classList.contains('anim') || reduceMotion) return;
+  const id = `reveal-${++maskN}`, m = el('mask', { id, maskUnits: 'userSpaceOnUse', x: -1200, y: -400, width: 3200, height: 1600 });
+  ds.forEach((d, i) => m.appendChild(el('path', { class: 'reveal', d, pathLength: 1, style: `animation-delay: ${0.5 + i * 0.25}s` })));
+  masksG.appendChild(m);
+  group.setAttribute('mask', `url(#${id})`);
+}
 function drawRoutes(year, focus) {
   routesG.replaceChildren();
-  if (!layers.trade) return;
+  if (!scene && !layers.trade) return;
   for (const r of ROUTES) {
-    if (year < r.start || year > r.end) continue;
+    if (year < r.start || year > r.end || (scene && !scene.routes.has(r.id))) continue;
     const a = el('a', { href: `#route/${r.id}`, class: `route k-${r.kind}${r.id === focus ? ' focus' : ''}`, 'aria-label': T('{name}, trade route', { name: r.name }) });
-    for (const pts of r.paths) {
-      const d = linePath(pts);
-      a.appendChild(el('path', { class: 'hit', d }));
-      a.appendChild(el('path', { class: 'line', d }));
+    const g = a.appendChild(el('g')), ds = pathsAt(r, year).map(({ pts }) => linePath(pts));
+    for (const d of ds) {
+      g.appendChild(el('path', { class: 'hit', d }));
+      g.appendChild(el('path', { class: 'line', d }));
     }
+    // The places of a route are dotted only when it is the one opened: seven routes' worth would crowd the map.
+    if (r.id === focus || scene) for (const { pts } of pathsAt(r, year)) stopDots(g, pts, year, 2.2, 'road-name');
+    reveal(g, ds);
     withTip(a, () => `<strong>${esc(r.name)}</strong><span>${r.kind === 'sea' ? T('Sea route') : T('Road')} · ${esc(spanText(r.start, r.end, r.c))}</span><span>${esc(r.goods)}</span><span>${T('Open the route')}</span>`);
     routesG.appendChild(a);
   }
@@ -349,24 +429,20 @@ function drawRoutes(year, focus) {
 const LINGER = 25;
 function drawJourneys(year, focus) {
   journeysG.replaceChildren();
-  if (!layers.travellers) return;
+  if (!scene && !layers.travellers) return;
   for (const t of TRAVELLERS) {
-    if (year < t.start || year > t.end + LINGER) continue;
-    const past = year > t.end && t.id !== focus;
+    if (scene ? !scene.travellers.has(t.id) || year < t.start : year < t.start || year > t.end + LINGER) continue;
+    const past = year > t.end && t.id !== focus && !scene;
     const a = el('a', { href: `#traveller/${t.id}`, class: `journey${past ? ' past' : ''}${t.id === focus ? ' focus' : ''}`, 'aria-label': T('{name}, {from}, in India {span}', { name: t.name, from: t.from, span: spanText(t.start, t.end, t.c) }) });
-    const d = linePath(t.stops);
-    a.appendChild(el('path', { class: 'hit', d }));
-    a.appendChild(el('path', { class: 'line', d }));
-    const seen = new Set();
-    for (const [name, lat, lng] of t.stops) {
-      if (isSea(name) || seen.has(name)) continue;
-      seen.add(name);
-      const [x, y] = project(lat, lng);
-      a.appendChild(el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 2.6 }));
-    }
-    const [lx, ly] = project(t.stops[0][1], t.stops[0][2]);
-    a.appendChild(el('text', { class: 'lab journey-name', x: lx + 5, y: ly - 5 }, t.name));
-    withTip(a, () => `<strong>${esc(t.name)}</strong><span>${esc(t.from)} · ${esc(T('in India {span}', { span: spanText(t.start, t.end, t.c) }))}</span><span>${esc(t.stops.filter(([n]) => !isSea(n)).map(([n]) => n).join(' → '))}</span><span>${T('Open the journey')}</span>`);
+    const d = linePath(t.stops), g = a.appendChild(el('g'));
+    g.appendChild(el('path', { class: 'hit', d }));
+    g.appendChild(el('path', { class: 'line', d }));
+    stopDots(g, t.stops, year);
+    reveal(g, [d]);
+    const first = t.stops.find(isStop) || t.stops[0];
+    const [lx, ly] = project(first[1], first[2]);
+    if (!(scene && scene.names)) a.appendChild(anchor(el('text', { class: 'lab journey-name', x: lx + 5, y: ly - 5 }, t.name), lx, ly));
+    withTip(a, () => `<strong>${esc(t.name)}</strong><span>${esc(t.from)} · ${esc(T('in India {span}', { span: spanText(t.start, t.end, t.c) }))}</span><span>${esc(placesOf(t.stops).join(' → '))}</span><span>${T('Open the journey')}</span>`);
     journeysG.appendChild(a);
   }
 }
@@ -527,7 +603,7 @@ function drawRuling(year) {
   $('c-ruling').innerHTML = ds.map((d) => {
     const r = rulerAt(d, year);
     const lane = LANES.find((l) => l.id === d.lane).name;
-    return `<li><span class="lane-tag">${esc(lane)}</span><span><a href="#dynasty/${d.id}">${esc(d.name)}</a>${r ? ` · <a href="#ruler/${r.id}">${esc(r.name)}</a>` : ''}</span></li>`;
+    return `<li><span class="lane-tag">${esc(lane)}</span><span><a href="#dynasty/${d.id}/${year}">${esc(d.name)}</a>${r ? ` · <a href="#ruler/${r.id}">${esc(r.name)}</a>` : ''}</span></li>`;
   }).join('');
 }
 
@@ -541,7 +617,7 @@ function drawMapNote(era, map) {
     ? ` <span class="more">${T('This era has {n} maps: {list}. Move the slider to change map.', { n: maps.length, list: maps.map((m) => `<a href="#${m.from ?? era.start}"${m === map ? ' aria-current="true"' : ''}>${m.from ?? era.start}</a>`).join(', ') })}</span>`
     : '';
   $('c-map').innerHTML = map
-    ? `<strong>${esc(map.title)}${HI ? '।' : '.'}</strong> ${esc(map.certainty)}${others} <a class="src-link" href="#sources">${T('All sources →')}</a>`
+    ? `<strong>${esc(map.title)}${HI ? '।' : '.'}</strong> ${esc(map.certainty)}${others} <a class="src-link" href="reference.html#sources">${T('All sources →')}</a>`
     : `<strong>${T('Borders for this era are not drawn yet.')}</strong> ${T('The dashed line is India’s boundary today, for reference.')}`;
 }
 
@@ -574,10 +650,10 @@ const CARDS = {
     // The rulers before and after, up to five each way; the dynasty's card lists them all.
     const i = d.rulers.findIndex((o) => o.id === r.id);
     const near = d.rulers.slice(Math.max(0, i - 5), i + 6).filter((o) => o.id !== r.id);
-    return `${back()}<p class="eyebrow">${icon('crown')}${T('Ruler')} · <a href="#dynasty/${d.id}">${esc(d.name)}</a></p>
+    return `<a class="back" href="#dynasty/${d.id}">← ${esc(d.name)}</a><p class="eyebrow">${icon('crown')}${T('Ruler')} · <a href="#dynasty/${d.id}">${esc(d.name)}</a></p>
       <h2>${esc(r.name)}</h2><p class="span">${esc(T('Reigned {span}', { span: reignText(r) }))}</p>
       ${r.title ? `<p class="ruler-title">${esc(T(r.title))}</p>` : ''}
-      ${r.note ? `<p>${esc(r.note)}</p>` : ''}${r.listed ? `<p class="muted">${r.title ? T('Reign and title from the BharatRajya list of kings.') : T('Reign from the BharatRajya list of kings.')} <a class="src-link" href="#sources">${T('All sources →')}</a></p>` : ''}
+      ${r.note ? `<p>${esc(r.note)}</p>` : ''}${r.listed ? `<p class="muted">${r.title ? T('Reign and title from the BharatRajya list of kings.') : T('Reign from the BharatRajya list of kings.')} <a class="src-link" href="reference.html#sources">${T('All sources →')}</a></p>` : ''}
       ${portraitsOf(r.id).length ? `<h3>${T('In paintings')}</h3>${pictureList(portraitsOf(r.id))}` : ''}
       ${(r.built || []).length ? `<h3>${T('Built in this reign')}</h3>${builtList(r.built)}` : ''}
       ${coinsOf('ruler', r.id).length ? `<h3>${T('Coins of this reign')}</h3>${coinGrid(coinsOf('ruler', r.id))}` : ''}
@@ -588,16 +664,22 @@ const CARDS = {
     const lane = LANES.find((l) => l.id === d.lane);
     const built = [...new Set([...(d.built || []), ...d.rulers.flatMap((r) => r.built || [])])];
     const battles = BATTLES.filter((b) => (b.dynasties || []).includes(d.id));
-    return `${back()}<p class="eyebrow">${icon('dynasty')}${T('Dynasty')} · ${esc(lane.name)}</p>
+    // The dynasties before and after it in the same region.
+    const kin = DYNASTIES.filter((o) => o.lane === d.lane).sort((p, q) => p.start - q.start), i = kin.indexOf(d);
+    const step = (o, arrow) => (o ? `<a class="btn" href="#dynasty/${o.id}">${arrow === '←' ? '← ' : ''}${esc(o.name)}${arrow === '→' ? ' →' : ''}</a>` : '<span></span>');
+    return `<a class="back" href="#dynasties">${T('← All dynasties')}</a><p class="eyebrow">${icon('dynasty')}${T('Dynasty')} · ${esc(lane.name)}</p>
       <h2>${esc(d.name)}</h2><p class="span">${esc(spanText(d.start, d.end, d.c))}</p>
       <p>${esc(d.summary)}</p>
+      <p class="seat-note" data-seat-note hidden>${T('No border is drawn for this dynasty at this time. The ring on the map marks where it was seated.')}</p>
+      <p class="all-india"><a data-all-india href="#${current.year}"></a></p>
       <h3>${d.capitals.length > 1 ? T('Capitals') : T('Capital')}</h3><p>${capitalsText(d)}</p>
-      <h3>${T('Rulers')}</h3>${reignChart(d, current.year)}<ul class="built">${d.rulers.map(rulerItem).join('')}</ul>
+      <h3>${T('Rulers')}</h3><div data-reigns>${reignChart(d, current.year)}</div><ul class="built">${d.rulers.map(rulerItem).join('')}</ul>
       ${built.length ? `<h3>${T('Monuments of the dynasty')}</h3>${builtList(built)}` : ''}
       ${coinsOf('dynasty', d.id).length ? `<h3>${T('Coins')}</h3>${coinGrid(coinsOf('dynasty', d.id))}<p class="muted"><a href="#coins">${T('All coins →')}</a></p>` : ''}
       ${battles.length ? `<h3>${T('Battles')}</h3><ul class="built">${battles.map((b) => `<li><a href="#battle/${b.id}">${esc(b.name)}</a> <span>${esc(formatYear(b.year))}</span></li>`).join('')}</ul>` : ''}
       ${artOf('dynasties', d.id).length ? `<h3>${esc(T('Art under the {dynasty}', { dynasty: d.name }))}</h3>${artList(artOf('dynasties', d.id))}` : ''}
-      ${journeyList(routesOf(d.id), esc(T('Travellers and trade under the {dynasty}', { dynasty: d.name })))}`;
+      ${journeyList(routesOf(d.id), esc(T('Travellers and trade under the {dynasty}', { dynasty: d.name })))}
+      <h3>${esc(T('Before and after in {region}', { region: lane.name }))}</h3><nav class="tour-nav">${step(kin[i - 1], '←')}${step(kin[i + 1], '→')}</nav>`;
   },
   battle(b) {
     return `${back()}<p class="eyebrow">${icon('battle')}${T('Battle')}</p>
@@ -619,7 +701,7 @@ const CARDS = {
       ${kin.length ? `<h3>${T('Related styles')}</h3><p>${kin.map((o) => `<a href="#style/${o.id}">${esc(o.name)}</a>`).join(', ')}</p>` : ''}`;
   },
   traveller(t) {
-    const places = [...new Set(t.stops.filter(([n]) => !isSea(n)).map(([n]) => n))];
+    const places = placesOf(t.stops);
     const others = TRAVELLERS.filter((o) => o !== t).sort((p, q) => p.start - q.start);
     return `${back()}<p class="eyebrow">${icon('traveller')}${T('Traveller')} · ${esc(t.from)}</p>
       <h2>${esc(t.name)}</h2><p class="span">${esc(T('In India {span}', { span: spanText(t.start, t.end, t.c) }))}</p>
@@ -630,7 +712,7 @@ const CARDS = {
       <h3>${T('Other travellers')}</h3><ul class="built">${others.map((o) => `<li><a href="#traveller/${o.id}">${esc(o.name)}</a> <span>${esc(spanText(o.start, o.end, o.c))}</span></li>`).join('')}</ul>`;
   },
   route(r) {
-    const places = r.paths.map((p) => p.filter(([n]) => !isSea(n) || n.startsWith('to ')).map(([n]) => esc(n)).join(' → '));
+    const places = pathsOf(r).map((p) => `${placesOf(p.pts, true).map(esc).join(' → ')}${p.from != null || p.to != null ? ` <span class="muted">(${esc(spanText(p.from ?? r.start, p.to ?? r.end))})</span>` : ''}`);
     const kin = ROUTES.filter((o) => o !== r && o.start < r.end && o.end > r.start);
     return `${back()}<p class="eyebrow">${icon('trade')}${T('Trade route')} · ${r.kind === 'sea' ? T('By sea') : T('By land')}</p>
       <h2>${esc(r.name)}</h2><p class="span">${esc(T('In use {span}', { span: spanText(r.start, r.end, r.c) }))}</p>
@@ -640,20 +722,21 @@ const CARDS = {
       ${(r.dynasties || []).length ? `<h3>${T('Kingdoms on the route')}</h3><p>${r.dynasties.map((id) => `<a href="#dynasty/${id}">${esc(dynastyById.get(id).name)}</a>`).join(', ')}</p>` : ''}
       ${kin.length ? `<h3>${T('Routes of the same time')}</h3><p>${kin.map((o) => `<a href="#route/${o.id}">${esc(o.name)}</a>`).join(', ')}</p>` : ''}`;
   },
+  // The caption of a tour step, over the map.
   tour(t, n) {
     const st = t.steps[n], last = n === t.steps.length - 1;
     const [k, id] = (st.open || '').split('/');
     const target = st.open && ({ ruler: rulerById, dynasty: dynastyById, battle: battleById, style: styleById, art: artById, traveller: travellerById, route: routeById, monument: byId }[k] || new Map()).get(id);
-    return `<p class="eyebrow">${icon('tours')}${T('Tour')} · ${esc(t.name)} · ${T('{n} of {total}', { n: n + 1, total: t.steps.length })}</p>
+    return `<p class="eyebrow">${icon('tours')}${esc(t.name)} · ${T('{n} of {total}', { n: n + 1, total: t.steps.length })}</p>
       <h2>${esc(st.title)}</h2><p class="span">${esc(formatYear(st.year))}</p>
-      <p>${esc(st.text)}</p>
-      ${target ? `<p><a href="#${st.open}">${esc(T('More on {name} →', { name: target.name }))}</a></p>` : ''}
+      <p class="cap-text">${esc(st.text)}</p>
+      ${target ? `<p class="cap-more"><a href="#${st.open}">${esc(T('More on {name} →', { name: target.name }))}</a></p>` : ''}
       <nav class="tour-nav" aria-label="${T('Tour steps')}">
-        ${n ? `<a class="btn" href="#tour/${t.id}/${n}">${T('← Back')}</a>` : '<span></span>'}
-        ${last ? `<a class="btn btn-go" href="#tours">${T('End of the tour')}</a>` : `<a class="btn btn-go" href="#tour/${t.id}/${n + 2}">${T('Next →')}</a>`}
+        ${n ? `<a class="btn" data-tour-back href="#tour/${t.id}/${n}">${T('← Back')}</a>` : '<span></span>'}
+        <ol class="tour-dots">${t.steps.map((x, i) => `<li><a href="#tour/${t.id}/${i + 1}"${i === n ? ' aria-current="step"' : ''} title="${esc(x.title)}"><span class="visually-hidden">${esc(x.title)}</span></a></li>`).join('')}</ol>
+        ${last ? `<a class="btn btn-go" data-tour-next href="#tours">${T('End of the tour')}</a>` : `<a class="btn btn-go" data-tour-next href="#tour/${t.id}/${n + 2}">${T('Next →')}</a>`}
       </nav>
-      <ol class="tour-steps">${t.steps.map((s, i) => `<li${i === n ? ' aria-current="step"' : ''}><a href="#tour/${t.id}/${i + 1}">${esc(s.title)}</a> <span>${esc(formatYear(s.year))}</span></li>`).join('')}</ol>
-      <p class="muted"><a href="#tours">${T('All tours')}</a></p>`;
+      <p class="cap-foot"><a href="#tours">${T('All tours')}</a><span>${T('Use ← and → to move through the tour.')}</span></p>`;
   },
   art(a) {
     const kind = ART_KINDS.find((k) => k.id === a.kind);
@@ -743,9 +826,6 @@ detail.addEventListener('click', (ev) => {
   if (ev.target.closest('[data-swap]')) location.hash = `compare/${compareB}/${current.year}`;
   else if (ev.target.closest('[data-end-compare]')) location.hash = String(current.year);
 });
-const srcItem = (it) => `<li class="source"><p>${esc(it.cite)}${it.url ? ` <a href="${it.url}" rel="noopener" target="_blank">${T('Link')}</a>` : ''}</p>
-  ${it.terms ? `<p class="muted">${esc(it.terms)}</p>` : ''}${it.use ? `<p>${esc(it.use)}</p>` : ''}
-  ${(it.at || []).length ? `<p class="src-at">${T('Seen at')} ${it.at.map(([h, t]) => `<a href="#${h}">${esc(t)}</a>`).join(', ')}</p>` : ''}</li>`;
 /* ---------- the homepage and the section pages ---------- */
 // #home (or no address) is the homepage; #dynasties, #styles, #monuments, #battles, #art, #tours,
 // #glossary and #sources are full pages. Everything on them that has a time and a place opens on the
@@ -756,7 +836,7 @@ const inEra = (e, y) => y >= e.start && (y < e.end || e === ERAS.at(-1));
 const pageHead = (ic, eyebrow, title, lede = '') => `<header class="page-head">
     <p class="eyebrow">${icon(ic)}${eyebrow}</p><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</header>`;
 const pageFoot = () => `<footer class="page-foot">
-    <p><strong>${T('Historical Atlas of India')}</strong> · <a href="#sources">${T('Sources')}</a> · <a href="${GITHUB}" rel="noopener" target="_blank">GitHub</a> · <a href="${MONUMENTS_SITE}">${T('Monuments in 3D')}</a></p>
+    <p><strong>${T('Historical Atlas of India')}</strong> · <a href="reference.html">${T('Reference: glossary, sources and about')}</a> · <a href="${GITHUB}" rel="noopener" target="_blank">GitHub</a> · <a href="${MONUMENTS_SITE}">${T('Monuments in 3D')}</a></p>
     <p class="muted">${T('Every border is approximate, and each map says how it was drawn and how sure it is.')}</p></footer>`;
 const page = (body) => `<div class="page-in">${body}</div>${pageFoot()}`;
 // A monument as a picture card: it opens on the map, at the year it was built.
@@ -764,18 +844,26 @@ const monCard = (m) => `<a class="thumb mon" href="#monument/${m.id}" data-type=
 // A monument of the day, the same for everyone on a given day.
 const ofTheDay = (list) => list[Math.floor(Date.now() / 864e5) % list.length];
 
-const SECTIONS = () => [
-  ['#map', 'map', T('Map'), T('Drag the slider from the Indus cities to the Republic and watch the borders move.'), T('{n} eras', { n: ERAS.length })],
-  ['#dynasties', 'dynasty', T('Dynasties'), T('Who ruled where and when, region by region, with each ruler’s reign.'), T('{n} dynasties · {r} rulers', { n: DYNASTIES.length, r: RULERS.length.toLocaleString('en-IN') })],
-  ['#styles', 'styles', T('Styles'), T('From stupas and Nagara temples to Mughal domes and Indo-Saracenic towers.'), T('{n} styles', { n: STYLES.length })],
+// The four parts of the atlas, for the homepage.
+const PARTS = () => [
+  ['#map', 'map', T('India through time'), T('One map of the whole subcontinent. Drag the slider from the Indus cities to the Republic and watch the borders move.'), T('{n} eras', { n: ERAS.length })],
+  ['#dynasties', 'dynasty', T('Dynasties'), T('One dynasty at a time: its own territory, capitals, rulers, monuments and battles, with everything else set aside.'), T('{n} dynasties · {r} rulers', { n: DYNASTIES.length, r: RULERS.length.toLocaleString('en-IN') })],
+  ['#tours', 'tours', T('Tours'), T('Short stories told on the map a step at a time. Each step shows only what it is about.'), T('{n} tours', { n: TOURS.length })],
+  ['#explore', 'book', T('Explore'), T('Browse the monuments, styles, battles, schools of art, coins, travellers and trade routes.'), ''],
+];
+// What the Explore page lists.
+const EXPLORE = () => [
   ['#monuments', 'monument', T('Monuments'), T('Every monument on the map, each with its own 3D model.'), T('{n} monuments', { n: MONUMENTS.length })],
+  ['#styles', 'styles', T('Styles'), T('From stupas and Nagara temples to Mughal domes and Indo-Saracenic towers.'), T('{n} styles', { n: STYLES.length })],
   ['#battles', 'battle', T('Battles'), T('The battles that redrew the map, and what each one decided.'), T('{n} battles', { n: BATTLES.length })],
   ['#art', 'art', T('Art'), T('Schools of sculpture and painting, their centres and their best-known works.'), T('{n} schools', { n: ART.length })],
-  ['#tours', 'tours', T('Tours'), T('Guided stories, travellers’ journeys and the trade routes they followed.'), T('{n} tours', { n: TOURS.length })],
-  ['#glossary', 'book', T('Glossary'), T('The parts of a building that tell the styles apart.'), T('{n} terms', { n: TERMS.length })],
+  ['#coins', 'coin', T('Coins'), T('Coins of the dynasties, from punch-marked silver to the Republic.'), T('{n} coins', { n: COINS.length })],
+  ['#travellers', 'traveller', T('Travellers'), T('Envoys, monks and merchants who came to India and wrote down what they saw.'), T('{n} travellers', { n: TRAVELLERS.length })],
+  ['#routes', 'trade', T('Trade routes'), T('The roads and sea lanes that carried India’s trade.'), T('{n} routes', { n: ROUTES.length })],
   ['#compare', 'compare', T('Compare'), T('Two years side by side, and what changed between them.'), ''],
-  ['#sources', 'sources', T('Sources'), T('The maps, inscriptions and histories the atlas rests on.'), T('{n} sources', { n: SOURCES.reduce((n, g) => n + g.items.length, 0) })],
+  ['#chart', 'dynasty', T('Dynasty chart'), T('Every dynasty of an era as a bar, region by region, under the map.'), ''],
 ];
+const cardLinks = (list) => `<div class="cards sections">${list.map(([href, ic, name, text, count]) => `<a class="card" href="${href}">${icon(ic)}<strong>${name}</strong><span>${text}</span>${count ? `<em>${count}</em>` : ''}</a>`).join('')}</div>`;
 
 const PAGES = {
   home: () => {
@@ -793,14 +881,14 @@ const PAGES = {
       </div>
       ${pic ? `<figure class="hero-pic"><img src="${pic.img}" alt="${esc(pic.name)}" width="621" height="900"><figcaption><a href="#ruler/${pic.ruler}">${esc(pic.name)}</a>, ${esc(pic.date)} · <a href="${esc(pic.record)}" rel="noopener" target="_blank">${esc(pic.credit)}</a> · ${esc(pic.licence)}</figcaption></figure>` : ''}
     </section>
+    <section class="home-block">
+      <h2>${T('Four ways in')}</h2>
+      <div class="parts">${cardLinks(PARTS())}</div>
+    </section>
     <ul class="stats">${stats.map(([n, w]) => `<li><strong>${n}</strong><span>${w}</span></li>`).join('')}</ul>
     <section class="home-block">
       <h2>${T('Travel through the eras')}</h2>
       <ol class="era-strip">${ERAS.map((e, i) => `<li><a href="#${eraYear(e)}"><span class="n">${i + 1}</span><strong>${esc(e.short)}</strong><span>${esc(e.span)}</span></a></li>`).join('')}</ol>
-    </section>
-    <section class="home-block">
-      <h2>${T('Explore the atlas')}</h2>
-      <div class="cards sections">${SECTIONS().map(([href, ic, name, text, count]) => `<a class="card" href="${href}">${icon(ic)}<strong>${name}</strong><span>${text}</span>${count ? `<em>${count}</em>` : ''}</a>`).join('')}</div>
     </section>
     <section class="home-block two">
       <div>
@@ -810,11 +898,13 @@ const PAGES = {
       <div>
         <h2>${T('Guided tours')}</h2>
         <ul class="tour-cards">${TOURS.slice(0, 4).map((t) => `<li><a class="card" href="#tour/${t.id}/1">${icon('tours')}<strong>${esc(t.name)}</strong><span>${esc(t.summary)}</span><em>${T('{n} steps · {a} to {b}', { n: t.steps.length, a: esc(formatYear(t.steps[0].year)), b: esc(formatYear(t.steps.at(-1).year)) })}</em></a></li>`).join('')}</ul>
-        <p><a href="#tours">${T('All tours, travellers and trade routes →')}</a></p>
+        <p><a href="#tours">${T('All tours →')}</a></p>
       </div>
     </section>`);
   },
-  dynasties: () => page(`${pageHead('dynasty', T('Rulers'), T('Dynasties'), T('{n} dynasties and {r} rulers, region by region. Each opens on the map at its time, with its rulers, capitals, monuments and battles.', { n: DYNASTIES.length, r: RULERS.length.toLocaleString('en-IN') }))}
+  explore: () => page(`${pageHead('book', T('Browse'), T('Explore'), T('Everything on the atlas that is not a dynasty or a tour, as lists to browse. Each item opens on the map at its own year.'))}
+    ${cardLinks(EXPLORE())}`),
+  dynasties: () => page(`${pageHead('dynasty', T('Rulers'), T('Dynasties'), T('{n} dynasties and {r} rulers, region by region. Each opens in its own view: its territory on the map with the other powers of the time greyed, and its rulers, capitals, monuments and battles beside it.', { n: DYNASTIES.length, r: RULERS.length.toLocaleString('en-IN') }))}
     <p class="page-tools"><a class="btn" href="#chart">${icon('dynasty')}<span>${T('See them on the dynasty chart')}</span></a> <a class="btn" href="#coins">${icon('coin')}<span>${T('Coins of the dynasties')}</span></a></p>
     ${LANES.map((lane) => {
       const ds = DYNASTIES.filter((d) => d.lane === lane.id).sort((p, q) => p.start - q.start);
@@ -826,7 +916,7 @@ const PAGES = {
     return page(`${pageHead('coin', T('Rulers'), T('Coins of the dynasties'), T('{n} coins of {d} dynasties, from Mauryan punch-marked silver to the Republic’s first quarter rupee. The pictures are from the open-access collections of the Cleveland Museum of Art and the Metropolitan Museum of Art, and from Wikimedia Commons; each is credited and links to its record.', { n: COINS.length, d: ds.length }))}
     ${ds.map((d) => `<section class="page-block"><h2><a href="#dynasty/${d.id}">${esc(d.name)}</a> <span class="muted">${esc(spanText(d.start, d.end, d.c))}</span></h2>${coinGrid(coinsOf('dynasty', d.id), true)}</section>`).join('')}`);
   },
-  styles: () => page(`${pageHead('styles', T('Architecture'), T('Styles'), T('Every monument on the map belongs to one style. A style opens with what to look for and its monuments, and the map then shows only those. See also the {glossary} of building parts.', { glossary: `<a href="#glossary">${T('glossary')}</a>` }))}
+  styles: () => page(`${pageHead('styles', T('Architecture'), T('Styles'), T('Every monument on the map belongs to one style. A style opens with what to look for and its monuments, and the map then shows only those. See also the {glossary} of building parts.', { glossary: `<a href="reference.html#glossary">${T('glossary')}</a>` }))}
     ${FAMILIES.map((f) => `<section class="page-block"><h2>${esc(f.name)}</h2><div class="cards pics">${STYLES.filter((s) => s.family === f.id).map((s) => `<a class="card pic" href="#style/${s.id}">${s.monuments[0] ? `<img src="img/monuments/${s.monuments[0]}.webp" alt="" width="800" height="450" loading="lazy">` : ''}<strong>${esc(s.name)}</strong><span class="span">${esc(spanText(s.start, s.end))}</span><span>${esc(s.region)}</span><em>${s.monuments.length === 1 ? T('1 monument') : T('{n} monuments', { n: s.monuments.length })}</em></a>`).join('')}</div></section>`).join('')}`),
   monuments: () => {
     const kinds = Object.entries(TYPES);
@@ -845,31 +935,26 @@ const PAGES = {
     }).join('')}`),
   art: () => page(`${pageHead('art', T('Art'), T('Sculpture and painting'), T('{n} schools of Indian art, from the Indus seals to the Progressive Artists of 1947. Each opens with what to look for, its centres and some of its best-known works and where to see them. Switch on the {layer} layer to see the centres at work in the chosen year.', { n: ART.length, layer: `<strong>${T('Art')}</strong>` }))}
     ${ART_KINDS.map((k) => `<section class="page-block"><h2>${esc(k.name)}</h2><div class="cards">${ART.filter((a) => a.kind === k.id).sort((p, q) => p.start - q.start).map((a) => `<a class="card" href="#art/${a.id}">${icon('art')}<strong>${esc(a.name)}</strong><span class="span">${esc(spanText(a.start, a.end, a.c))}</span><span>${esc(a.region)}</span></a>`).join('')}</div></section>`).join('')}`),
-  tours: () => page(`${pageHead('tours', T('Stories'), T('Tours and journeys'))}
-    <section class="page-block"><h2>${T('Guided tours')}</h2><div class="cards">${TOURS.map((t) => `<a class="card" href="#tour/${t.id}/1">${icon('tours')}<strong>${esc(t.name)}</strong><span>${esc(t.summary)}</span><em>${T('{n} steps · {a} to {b}', { n: t.steps.length, a: esc(formatYear(t.steps[0].year)), b: esc(formatYear(t.steps.at(-1).year)) })}</em></a>`).join('')}</div></section>
-    <div class="page-cols">
-      <section class="page-block"><h2>${icon('traveller')}${T('Travellers')}</h2><p class="muted">${T('Switch on the {layer} layer to see who was on the road in the chosen year.', { layer: `<strong>${T('Travellers')}</strong>` })}</p>
-        <ul class="built">${[...TRAVELLERS].sort((p, q) => p.start - q.start).map((t) => `<li><a href="#traveller/${t.id}">${esc(t.name)}</a> <span>${esc(t.from)} · ${esc(spanText(t.start, t.end, t.c))}</span></li>`).join('')}</ul></section>
-      <section class="page-block"><h2>${icon('trade')}${T('Trade routes')}</h2><p class="muted">${T('Switch on the {layer} layer to see the roads and sea lanes in use.', { layer: `<strong>${T('Trade routes')}</strong>` })}</p>
-        <ul class="built">${[...ROUTES].sort((p, q) => p.start - q.start).map((r) => `<li><a href="#route/${r.id}">${esc(r.name)}</a> <span>${r.kind === 'sea' ? T('Sea') : T('Land')} · ${esc(spanText(r.start, r.end, r.c))}</span></li>`).join('')}</ul></section>
-    </div>`),
-  glossary: () => page(`${pageHead('book', T('Architecture'), T('Glossary'), T('The parts of a building that tell the styles apart. The pictures are from the 3D models of the {site}.', { site: `<a href="${MONUMENTS_SITE}">${T('monuments site')}</a>` }))}
-    ${termGrid(TERMS)}`),
-  sources: () => page(`${pageHead('sources', T('About the atlas'), T('Sources'), T('Every border on the atlas is approximate, and each map’s note says how it was drawn and how sure it is. These are the works it rests on.'))}
-    ${SOURCES.map((g) => `<section class="page-block"><h2>${esc(g.group)}</h2>${g.note ? `<p class="muted">${esc(g.note)}</p>` : ''}<ul class="sources">${g.items.map(srcItem).join('')}</ul></section>`).join('')}
-    <section class="page-block"><h2>${T('Not yet consulted')}</h2><ul class="sources">${NOT_YET.map((t) => `<li class="source"><p>${esc(t)}</p></li>`).join('')}</ul></section>
-    <section class="page-block"><h2>${T('Found a mistake?')}</h2><p>${T('Tell us in the atlas’s {tracker}, with the source that says otherwise.', { tracker: `<a href="${ISSUES}" rel="noopener" target="_blank">${T('issue tracker')}</a>` })}</p></section>`),
+  tours: () => page(`${pageHead('tours', T('Stories'), T('Tours'), T('Each tour is a short story told on the map. A step zooms to its place and shows only what it is about; you move on when you are ready.'))}
+    <div class="cards tours-list">${TOURS.map((t) => `<a class="card" href="#tour/${t.id}/1">${icon('tours')}<strong>${esc(t.name)}</strong><span>${esc(t.summary)}</span><em>${T('{n} steps · {a} to {b}', { n: t.steps.length, a: esc(formatYear(t.steps[0].year)), b: esc(formatYear(t.steps.at(-1).year)) })}</em></a>`).join('')}</div>`),
+  travellers: () => page(`${pageHead('traveller', T('Journeys'), T('Travellers'), T('{n} travellers who came to India and wrote down what they saw. Each opens on the map with the line of the journey and the places named. The lines follow the travellers’ own accounts; between two named places the road is the one generally held to have been taken.', { n: TRAVELLERS.length }))}
+    <div class="cards">${[...TRAVELLERS].sort((p, q) => p.start - q.start).map((t) => `<a class="card" href="#traveller/${t.id}">${icon('traveller')}<strong>${esc(t.name)}</strong><span class="span">${esc(t.from)} · ${esc(spanText(t.start, t.end, t.c))}</span><span>${esc(t.summary)}</span></a>`).join('')}</div>`),
+  routes: () => page(`${pageHead('trade', T('Journeys'), T('Trade routes'), T('{n} roads and sea lanes. Each opens on the map in a year it was in use; a branch appears from the year its port or road was opened.', { n: ROUTES.length }))}
+    <div class="cards">${[...ROUTES].sort((p, q) => p.start - q.start).map((r) => `<a class="card" href="#route/${r.id}">${icon('trade')}<strong>${esc(r.name)}</strong><span class="span">${r.kind === 'sea' ? T('By sea') : T('By land')} · ${esc(spanText(r.start, r.end, r.c))}</span><span>${esc(r.summary)}</span></a>`).join('')}</div>`),
 };
 // Each page's name, for the window's title.
-const PAGE_TITLES = { dynasties: 'Dynasties', coins: 'Coins of the dynasties', styles: 'Styles', monuments: 'Monuments', battles: 'Battles', art: 'Art', tours: 'Tours', glossary: 'Glossary', sources: 'Sources' };
+const PAGE_TITLES = { explore: 'Explore', dynasties: 'Dynasties', coins: 'Coins of the dynasties', styles: 'Styles', monuments: 'Monuments', battles: 'Battles', art: 'Art', tours: 'Tours', travellers: 'Travellers', routes: 'Trade routes' };
 // Which section of the menu an address on the map belongs to.
-const SECTION_OF = { ruler: 'dynasties', dynasty: 'dynasties', chart: 'dynasties', style: 'styles', monument: 'monuments', battle: 'battles', art: 'art', tour: 'tours', traveller: 'tours', route: 'tours' };
+const SECTION_OF = { style: 'explore', monument: 'explore', battle: 'explore', art: 'explore', traveller: 'explore', route: 'explore' };
+const PAGE_SECTION = { coins: 'dynasties', styles: 'explore', monuments: 'explore', battles: 'explore', art: 'explore', travellers: 'explore', routes: 'explore' };
 
 const pageEl = $('page');
 const baseTitle = document.title;
+const tourCap = $('tour-cap');
 function setView(view, section) {
   document.body.dataset.view = view;
-  pageEl.hidden = view === 'map';
+  pageEl.hidden = view !== 'home' && view !== 'page';
+  tourCap.hidden = view !== 'tour';
   for (const a of document.querySelectorAll('.tl-nav [data-section]')) {
     if (a.dataset.section === section) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -878,9 +963,9 @@ function setView(view, section) {
 function openPage(name) {
   stop();
   endCompare();
+  leaveScene();
   pageEl.innerHTML = PAGES[name]();
-  // The glossary sits under Styles in the menu, and the coins under Dynasties.
-  setView(name === 'home' ? 'home' : 'page', { glossary: 'styles', coins: 'dynasties' }[name] || name);
+  setView(name === 'home' ? 'home' : 'page', PAGE_SECTION[name] || name);
   document.title = PAGE_TITLES[name] ? `${T(PAGE_TITLES[name])} · ${baseTitle}` : baseTitle;
   pageEl.scrollTop = 0;
   scrollTo(0, 0);
@@ -896,13 +981,15 @@ pageEl.addEventListener('click', (ev) => {
 });
 
 const narrow = matchMedia('(max-width: 900px)');
-function openDetail(html) {
+function openDetail(html, { reveal: bring = true } = {}) {
   detail.innerHTML = html;
   detail.hidden = false;
   eraCard.hidden = true;
   $('tl-card').scrollTop = 0;
-  // On a phone the card sits below the map: bring it into view.
-  if (narrow.matches) detail.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  // On a phone the card sits below the map: bring it into view. A dynasty's view opens on its map instead.
+  if (!narrow.matches) return;
+  if (bring) detail.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  else scrollTo(0, 0);
 }
 function closeDetail() {
   detail.hidden = true;
@@ -931,8 +1018,17 @@ const current = { year: -250, focus: null };
 function render() {
   const i = eraAt(+range.value), era = ERAS[i], year = current.year;
   const map = mapAt(era, year);
-  if (layers.borders) drawMap(map);
-  else { shownMap = undefined; fillsG.replaceChildren(); labelsG.replaceChildren(); keyG.hidden = true; todayPath.style.display = ''; }
+  notesG.replaceChildren();
+  masksG.replaceChildren();
+  noteBoxes = [];
+  if (scene) scene.seats = scene.kind === 'dynasty' && !(map && [...scene.dynasties].some((id) => hasTerritory(map, id, year)));
+  if (scene ? scene.borders !== 'none' : layers.borders) drawMap(map);
+  else { shownMap = undefined; fillsG.replaceChildren(); labelsG.replaceChildren(); keyG.hidden = true; todayPath.style.display = ''; mainMap.lit = []; }
+  if (scene) {
+    // Where the camera is going, so that names are spaced for the zoom they will be read at.
+    scene.box = sceneBounds(year);
+    noteScale = camera.plan(scene.box, fitOptions()).scale;
+  }
   drawMapNote(era, map);
   const standing = drawPins(year, era);
   drawCapitals(year);
@@ -950,6 +1046,9 @@ function show(pos, { url = true, exact, keep = false, focus = null } = {}) {
   if (+range.value !== pos) range.value = pos;
   // `exact` is a year asked for by address: shown as given, where the slider's step would round it.
   const i = eraAt(pos), era = ERAS[i], year = exact ?? yearAt(pos);
+  // Moving the slider leaves a journey's or a route's own view for the map of all India.
+  if (!keep && scene) leaveScene(500);
+  if (!keep && document.body.dataset.view === 'map' && compareB == null) setView('map', 'map');
   current.year = year;
   current.focus = focus;
   $('tl-year').textContent = formatYear(year);
@@ -965,6 +1064,115 @@ function show(pos, { url = true, exact, keep = false, focus = null } = {}) {
   $('tl-next').disabled = i === ERAS.length - 1;
   if (url) history.replaceState(null, '', compareB != null ? `#compare/${year}/${compareB}` : `#${year}`);
 }
+
+/* ---------- scenes: a dynasty's view, a tour step, one journey or route ---------- */
+const blankScene = (kind, extra = {}) => ({ kind, dynasties: new Set(), borders: 'focus', mapLabels: false, monuments: new Set(), capitals: true, battles: new Set(), art: new Set(), routes: new Set(), travellers: new Set(), names: false, fit: 'territory', ...extra });
+// Everything of one dynasty: its territory, capitals, monuments, battles, schools of art, and the
+// travellers and routes that touched it. Each appears on the map from its own year on.
+function dynastyScene(d) {
+  const sc = blankScene('dynasty');
+  sc.dynasties.add(d.id);
+  for (const id of [...(d.built || []), ...d.rulers.flatMap((r) => r.built || [])]) sc.monuments.add(id);
+  for (const b of BATTLES) if ((b.dynasties || []).includes(d.id)) sc.battles.add(b.id);
+  for (const a of artOf('dynasties', d.id)) sc.art.add(a.id);
+  const j = routesOf(d.id);
+  for (const t of j.travellers) sc.travellers.add(t.id);
+  for (const r of j.routes) sc.routes.add(r.id);
+  return sc;
+}
+// One journey or one trade route, over the borders of its time, with its places named.
+const lineScene = (kind, id) => { const sc = blankScene('line', { borders: 'all', capitals: false, names: true, fit: 'lines' }); sc[kind].add(id); return sc; };
+// A tour step shows what it opens and what belongs with it, and nothing else: a monument and its
+// builders' territory; a ruler's or a dynasty's territory and capitals; a battle and the powers that
+// fought it; a journey or a route and the kingdoms on it; a school of art and its patrons. A layer named
+// by the step adds only what is tied to those dynasties. `show` in js/atlas/tours.js adds to any of it.
+function tourScene(st) {
+  const [k, id] = (st.open || '').split('/'), y = st.year;
+  const sc = blankScene('tour', { names: true, fit: 'points' });
+  const reigning = (ids) => { for (const d of ids || []) { const x = dynastyById.get(d); if (x && x.start <= y && y <= x.end) sc.dynasties.add(d); } };
+  const builtBy = (ids) => { for (const m of ids || []) if (byId.has(m) && byId.get(m).year <= y) sc.monuments.add(m); };
+  if (k === 'monument') { sc.monuments.add(id); const by = builder.get(id); if (by) reigning([by.dynasty.id]); }
+  else if (k === 'ruler') { const r = rulerById.get(id); sc.dynasties.add(r.dynasty.id); builtBy(r.built); sc.fit = 'territory'; }
+  else if (k === 'dynasty') { const d = dynastyById.get(id); sc.dynasties.add(id); builtBy([...(d.built || []), ...d.rulers.flatMap((r) => r.built || [])]); sc.fit = 'territory'; }
+  else if (k === 'battle') { sc.battles.add(id); reigning(battleById.get(id).dynasties); }
+  else if (k === 'traveller') { sc.travellers.add(id); reigning(travellerById.get(id).dynasties); sc.fit = 'lines'; }
+  else if (k === 'route') { sc.routes.add(id); reigning(routeById.get(id).dynasties); sc.fit = 'lines'; }
+  else if (k === 'art') { const a = artById.get(id); sc.art.add(id); reigning(a.dynasties); builtBy(a.monuments); }
+  else if (k === 'style') builtBy(styleById.get(id).monuments);
+  const tied = (x) => (x.dynasties || []).some((d) => sc.dynasties.has(d));
+  for (const l of st.layers || []) {
+    if (l === 'trade' && k !== 'route') for (const r of ROUTES) if (r.start <= y && y <= r.end && tied(r)) sc.routes.add(r.id);
+    if (l === 'travellers' && k !== 'traveller') for (const t of TRAVELLERS) if (t.start <= y && y <= t.end && tied(t)) sc.travellers.add(t.id);
+    if (l === 'art' && k !== 'art') for (const a of ART) if (a.start <= y && y <= a.end && tied(a)) sc.art.add(a.id);
+    if (l === 'battles' && k !== 'battle') for (const b of BATTLES) if (b.year === y) sc.battles.add(b.id);
+  }
+  const show = st.show || {};
+  for (const f of ['dynasties', 'monuments', 'battles', 'art', 'routes', 'travellers']) for (const x of show[f] || []) sc[f].add(x);
+  if (show.borders) sc.borders = show.borders;
+  if (show.fit) sc.fit = show.fit;
+  // With no dynasty to light, the borders of the time are shown as they are, with their names.
+  if (!sc.dynasties.size) { sc.borders = 'all'; sc.mapLabels = true; sc.capitals = false; }
+  if (st.view === 'india') sc.view = INDIA;
+  else if (Array.isArray(st.view)) { const [a, b] = [project(st.view[1][0], st.view[0][1]), project(st.view[0][0], st.view[1][1])]; sc.view = { x: a[0], y: a[1], w: b[0] - a[0], h: b[1] - a[1] }; }
+  return sc;
+}
+// The subcontinent, for a step that wants the whole of it.
+const INDIA = (() => { const [x0, y0] = project(37, 66), [x1, y1] = project(6, 98); return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; })();
+
+// The part of the map a scene is about: its dynasties' territories and capitals, or else its monuments,
+// battles and centres of art, or the line of its journey; never more than the map's own frame.
+function sceneBounds(year) {
+  const sc = scene, pts = [];
+  if (sc.view) return sc.view;
+  const P = (lat, lng) => { const [x, y] = project(lat, lng); pts.push([Math.max(0, Math.min(FRAME.w, x)), Math.max(0, Math.min(FRAME.h, y))]); };
+  const boxes = sc.fit === 'territory' ? mainMap.lit : [];
+  if (sc.capitals && sc.fit !== 'lines') for (const c of capitalsAt(year)) if (sc.dynasties.has(c.dynasty.id)) P(c.lat, c.lng);
+  if (sc.fit === 'points' || (sc.fit === 'territory' && !boxes.length)) {
+    // A dynasty with no territory on the map is framed by all it built and fought, so that the view holds still.
+    const all = sc.kind === 'dynasty';
+    for (const id of sc.monuments) { const m = byId.get(id); if (m && (all || m.year <= year)) P(m.lat, m.lng); }
+    for (const id of sc.battles) { const b = battleById.get(id); if (all || b.year <= year) P(b.lat, b.lng); }
+    for (const id of sc.art) for (const [, lat, lng] of artById.get(id).centres) P(lat, lng);
+  }
+  if (sc.fit === 'lines' || !(boxes.length || pts.length)) {
+    for (const id of sc.travellers) for (const [, lat, lng] of travellerById.get(id).stops) P(lat, lng);
+    for (const id of sc.routes) for (const { pts: line } of pathsAt(routeById.get(id), year)) for (const [, lat, lng] of line) P(lat, lng);
+  }
+  return unionBounds([...boxes, ...pts]) || FRAME;
+}
+// How the camera frames a scene: clear of the tour's caption and of the dynasty's year bar.
+function fitOptions() {
+  const cap = $('tour-cap'), view = document.body.dataset.view, inset = { top: 16, right: 16, bottom: 16, left: 16 };
+  if (view === 'tour' && cap.offsetWidth) {
+    if (narrow.matches) inset.bottom = cap.offsetHeight + 16; else inset.left = cap.offsetWidth + 40;
+  }
+  if (view === 'dynasty') { inset.bottom = 76; inset.top = 70; }
+  return { inset, minSize: scene && (scene.fit === 'points' || (scene.fit === 'territory' && !mainMap.lit.length)) ? 300 : 130, maxZoom: 6 };
+}
+function fitScene(duration = 900) {
+  if (!scene || !scene.box) return;
+  camera.fitTo(scene.box, { ...fitOptions(), duration });
+}
+// A scene begins: what it shows fades in and its lines draw themselves (css/timeline.css, .anim).
+let animTimer = 0;
+function enterScene(sc, animate = true) {
+  scene = sc;
+  shownMap = undefined;
+  stage.classList.add('focused');
+  stage.dataset.scene = sc.kind;
+  clearTimeout(animTimer);
+  stage.classList.toggle('anim', animate);
+  if (animate) animTimer = setTimeout(() => stage.classList.remove('anim'), 3600);
+}
+function leaveScene(duration = 0) {
+  if (!scene && !camera.zoomed) return;
+  scene = null;
+  shownMap = undefined;
+  stage.classList.remove('focused', 'anim');
+  delete stage.dataset.scene;
+  camera.reset(duration);
+}
+new ResizeObserver(() => camera.refit()).observe(svg);
 
 // A band or the arrows open an era at its last year, so all of the era's monuments are on the map.
 // The last era runs to this year, which is the very end of the slider.
@@ -1049,7 +1257,8 @@ function choose(i) {
   qList.hidden = true;
   q.setAttribute('aria-expanded', 'false');
   q.blur();
-  if (location.hash === r.href) fromHash(); else location.hash = r.href;
+  if (!r.href.startsWith('#')) location.href = r.href;          // the reference pages
+  else if (location.hash === r.href) fromHash(); else location.hash = r.href;
 }
 q.addEventListener('input', drawResults);
 q.addEventListener('focus', () => { if (q.value.trim()) drawResults(); });
@@ -1091,20 +1300,105 @@ addEventListener('keydown', (ev) => {
 // #home, or no address, is the homepage; #dynasties, #styles, #monuments, #battles, #art, #tours,
 // #glossary and #sources are full pages.
 const at = (year, opts) => show(posOf(clampYear(year)), { url: false, exact: clampYear(year), keep: true, ...opts });
-const dynastyYear = (d) => (current.year >= d.start && current.year <= d.end ? current.year : Math.round(d.start + Math.min(60, (d.end - d.start) / 2)));
+// A dynasty opens in the middle of the longest stretch for which a map draws its territory, or, if no
+// map does, some way into its span.
+function dynastyYear(d, asked) {
+  if (Number.isFinite(asked) && asked >= d.start && asked <= d.end) return asked;
+  let best = null;
+  for (const e of ERAS) mapsOf(e).forEach((m, i, ms) => {
+    const a = Math.max(d.start, m.from ?? e.start), b = Math.min(d.end, (ms[i + 1] && ms[i + 1].from) ?? e.end), mid = Math.round((a + b) / 2);
+    if (b > a && hasTerritory(m, d.id, mid) && (!best || b - a > best[0])) best = [b - a, mid];
+  });
+  if (best) return best[1];
+  // With no territory to show, a year in which it had a capital to mark.
+  const y = Math.round(d.start + Math.min(60, (d.end - d.start) / 2));
+  const seated = (v) => d.capitals.some(([, , , from = d.start, to = d.end]) => v >= from && v <= to);
+  return seated(y) || !d.capitals.length ? y : Math.min(d.end, (d.capitals[0][3] ?? d.start) + 10);
+}
+
+/* ---------- a dynasty's own view ---------- */
+// #dynasty/chola: the map zooms to the dynasty and shows only what is its own, with every other power of
+// the time greyed and unnamed; its card is beside it, and the bar under the map moves through its years.
+const dyRange = $('dy-range');
+let dyOpen = null, dyBox = '';
+function showDynastyYear(d, year, { fresh = false, url = true } = {}) {
+  at(year);
+  dyRange.value = year;
+  dyRange.setAttribute('aria-valuetext', formatYear(year));
+  const link = detail.querySelector('[data-all-india]'), seat = detail.querySelector('[data-seat-note]'), reigns = detail.querySelector('[data-reigns]');
+  if (link) { link.href = `#${year}`; link.textContent = T('See all of India in {year} →', { year: formatYear(year) }); }
+  if (seat) seat.hidden = !scene.seats;
+  if (reigns && !fresh) reigns.innerHTML = reignChart(d, year);
+  if (url) history.replaceState(null, '', `#dynasty/${d.id}/${year}`);
+  // The camera moves only when the territory does: at first, and when the year crosses to another map.
+  const box = JSON.stringify(Object.values(scene.box).map(Math.round));
+  if (fresh || box !== dyBox) fitScene(fresh ? 1000 : 600);
+  dyBox = box;
+}
+function openDynasty(d, asked, ruler) {
+  stop();
+  endCompare();
+  setChart(false);
+  pinFocus(null);
+  if (styleFilter) setStyleFilter(null);
+  const fresh = !(scene && scene.kind === 'dynasty' && dyOpen === d && document.body.dataset.view === 'dynasty');
+  setView('dynasty', 'dynasties');
+  document.title = `${d.name} · ${baseTitle}`;
+  if (fresh) enterScene(dynastyScene(d));
+  dyOpen = d;
+  Object.assign(dyRange, { min: d.start, max: d.end });
+  $('dy-from').textContent = formatYear(d.start);
+  $('dy-to').textContent = d.end >= NOW ? T('today') : formatYear(d.end);
+  $('dy-legend-name').textContent = d.name;
+  const year = ruler ? Math.max(d.start, Math.min(d.end, ruler.start)) : dynastyYear(d, asked);
+  openDetail(ruler ? CARDS.ruler(ruler) : CARDS.dynasty(d), { reveal: !!ruler && !fresh });
+  showDynastyYear(d, year, { fresh, url: !ruler });
+}
+dyRange.addEventListener('input', () => { if (dyOpen) showDynastyYear(dyOpen, +dyRange.value); });
+
+/* ---------- a tour ---------- */
+// #tour/first-empire/2: the map fills the window and zooms to the step, showing only what the step is
+// about; its caption has the story and the way on. Nothing moves until the reader asks.
+function openTour(t, n) {
+  stop();
+  endCompare();
+  setChart(false);
+  pinFocus(null);
+  if (styleFilter) setStyleFilter(null);
+  const st = t.steps[n];
+  setView('tour', 'tours');
+  document.title = `${t.name} · ${baseTitle}`;
+  tourCap.innerHTML = CARDS.tour(t, n);
+  // The caption comes in afresh with each step.
+  tourCap.classList.remove('in');
+  void tourCap.offsetWidth;
+  tourCap.classList.add('in');
+  enterScene(tourScene(st));
+  closeDetail();
+  at(st.year, { focus: st.open ? st.open.split('/')[1] : null });
+  fitScene(1100);
+}
+addEventListener('keydown', (ev) => {
+  if (document.body.dataset.view !== 'tour' || ev.altKey || ev.ctrlKey || ev.metaKey || /input|textarea|select/i.test(document.activeElement.tagName)) return;
+  const go = { ArrowRight: '[data-tour-next]', PageDown: '[data-tour-next]', ArrowLeft: '[data-tour-back]', PageUp: '[data-tour-back]' }[ev.key];
+  const a = go && tourCap.querySelector(go);
+  if (a) { ev.preventDefault(); location.hash = a.getAttribute('href'); }
+  else if (ev.key === 'Escape') location.hash = 'tours';
+});
+
 function fromHash() {
   const h = decodeURIComponent(location.hash.slice(1));
   const [kind, id, step] = h.split('/');
   // The homepage, and the section pages.
   if (h === '' || h === 'home') return openPage('home');
+  // The glossary, the sources and the note about the atlas are pages of their own (reference.html).
+  if (['glossary', 'sources', 'about'].includes(kind) && !id) return location.replace(`reference.html${location.search}#${kind}`);
+  if (kind === 'term') return location.replace(`reference.html${location.search}#term-${id}`);
   if (PAGES[kind] && !id) return openPage(kind);
-  if (kind === 'term') {
-    openPage('glossary');
-    const t = termById.has(id) && document.getElementById(`term-${id}`);
-    if (t) { t.classList.add('lit'); t.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); }
-    return;
-  }
-  // Everything else is on the map.
+  if (kind === 'dynasty' && dynastyById.has(id)) return openDynasty(dynastyById.get(id), parseInt(step, 10));
+  if (kind === 'ruler' && rulerById.has(id)) { const r = rulerById.get(id); return openDynasty(r.dynasty, null, r); }
+  if (kind === 'tour' && tourById.has(id)) { const t = tourById.get(id); return openTour(t, Math.max(0, Math.min(t.steps.length - 1, (parseInt(step, 10) || 1) - 1))); }
+  // Everything else is on the map of all India.
   const wasMap = document.body.dataset.view === 'map';
   setView('map', SECTION_OF[kind] || 'map');
   document.title = baseTitle;
@@ -1112,6 +1406,7 @@ function fromHash() {
   if (kind !== 'compare') endCompare();
   else {
     // #compare/<year>/<year>; a year left out is the one on the map, and two hundred years on.
+    leaveScene();
     const a = clampYear(parseYear(id ?? '') ?? current.year);
     const b = clampYear(parseYear(step ?? '') ?? (a + 200 <= NOW ? a + 200 : 1947));
     startCompare(b);
@@ -1119,31 +1414,23 @@ function fromHash() {
     history.replaceState(null, '', `#compare/${a}/${b}`);
     return compareCard(true);
   }
-  if (kind === 'ruler' && rulerById.has(id)) { const r = rulerById.get(id); at(r.start); return openDetail(CARDS.ruler(r)); }
-  if (kind === 'dynasty' && dynastyById.has(id)) { const d = dynastyById.get(id); at(dynastyYear(d)); return openDetail(CARDS.dynasty(d)); }
-  if (kind === 'battle' && battleById.has(id)) { const b = battleById.get(id); at(b.year, { focus: b.id }); return openDetail(CARDS.battle(b)); }
+  // A journey or a route opens alone on the map, with its places named.
   if (kind === 'traveller' && travellerById.has(id)) {
     const t = travellerById.get(id);
-    setLayer('travellers', true);
-    at(current.year >= t.start && current.year <= t.end ? current.year : Math.round((t.start + t.end) / 2), { focus: t.id });
+    enterScene(lineScene('travellers', t.id));
+    at(t.end, { focus: t.id });
+    fitScene();
     return openDetail(CARDS.traveller(t));
   }
   if (kind === 'route' && routeById.has(id)) {
     const r = routeById.get(id);
-    setLayer('trade', true);
+    enterScene(lineScene('routes', r.id));
     at(current.year >= r.start && current.year <= r.end ? current.year : Math.round(r.start + Math.min(100, (r.end - r.start) / 2)), { focus: r.id });
+    fitScene();
     return openDetail(CARDS.route(r));
   }
-  if (kind === 'tour' && tourById.has(id)) {
-    const t = tourById.get(id), n = Math.max(0, Math.min(t.steps.length - 1, (parseInt(step, 10) || 1) - 1)), st = t.steps[n];
-    for (const l of st.layers || []) setLayer(l, true);
-    // A step about a monument shows every monument and rings its pin.
-    const [ok, oid] = (st.open || '').split('/');
-    if (ok === 'monument') { setLayer('monuments', true); if (styleFilter) setStyleFilter(null); }
-    at(st.year, { focus: st.open ? oid : null });
-    pinFocus(ok === 'monument' ? oid : null);
-    return openDetail(CARDS.tour(t, n));
-  }
+  leaveScene(wasMap ? 500 : 0);
+  if (kind === 'battle' && battleById.has(id)) { const b = battleById.get(id); at(b.year, { focus: b.id }); return openDetail(CARDS.battle(b)); }
   if (kind === 'art' && artById.has(id)) {
     const a = artById.get(id);
     // Opening a school switches the art layer on, so its centres show.

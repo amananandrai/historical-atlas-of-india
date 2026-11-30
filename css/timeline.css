@@ -429,8 +429,8 @@
 /* ---------- views: the homepage and section pages, or the map ---------- */
 /* body[data-view] is "home", "page" or "map" (js/timeline.js). Off the map, the map, its card, the
    dynasty chart and the slider are hidden and the page fills the space under the header. */
-body:not([data-view="map"]) .tl { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "head" "page"; }
-body:not([data-view="map"]) :is(.tl-stage, .tl-card, .tl-bar, .tl-chart) { display: none !important; }
+body:is([data-view="home"], [data-view="page"]) .tl { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "head" "page"; }
+body:is([data-view="home"], [data-view="page"]) :is(.tl-stage, .tl-card, .tl-bar, .tl-chart) { display: none !important; }
 .page { grid-area: page; min-height: 0; overflow-y: auto; }
 .tl-nav .btn[aria-current="page"] { border-color: var(--accent); background: var(--active); color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
 .page-in { max-width: 1120px; margin: 0 auto; padding: 28px 24px 40px; }
@@ -553,3 +553,128 @@ body:not([data-view="map"]) :is(.tl-stage, .tl-card, .tl-bar, .tl-chart) { displ
 /* Eczar's Devanagari carries its matras high: give Hindi headings room so they don't touch the line above */
 :root:lang(hi) .page h1 { margin-top: 10px; line-height: 1.3; }
 :root:lang(hi) .tl-card h2, :root:lang(hi) .tl-head .brand-name { line-height: 1.3; }
+
+/* ---------- the menu ---------- */
+/* Four parts of the atlas, and apart from them a plain link to the reference pages. */
+.nav-ref { align-self: center; margin: 0 4px 0 8px; padding-left: 14px; border-left: 1px solid var(--line); color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; }
+.nav-ref:hover { color: var(--accent); text-decoration: underline; }
+.parts .cards.sections { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.parts .card strong { font-size: 20px; }
+.tours-list { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+/* ---------- markers keep their size when the map zooms ---------- */
+/* js/map/camera.js sets --mk on the map; each marker and name (.mk) is scaled about its own point. */
+.tl-map .mk { transform: scale(var(--mk, 1)); }
+.tl-map.moving .hatched { display: none; }
+.tl-map .note { font-size: 11px; font-weight: 600; }
+.tl-map .note.stop-name { fill: var(--journey); }
+.tl-map .route .stop { fill: var(--route); stroke: var(--pin-ring); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.tl-map .route.focus .stop { fill: var(--accent); }
+.tl-stage[data-scene="line"] .route ~ .route .line { opacity: .8; }
+.tl-map .seat { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+
+/* ---------- a focused view: one dynasty, a tour step, one journey or route ---------- */
+/* The territories of the dynasties in focus keep their colour; every other is a plain grey, unnamed. */
+.tl-stage.focused :is(.tl-legend, .tl-tools, .tl-key, .tl-standing) { display: none !important; }
+.polity.dim .tint { fill: var(--muted); stroke: var(--muted); fill-opacity: 0.07; stroke-opacity: 0.28; stroke-width: 0.8; }
+.polity.lit .tint { fill-opacity: 0.24; stroke-width: 2.2; }
+.tl-stage[data-scene="line"] .polity .tint { fill-opacity: 0.08; stroke-opacity: 0.45; }
+.tl-stage[data-scene="line"] .polity .hatched { display: none; }
+.tl-stage.focused .route .line { opacity: 1; }
+.dy-legend, .dy-bar, .tour-cap { display: none; }
+
+/* A dynasty's view: the map and its card as on the atlas, but no era slider; the dynasty's own years
+   run along the bar at the foot of the map. */
+body[data-view="dynasty"] .tl { grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "head head" "stage card"; }
+body[data-view="dynasty"] :is(.tl-bar, .tl-chart) { display: none !important; }
+body[data-view="dynasty"] .dy-legend {
+  display: flex; align-items: center; gap: 8px; position: absolute; left: 20px; top: 16px; margin: 0; padding: 7px 12px;
+  border: 1px solid var(--gold); border-radius: 2px; background: var(--panel); font-size: 12.5px; color: var(--muted);
+}
+.dy-legend #dy-legend-name { color: var(--fg); font-weight: 600; margin-right: 8px; }
+.dy-legend .sw { width: 14px; height: 10px; border: 1.5px solid; border-radius: 2px; flex: none; }
+.dy-legend .sw.lit { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.dy-legend .sw.dim { border-color: color-mix(in srgb, var(--muted) 50%, transparent); background: color-mix(in srgb, var(--muted) 10%, transparent); }
+body[data-view="dynasty"] .dy-bar {
+  display: flex; align-items: center; gap: 12px; position: absolute; left: 20px; right: 20px; bottom: 14px; padding: 8px 14px;
+  border: 1px solid var(--gold); border-radius: 2px; background: var(--panel); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.dy-bar input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.seat-note { padding: 8px 10px; border-left: 3px solid var(--accent); background: var(--active); font-size: 13.5px; }
+.all-india a { font-weight: 600; }
+
+/* A tour: the map fills the window under the header, and the step's caption lies over it. */
+body[data-view="tour"] .tl { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "head" "stage"; }
+body[data-view="tour"] :is(.tl-card, .tl-bar, .tl-chart, .tl-now, .search) { display: none !important; }
+body[data-view="tour"] .tour-cap {
+  display: block; position: absolute; left: 24px; bottom: 24px; width: min(420px, calc(100% - 48px)); max-height: calc(100% - 48px); overflow-y: auto; box-sizing: border-box;
+  padding: 18px 20px 14px; border: 1px solid var(--gold); border-radius: 3px; background: var(--paper); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.18);
+}
+.tour-cap .eyebrow { margin: 0; color: var(--ochre); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.tour-cap .eyebrow .ic { width: 15px; height: 15px; margin-right: 6px; color: var(--accent); vertical-align: -3px; }
+.tour-cap h2 { margin: 6px 0 0; font-family: var(--font-display); font-size: 28px; line-height: 1.15; }
+.tour-cap .span { margin: 2px 0 0; font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--lapis-ink); font-variant-numeric: tabular-nums; }
+.tour-cap .cap-text { margin: 10px 0 0; font-size: 16px; line-height: 1.55; }
+.tour-cap .cap-more { margin: 8px 0 0; font-size: 14px; }
+.tour-cap a { color: var(--accent); }
+.tour-cap .tour-nav { align-items: center; margin: 16px 0 8px; }
+.tour-cap .tour-nav .btn-go { color: var(--on-lapis); }
+.tour-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.tour-dots a { display: block; width: 22px; height: 22px; position: relative; }
+.tour-dots a::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1.5px solid var(--gold); }
+.tour-dots a[aria-current]::after { inset: 5px; background: var(--accent); border-color: var(--accent); }
+.tour-dots a:hover::after { background: var(--gold); }
+.tour-cap .cap-foot { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 12.5px; color: var(--muted); }
+:root:lang(hi) .tour-cap .eyebrow { letter-spacing: 0; font-size: 13px; }
+
+/* What a scene shows comes in gently, and its lines draw themselves from their first place. */
+@keyframes rise { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cap-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.tl-map .reveal { fill: none; stroke: #fff; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .tl-stage.anim .polity.lit { animation: rise 0.9s 0.35s both; }
+  .tl-stage.anim .polity.dim { animation: rise 0.6s both; }
+  .tl-stage.anim :is(#tl-labels, #tl-capitals, #tl-battles, #tl-art, #tl-pins) { animation: rise 0.6s 0.9s both; }
+  .tl-stage.anim #tl-notes { animation: rise 0.6s 1.3s both; }
+  .tl-stage.anim .reveal { animation: draw 1.7s 0.5s ease-in-out both; }
+  .tour-cap.in { animation: cap-in 0.5s 0.15s both; }
+}
+
+@media (max-width: 900px) {
+  .nav-ref { margin-left: 2px; padding-left: 10px; font-size: 13px; }
+  body[data-view="dynasty"] .tl { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "head" "stage" "card"; }
+  body[data-view="dynasty"] .dy-legend { left: 10px; top: 10px; padding: 5px 8px; font-size: 11px; max-width: 58%; flex-wrap: wrap; gap: 4px 6px; }
+  body[data-view="dynasty"] .dy-bar { left: 10px; right: 10px; bottom: 10px; padding: 6px 10px; }
+  body[data-view="tour"] { overflow: hidden; }
+  body[data-view="tour"] .tl { height: 100%; min-height: 0; grid-template-rows: auto minmax(0, 1fr); }
+  body[data-view="tour"] .tl-stage { height: auto; }
+  body[data-view="tour"] .tour-cap { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 52%; padding: 12px 14px 10px; }
+  .tour-cap h2 { font-size: 21px; }
+  .tour-cap .span { font-size: 16px; }
+  .tour-cap .cap-text { font-size: 14.5px; line-height: 1.45; margin-top: 6px; }
+  .tour-cap .cap-foot span { display: none; }
+  .tour-cap .tour-nav { margin: 10px 0 6px; }
+}
+
+/* The header keeps to one line on a wide window: the search gives way first. */
+@media (min-width: 901px) {
+  .tl-nav { flex-wrap: nowrap; }
+  .search { flex: 1 1 160px; min-width: 120px; }
+}
+
+.tl-map .note.road-name { fill: var(--route); }
+.tl-stage[data-scene="dynasty"] .polity.lit .tint { fill: var(--accent); stroke: var(--accent); }
+body[data-view="dynasty"] .tl-era { display: none; }
+
+@media (max-width: 900px) {
+  /* The menu takes a line of its own and wraps; its icons give way to the words. */
+  .tl-nav { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; gap: 5px; }
+  .tl-nav .btn .ic { display: none; }
+  .tl-nav .btn { padding: 0 9px; font-size: 13.5px; }
+  /* On the map of a tour or a dynasty, names are a little larger than the small map would make them. */
+  .tl-stage.focused .note, .tl-stage.focused .capital-name { font-size: 15px; }
+  .tl-stage.focused .lab.main { font-size: 19px; }
+}
+.tour-cap .tour-nav .btn { white-space: nowrap; flex: none; }
+.tour-cap .tour-dots { flex: 1; }

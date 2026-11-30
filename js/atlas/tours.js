@@ -1,7 +1,11 @@
 // Guided tours: short stories told a step at a time, each step a year on the map and a few lines of text.
-// `open` links a step to an item of the atlas (an address such as 'ruler/ashoka' or 'monument/lothal'; a
-// monument step rings its pin on the map); `layers` switches map layers on for the step. Each tour opens at
-// #tour/<id> and each step at #tour/<id>/<n> (from 1).
+// `open` links a step to an item of the atlas (an address such as 'ruler/ashoka' or 'monument/lothal').
+// The map then shows that item and what belongs with it, and nothing else: see tourScene in
+// js/timeline.js. `layers` adds what else of that kind is tied to the step's dynasties (['trade'] adds
+// their roads). A step may also give `show: { dynasties, monuments, battles, art, routes, travellers }`,
+// lists of ids to add; `show.borders` ('focus', 'all' or 'none'); and `view`: 'india' for the whole
+// subcontinent, or [[south, west], [north, east]] in degrees, where the map should not find its own frame.
+// Each tour opens at #tour/<id> and each step at #tour/<id>/<n> (from 1).
 // `node tools/check-atlas.mjs` checks that every link goes somewhere real.
 
 export const TOURS = [
@@ -35,7 +39,7 @@ export const TOURS = [
     id: 'pilgrims', name: 'Pilgrims’ India',
     summary: 'The Buddhist world of north India through the eyes of two Chinese monks, three centuries apart.',
     steps: [
-      { year: -250, title: 'Sanchi', text: 'Ashoka builds the first stupas over the Buddha’s relics. Their gateways, carved later, tell his life without ever showing him.', open: 'art/early-buddhist', layers: ['art'] },
+      { year: -250, title: 'Sanchi', text: 'Ashoka builds the first stupas over the Buddha’s relics. Their gateways, carved later, tell his life without ever showing him.', open: 'monument/sanchi-stupa' },
       { year: 127, title: 'Kanishka and the Silk Road', text: 'Under the Kushans, the passes of the north-west join India to the Silk Road, and Buddhism begins its journey to China.', open: 'route/silk-road', layers: ['trade'] },
       { year: 405, title: 'Faxian walks to India', text: 'Faxian crosses the mountains to find the monastic rules. He finds the Gupta lands peaceful, with free hospitals at Pataliputra.', open: 'traveller/faxian', layers: ['travellers'] },
       { year: 450, title: 'The Gupta Buddha', text: 'At Sarnath and Mathura, sculptors give the Buddha the calm, inward face that becomes the model across Asia.', open: 'art/gupta-sculpture', layers: ['art'] },
@@ -63,7 +67,7 @@ export const TOURS = [
     summary: 'A thousand years of temples, from the rock-cut shrines of the Pallavas to the towering gateways of Madurai.',
     steps: [
       { year: 650, title: 'Mamallapuram', text: 'The Pallavas carve whole boulders into temples and a cliff into the Descent of the Ganga, and later build the Shore Temple in stone.', open: 'art/pallava-sculpture', layers: ['art'] },
-      { year: 760, title: 'Ellora', text: 'The Rashtrakutas cut the Kailasa temple out of a hillside from the top down: a whole temple carved, not built.', open: 'style/rashtrakuta' },
+      { year: 773, title: 'Ellora', text: 'The Rashtrakutas cut the Kailasa temple out of a hillside from the top down: a whole temple carved, not built.', open: 'monument/kailasa-temple' },
       { year: 1010, title: 'Thanjavur', text: 'Rajaraja Chola completes the Brihadeeswara temple, its vimana the tallest of its day, and its walls painted inside.', open: 'ruler/rajaraja-i' },
       { year: 1025, title: 'Across the sea', text: 'Rajendra Chola sends his fleet across the Bay of Bengal against Srivijaya. Indian merchants and gods have long gone the same way.', open: 'route/bay-of-bengal', layers: ['trade'] },
       { year: 1117, title: 'Belur', text: 'The Hoysalas carve soft soapstone like ivory, with dancers on the brackets of the Chennakeshava temple.', open: 'art/hoysala-sculpture', layers: ['art'] },
