@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" data-t-attr="content" content="Reference for the Historical Atlas of India: a glossary of building parts, the sources the maps rest on, and a note about how the atlas is made.">
+<title data-t>Reference · Historical Atlas of India</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1e3a6b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700&family=Mukta:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/reference.css">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body class="ref-body">
+
+<!-- The atlas's reference pages: a glossary, the sources and a note about the atlas, as one plain page
+     to read, with no map. js/reference.js fills it. The atlas itself is index.html. -->
+<header class="ref-top">
+  <a class="ref-home" href="index.html#home"><img src="img/logo/mark.svg" alt="" width="28" height="28"><span data-t>Historical Atlas of India</span></a>
+  <a class="ref-back" href="index.html#map" data-t>← Back to the map</a>
+  <a class="ref-lang" id="ref-lang" href="?lang=hi" lang="hi" hreflang="hi">हिन्दी</a>
+</header>
+
+<div class="ref">
+  <nav class="ref-toc" aria-label="On this page" data-t-attr="aria-label">
+    <p class="ref-kicker" data-t>Reference</p>
+    <ul>
+      <li><a href="#glossary" data-t>Glossary</a></li>
+      <li><a href="#sources" data-t>Sources</a></li>
+      <li><a href="#about" data-t>About the atlas</a></li>
+    </ul>
+  </nav>
+
+  <main class="ref-main">
+    <section id="glossary">
+      <h1 data-t>Glossary</h1>
+      <p class="ref-lede" id="glossary-lede"></p>
+      <label class="ref-find"><span data-t>Find a term</span><input id="term-q" type="search" autocomplete="off" spellcheck="false"></label>
+      <dl class="ref-terms" id="terms"></dl>
+      <p class="ref-none" id="terms-none" hidden data-t>No term matches.</p>
+    </section>
+
+    <section id="sources">
+      <h1 data-t>Sources</h1>
+      <p class="ref-lede" data-t>Every border on the atlas is approximate, and each map’s note says how it was drawn and how sure it is. These are the works it rests on.</p>
+      <div id="source-groups"></div>
+    </section>
+
+    <section id="about">
+      <h1 data-t>About the atlas</h1>
+      <div id="about-text"></div>
+    </section>
+  </main>
+</div>
+
+<script type="module" src="js/reference.js"></script>
+</body>
+</html>

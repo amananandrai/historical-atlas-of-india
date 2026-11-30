@@ -38,7 +38,7 @@ export function buildIndex({ monuments, eras, formatYear, spanText }) {
   }
   for (const s of STYLES) add('styles', T('Style'), s.name, `${spanText(s.start, s.end)} · ${s.region}`, `#style/${s.id}`, `${FAMILIES.find((f) => f.id === s.family).name} ${s.en || ''}`);
   for (const f of FAMILIES) add('styles', T('Styles'), f.name, STYLES.filter((s) => s.family === f.id).map((s) => s.name).join(', '), '#styles');
-  for (const t of TERMS) add('book', T('Glossary'), t.name, t.def, `#term/${t.id}`, t.en || '');
+  for (const t of TERMS) add('book', T('Glossary'), t.name, t.def, `reference.html#term-${t.id}`, t.en || '');
   for (const b of BATTLES) add('battle', T('Battle'), b.name, `${b.c ? T('c. ') : ''}${formatYear(b.year)} · ${b.sides}`, `#battle/${b.id}`, b.en || '');
   for (const a of ART) {
     add('art', T('Art'), a.name, `${a.kind === 'sculpture' ? T('Sculpture') : T('Painting')}, ${spanText(a.start, a.end, a.c)} · ${a.region}`, `#art/${a.id}`, `${a.kind} ${a.en || ''} ${a.centres.map(([n]) => n).join(' ')}`);
@@ -48,7 +48,11 @@ export function buildIndex({ monuments, eras, formatYear, spanText }) {
   for (const t of TRAVELLERS) add('traveller', T('Traveller'), t.name, `${t.from}, ${T('in India {span}', { span: spanText(t.start, t.end, t.c) })}`, `#traveller/${t.id}`, `${t.en || ''} ${t.account} ${t.stops.map(([n]) => n || '').join(' ')}`);
   for (const r of ROUTES) add('trade', T('Trade route'), r.name, `${r.kind === 'sea' ? T('By sea') : T('By land')}, ${spanText(r.start, r.end, r.c)}`, `#route/${r.id}`, `trade ${r.en || ''} ${r.goods} ${pathsOf(r).flatMap((p) => p.pts).map(([n]) => n || '').join(' ')}`);
   for (const t of TOURS) add('tours', T('Tour'), t.name, t.summary, `#tour/${t.id}/1`, `tour ${t.en || ''}`);
-  add('tours', T('Tours'), T('Tours and journeys'), T('Guided tours, travellers and trade routes'), '#tours', 'tour travellers trade routes');
+  add('tours', T('Tours'), T('Tours'), T('Short stories told on the map'), '#tours', 'tour tours guided');
+  add('traveller', T('Travellers'), T('Travellers'), T('{n} travellers', { n: TRAVELLERS.length }), '#travellers', 'travellers journeys');
+  add('trade', T('Trade routes'), T('Trade routes'), T('{n} routes', { n: ROUTES.length }), '#routes', 'trade routes roads sea lanes');
+  add('book', T('Glossary'), T('Glossary'), T('The parts of a building that tell the styles apart.'), 'reference.html#glossary', 'glossary terms');
+  add('sources', T('Sources'), T('Sources'), T('The maps, inscriptions and histories the atlas rests on.'), 'reference.html#sources', 'sources references bibliography about');
   for (const m of monuments) add('monument', T('Monument'), m.name, `${m.place} · ${m.built}`, `#monument/${m.id}`, `${m.place} ${m.enPlace || ''} ${m.en || ''}`);
   for (const e of eras) add('era', T('Era'), e.name, e.span, `#${Math.min(e.end, e.start + Math.round((e.end - e.start) * 0.6))}`, `${e.short} ${e.en || ''}`);
   return items;

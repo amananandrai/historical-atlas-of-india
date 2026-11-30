@@ -15,6 +15,8 @@ import { NOTES } from '../js/atlas/ruler-notes.js';
 import { TRAVELLERS, ROUTES, pathsOf, isSeaPoint } from '../js/atlas/routes.js';
 import { TOURS } from '../js/atlas/tours.js';
 import { SOURCES } from '../js/atlas/sources.js';
+import { ABOUT } from '../js/atlas/about.js';
+import { POLITY, UNIT_RULES } from '../js/atlas/polities.js';
 import { MONUMENTS } from '../js/monuments.js';
 import { UI, NAMES, MAP_WORDS, ERAS as ERAS_HI } from '../js/i18n/hi.js';
 import { TEXT } from '../js/i18n/hi-text.js';
@@ -240,6 +242,28 @@ for (const e of ERAS) for (const m of e.maps || (e.map ? [e.map] : [])) {
   if (m.plate && !TMAP.plateSets.includes(m.plate)) bad(`era ${e.id}: no plate ${m.plate}`);
 }
 
+// Every territory tied to a dynasty (js/atlas/polities.js) is one that a map draws, names real dynasties,
+// and names none that had gone before the map begins or came after it ends.
+{
+  const spanOf = new Map(DYNASTIES.map((d) => [d.id, [d.start, d.end]]));
+  const windows = new Map();          // key → [from, to] of the map that draws it
+  for (const e of ERAS) (e.maps || (e.map ? [e.map] : [])).forEach((m, i, ms) => {
+    const w = [m.from ?? e.start, (ms[i + 1] && ms[i + 1].from) ?? e.end];
+    for (const [s] of m.fills || []) windows.set(s, w);
+    if (m.plate) for (const u of JSON.parse(readFileSync(new URL(`../data/plates/${m.plate}.json`, import.meta.url), 'utf8')).units) windows.set(`${m.plate}/${u[2]}`, w);
+  });
+  for (const [key, list] of Object.entries(POLITY)) {
+    const w = windows.get(key);
+    if (!w) { bad(`polities: no map draws ${key}`); continue; }
+    for (const entry of list) {
+      const [id, from, to] = Array.isArray(entry) ? entry : [entry], s = spanOf.get(id);
+      if (!s) { bad(`polities: ${key} names an unknown dynasty ${id}`); continue; }
+      if (Math.max(s[0], from ?? -Infinity, w[0]) > Math.min(s[1], to ?? Infinity, w[1])) bad(`polities: ${id} never holds ${key} while its map (${w[0]}–${w[1]}) is shown`);
+    }
+  }
+  for (const rules of Object.values(UNIT_RULES)) for (const list of Object.values(rules)) for (const id of list) if (!spanOf.has(id)) bad(`polities: unknown dynasty ${id} in the rules for provinces and states`);
+}
+
 // The Hindi covers every name and era, and every word of the interface that the page asks for; and
 // nothing in it is left over.
 const hindiNames = (what, items, names) => {
@@ -268,7 +292,7 @@ for (const e of ERAS) {
 const FIELDS = {
   dynasty: ['summary', 'builtAs'], ruler: ['note'], lane: ['note'], style: ['region', 'summary'], term: ['name', 'def'],
   battle: ['name', 'sides', 'result'], art: ['name', 'region', 'summary', 'look'], traveller: ['name', 'from', 'account', 'summary'],
-  route: ['name', 'summary', 'goods'], tour: ['name', 'summary'], monument: ['place', 'built'], coin: ['name', 'date', 'about'], portrait: ['name', 'date', 'artist'], view: ['name', 'date', 'artist'],
+  route: ['name', 'summary', 'goods'], tour: ['name', 'summary'], about: ['title', 'text'], monument: ['place', 'built'], coin: ['name', 'date', 'about'], portrait: ['name', 'date', 'artist'], view: ['name', 'date', 'artist'],
 };
 const LISTS = { art: ['works', ['name', 'date', 'where']], tour: ['steps', ['title', 'text']] };
 function hindiText(kind, items) {
@@ -298,6 +322,7 @@ hindiText('monument', MONUMENTS);
 hindiText('coin', COINS);
 hindiText('portrait', PORTRAITS);
 hindiText('view', VIEWS);
+hindiText('about', ABOUT);
 if ((TEXT.sourceGroup || []).length !== SOURCES.length) bad(`hindi text: ${(TEXT.sourceGroup || []).length} source groups, not ${SOURCES.length}`);
 SOURCES.forEach((g, i) => {
   const t = (TEXT.sourceGroup || [])[i] || {};
@@ -309,12 +334,14 @@ SOURCES.forEach((g, i) => {
 // The interface words: the art kinds, the rulers' titles, and every T('...') and data-t of the page.
 const words = new Set([...ART_KINDS.map((k) => k.name), ...DYNASTIES.flatMap((d) => d.rulers.map((r) => r.title).filter(Boolean))]);
 const unescape = (s) => s.replace(/\\'/g, "'").replace(/&amp;/g, '&');
-for (const f of ['../js/timeline.js', '../js/atlas/search.js', '../js/i18n.js']) {
+for (const f of ['../js/timeline.js', '../js/reference.js', '../js/atlas/search.js', '../js/i18n.js']) {
   for (const m of readFileSync(new URL(f, import.meta.url), 'utf8').matchAll(/\bT\(\s*'((?:[^'\\]|\\.)*)'/g)) words.add(unescape(m[1]));
 }
-const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-for (const m of html.matchAll(/<[^>]*\sdata-t(?=[\s>])[^>]*>([^<]*)</g)) words.add(unescape(m[1].trim()));
-for (const m of html.matchAll(/<[^>]*data-t-attr="([^"]+)"[^>]*>/g)) for (const a of m[1].split(' ')) { const v = m[0].match(new RegExp(`\\s${a}="([^"]*)"`)); if (v) words.add(unescape(v[1])); }
+for (const page of ['../index.html', '../reference.html']) {
+  const html = readFileSync(new URL(page, import.meta.url), 'utf8');
+  for (const m of html.matchAll(/<[^>]*\sdata-t(?=[\s>])[^>]*>([^<]*)</g)) words.add(unescape(m[1].trim()));
+  for (const m of html.matchAll(/<[^>]*data-t-attr="([^"]+)"[^>]*>/g)) for (const a of m[1].split(' ')) { const v = m[0].match(new RegExp(`\\s${a}="([^"]*)"`)); if (v) words.add(unescape(v[1])); }
+}
 for (const w of words) if (!(w in UI)) bad(`hindi: no interface word for “${w}”`);
 for (const w of Object.keys(UI)) if (!words.has(w)) bad(`hindi: the interface word “${w}” is not used`);
 

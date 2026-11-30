@@ -22,7 +22,7 @@ export const yearText = (y) => (y < 0 ? `${-y} ${T('BCE')}` : y < 1000 ? `${y} $
 
 // In Hindi, the names of monuments, dynasties, rulers, styles and lanes, and the eras' text, take the
 // place of the English, which is kept as `en` so that search still finds the English names.
-export function localise({ monuments, dynasties, rulers, styles, families, lanes, artKinds, eras, mapsOf, terms = [], battles = [], art = [], travellers = [], routes = [], tours = [], sources = [], coins = [], portraits = [], views = [] }) {
+export function localise({ monuments = [], dynasties = [], rulers = [], styles = [], families = [], lanes = [], artKinds = [], eras = [], mapsOf = () => [], terms = [], battles = [], art = [], travellers = [], routes = [], tours = [], sources = [], coins = [], portraits = [], views = [], about = [] }) {
   if (!HI) return;
   // The descriptions: each field that TEXT gives replaces the English. A name or a place replaced here
   // keeps its English as `en` or `enPlace`, so that search still finds it.
@@ -51,6 +51,7 @@ export function localise({ monuments, dynasties, rulers, styles, families, lanes
   text(coins, 'coin');
   text(portraits, 'portrait');
   text(views, 'view');
+  text(about, 'about');
   sources.forEach((g, i) => { put(g, TEXT.sourceGroup[i]); for (const it of g.items) put(it, TEXT.source[it.id]); });
   const rename = (items, names) => { for (const x of items) if (names[x.id]) { x.en = x.name; x.name = names[x.id]; } };
   rename(monuments, NAMES.monument);
