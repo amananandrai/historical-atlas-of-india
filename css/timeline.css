@@ -624,6 +624,12 @@ body[data-view="tour"] .tour-cap {
 .tour-dots a::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1.5px solid var(--gold); }
 .tour-dots a[aria-current]::after { inset: 5px; background: var(--accent); border-color: var(--accent); }
 .tour-dots a:hover::after { background: var(--gold); }
+/* A long tour's dots are set closer, and break into rows of even length. */
+.tour-dots.many { display: block; text-align: center; text-wrap: balance; font-size: 0; }
+.tour-dots.many li { display: inline-block; }
+.tour-dots.many a { width: 16px; }
+.tour-dots.many a::after { inset: 7px 4px; }
+.tour-dots.many a[aria-current]::after { inset: 5px 2px; }
 .tour-cap .cap-foot { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 12.5px; color: var(--muted); }
 :root:lang(hi) .tour-cap .eyebrow { letter-spacing: 0; font-size: 13px; }
 

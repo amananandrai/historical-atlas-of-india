@@ -225,6 +225,18 @@ for (const t of TOURS) {
       if (x && !(s.year >= x[0] && s.year <= x[1])) bad(`tour ${t.id} step ${i + 1}: ${s.open} is of ${x[0]}–${x[1]}, not ${s.year}`);
     }
     for (const l of s.layers || []) if (!LAYERS.includes(l)) bad(`tour ${t.id} step ${i + 1}: unknown layer ${l}`);
+    // What a step adds is real and of its year: a monument built by then, a state on that year's map.
+    for (const id of (s.show || {}).monuments || []) {
+      const x = spans.monument.get(id);
+      if (!x) bad(`tour ${t.id} step ${i + 1}: shows no monument ${id}`);
+      else if (s.year < x[0]) bad(`tour ${t.id} step ${i + 1}: shows ${id}, of ${x[0]}, in ${s.year}`);
+    }
+    if ((s.show || {}).units) {
+      const era = ERAS.find((e) => s.year < e.end) || ERAS.at(-1);
+      const map = (era.maps || (era.map ? [era.map] : [])).reduce((cur, m) => ((m.from ?? era.start) <= s.year ? m : cur), null);
+      const names = map && map.units ? new Set(JSON.parse(readFileSync(new URL(`../data/units/${map.units}.json`, import.meta.url), 'utf8')).units.map((u) => u[2])) : new Set();
+      for (const u of s.show.units) if (!names.has(u)) bad(`tour ${t.id} step ${i + 1}: no province or state “${u}” on the map of ${s.year}`);
+    }
   });
 }
 

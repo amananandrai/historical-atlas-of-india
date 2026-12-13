@@ -220,10 +220,12 @@ function fetchSets(map) {
 // Draws a map's borders, labels and key into a target: the main map, or one side of the compare view.
 // In a scene whose borders are 'focus', only the territories of the scene's dynasties keep their colour
 // and are named; every other is a plain grey with no name. `year` picks which house holds a territory.
+// A scene may instead name the provinces and states it is about (`units`): those alone are lit and named.
 function paint(to, map, sc = null, year = 0) {
   to.fills.replaceChildren();
   to.labels.replaceChildren();
   to.lit = [];
+  to.named = [];
   if (to.key) { to.key.replaceChildren(); to.key.hidden = !(map && map.key) || !!sc; }
   // India's boundary today stays as a dashed reference, unless the map is drawn from it.
   to.today.style.display = map && (map.units || (map.fills || []).some(([s]) => s === 'india')) ? 'none' : '';
@@ -235,7 +237,7 @@ function paint(to, map, sc = null, year = 0) {
   const fills = [...(map.fills || []).map(([shape, cls, name]) => [shape, cls, name, name]), ...units.map(([shape, cls, name, note, lat, lng]) => [shape, cls, note && note !== name && note !== 'main' ? `${name} (${note})` : name, name, lat, lng])];
   for (const [shape, cls, title, name, lat, lng] of fills) {
     if (!TMAP.shapes[shape]) continue;            // still on its way
-    const lit = focus && dynastiesOf(map, keyOf(map, shape, name), cls, year).some((id) => sc.dynasties.has(id));
+    const lit = focus && (sc.units ? !!map.units && sc.units.has(name) : dynastiesOf(map, keyOf(map, shape, name), cls, year).some((id) => sc.dynasties.has(id)));
     const g = el('g', { class: `polity ${cls}${focus && !lit ? ' dim' : ''}${lit ? ' lit' : ''}` });
     g.appendChild(el('path', { class: 'tint', d: TMAP.shapes[shape] }));
     if (!focus) {
@@ -248,6 +250,7 @@ function paint(to, map, sc = null, year = 0) {
       // Named at its own label point, or else in the middle of what is on the map.
       const [x, y] = lat != null ? project(lat, lng) : [box.x + box.w / 2, box.y + box.h / 2];
       if (!map.units) to.labels.appendChild(anchor(el('text', { class: 'lab main', x, y, 'text-anchor': 'middle' }, name), x, y));
+      else if (sc.units) to.named.push({ node: to.labels.appendChild(nameLabel(name, x, y, 'in')), name, x, y });
     }
     to.fills.appendChild(g);
   }
@@ -262,15 +265,7 @@ function paint(to, map, sc = null, year = 0) {
       to.labels.appendChild(anchor(el('text', { class: 'lab city', x: x + (left ? -5.5 : 5.5), y: y + 3.4, 'text-anchor': left ? 'end' : 'start' }, name), x, y));
       continue;
     }
-    // A long name breaks into two lines.
-    const words = name.split(' '), two = words.length > 1 && name.length > (kind === 'main' ? 16 : 14);
-    const t = anchor(el('text', { class: `lab ${kind}`, x, y, 'text-anchor': 'middle' }), x, y);
-    if (two) {
-      const half = Math.ceil(words.length / 2);
-      t.appendChild(el('tspan', { x, dy: '-0.55em' }, words.slice(0, half).join(' ')));
-      t.appendChild(el('tspan', { x, dy: '1.15em' }, words.slice(half).join(' ')));
-    } else t.textContent = name;
-    to.labels.appendChild(t);
+    to.labels.appendChild(nameLabel(name, x, y, kind));
   }
   if (to.key && !sc) for (const [cls, text] of map.key || []) {
     const li = document.createElement('li');
@@ -279,8 +274,20 @@ function paint(to, map, sc = null, year = 0) {
   }
 }
 
+// The name of a territory at its label point; a long name breaks into two lines.
+function nameLabel(name, x, y, kind) {
+  const words = name.split(' '), two = words.length > 1 && name.length > (kind === 'main' ? 16 : 14);
+  const t = anchor(el('text', { class: `lab ${kind}`, x, y, 'text-anchor': 'middle' }), x, y);
+  if (two) {
+    const half = Math.ceil(words.length / 2);
+    t.appendChild(el('tspan', { x, dy: '-0.55em' }, words.slice(0, half).join(' ')));
+    t.appendChild(el('tspan', { x, dy: '1.15em' }, words.slice(half).join(' ')));
+  } else t.textContent = name;
+  return t;
+}
+
 let shownMap;
-const mainMap = { fills: fillsG, labels: labelsG, key: keyG, today: todayPath, lit: [] };
+const mainMap = { fills: fillsG, labels: labelsG, key: keyG, today: todayPath, lit: [], named: [] };
 function drawMap(map) {
   // A scene's map is drawn afresh each time: which territories are lit changes with the year.
   if (map === shownMap && !scene) return;
@@ -305,6 +312,21 @@ function note(x, y, text, cls = '') {
   notesG.appendChild(anchor(el('text', { class: `lab note ${cls}`, x: x + 6, y: y + 3.5 }, text), x, y));
 }
 
+// The name of a state that a tour step lights moves down or up, clear of a monument's name written
+// across it and of the states named before it. Sizes are in screen pixels, as for the notes above.
+function settleUnitNames() {
+  const taken = [...noteBoxes];
+  for (const { node, name, x, y } of mainMap.named) {
+    const two = name.includes(' ') && name.length > 14, w = (two ? Math.ceil(name.length / 2) + 2 : name.length) * 8.5 + 8;
+    const cx = x * noteScale, cy = y * noteScale, up = two ? 18 : 11, down = two ? 14 : 4;
+    // A note's box is [left, top, width] from 10px above its point; its letters reach 10px below it.
+    const hits = (dy) => taken.some((b) => cx - w / 2 < b[0] + b[2] * 1.35 && cx + w / 2 > b[0] - 14 && cy + dy - up < b[1] + 24 && cy + dy + down > b[1] - 6);
+    const dy = [0, 22, -22, 38, -38, 54, -54].find((d) => !hits(d));
+    if (dy) node.setAttribute('y', y + dy);
+    taken.push([cx - w / 2 + 14, cy + (dy || 0) - 10, w / 1.35]);
+  }
+}
+
 function drawPins(year, era) {
   const frag = document.createDocumentFragment();
   let standing = 0;
@@ -316,7 +338,7 @@ function drawPins(year, era) {
     p.a.classList.toggle('fresh', fresh);
     p.circle.setAttribute('r', fresh ? 4.6 : 2.6);
     frag.appendChild(p.a);          // sorted by year, so the era's own pins are drawn on top
-    if (scene && scene.names) { const [x, y] = project(p.m.lat, p.m.lng); note(x, y, p.m.name, 'pin-name'); }
+    if (scene && scene.names && (scene.pinNames !== 'open' || p.m.id === current.focus)) { const [x, y] = project(p.m.lat, p.m.lng); note(x, y, p.m.name, 'pin-name'); }
   }
   if (scene || layers.monuments) pinsG.replaceChildren(frag); else pinsG.replaceChildren();
   return standing;
@@ -733,7 +755,7 @@ const CARDS = {
       ${target ? `<p class="cap-more"><a href="#${st.open}">${esc(T('More on {name} →', { name: target.name }))}</a></p>` : ''}
       <nav class="tour-nav" aria-label="${T('Tour steps')}">
         ${n ? `<a class="btn" data-tour-back href="#tour/${t.id}/${n}">${T('← Back')}</a>` : '<span></span>'}
-        <ol class="tour-dots">${t.steps.map((x, i) => `<li><a href="#tour/${t.id}/${i + 1}"${i === n ? ' aria-current="step"' : ''} title="${esc(x.title)}"><span class="visually-hidden">${esc(x.title)}</span></a></li>`).join('')}</ol>
+        <ol class="tour-dots${t.steps.length > 10 ? ' many' : ''}">${t.steps.map((x, i) => `<li><a href="#tour/${t.id}/${i + 1}"${i === n ? ' aria-current="step"' : ''} title="${esc(x.title)}"><span class="visually-hidden">${esc(x.title)}</span></a></li>`).join('')}</ol>
         ${last ? `<a class="btn btn-go" data-tour-next href="#tours">${T('End of the tour')}</a>` : `<a class="btn btn-go" data-tour-next href="#tour/${t.id}/${n + 2}">${T('Next →')}</a>`}
       </nav>
       <p class="cap-foot"><a href="#tours">${T('All tours')}</a><span>${T('Use ← and → to move through the tour.')}</span></p>`;
@@ -1023,7 +1045,7 @@ function render() {
   noteBoxes = [];
   if (scene) scene.seats = scene.kind === 'dynasty' && !(map && [...scene.dynasties].some((id) => hasTerritory(map, id, year)));
   if (scene ? scene.borders !== 'none' : layers.borders) drawMap(map);
-  else { shownMap = undefined; fillsG.replaceChildren(); labelsG.replaceChildren(); keyG.hidden = true; todayPath.style.display = ''; mainMap.lit = []; }
+  else { shownMap = undefined; fillsG.replaceChildren(); labelsG.replaceChildren(); keyG.hidden = true; todayPath.style.display = ''; mainMap.lit = []; mainMap.named = []; }
   if (scene) {
     // Where the camera is going, so that names are spaced for the zoom they will be read at.
     scene.box = sceneBounds(year);
@@ -1031,6 +1053,7 @@ function render() {
   }
   drawMapNote(era, map);
   const standing = drawPins(year, era);
+  if (scene && scene.units) settleUnitNames();
   drawCapitals(year);
   drawBattles(year, era, current.focus);
   drawArt(year, current.focus);
@@ -1085,7 +1108,8 @@ const lineScene = (kind, id) => { const sc = blankScene('line', { borders: 'all'
 // A tour step shows what it opens and what belongs with it, and nothing else: a monument and its
 // builders' territory; a ruler's or a dynasty's territory and capitals; a battle and the powers that
 // fought it; a journey or a route and the kingdoms on it; a school of art and its patrons. A layer named
-// by the step adds only what is tied to those dynasties. `show` in js/atlas/tours.js adds to any of it.
+// by the step adds only what is tied to those dynasties. `show` in js/atlas/tours.js adds to any of it;
+// its `units` are provinces or states of the year's map, which are then the only territories lit.
 function tourScene(st) {
   const [k, id] = (st.open || '').split('/'), y = st.year;
   const sc = blankScene('tour', { names: true, fit: 'points' });
@@ -1110,8 +1134,10 @@ function tourScene(st) {
   for (const f of ['dynasties', 'monuments', 'battles', 'art', 'routes', 'travellers']) for (const x of show[f] || []) sc[f].add(x);
   if (show.borders) sc.borders = show.borders;
   if (show.fit) sc.fit = show.fit;
+  if (show.names) sc.pinNames = show.names;
   // With no dynasty to light, the borders of the time are shown as they are, with their names.
-  if (!sc.dynasties.size) { sc.borders = 'all'; sc.mapLabels = true; sc.capitals = false; }
+  if (!sc.dynasties.size || show.borders === 'all') { sc.borders = 'all'; sc.mapLabels = true; sc.capitals = false; }
+  if (show.units) { sc.units = new Set(show.units); sc.borders = 'focus'; sc.mapLabels = false; sc.capitals = false; sc.fit = show.fit || 'territory'; }
   if (st.view === 'india') sc.view = INDIA;
   else if (Array.isArray(st.view)) { const [a, b] = [project(st.view[1][0], st.view[0][1]), project(st.view[0][0], st.view[1][1])]; sc.view = { x: a[0], y: a[1], w: b[0] - a[0], h: b[1] - a[1] }; }
   return sc;

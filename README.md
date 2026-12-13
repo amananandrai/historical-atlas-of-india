@@ -14,12 +14,12 @@ map opens its 3D model on the [monuments site](https://monuments-of-india-nu.ver
 | --- | --- |
 | Eras | 13, each with a short history and its maps (39 in all) |
 | Rulers | 132 dynasties and 1,821 rulers, 371 of them with a note |
-| Monuments | 225, each on the map from the year it was built |
+| Monuments | 250, each on the map from the year it was built |
 | Architecture | 40 styles in 10 families, and a glossary of 50 building parts |
 | Battles | 56, from the Hydaspes to the Bangladesh war |
 | Art | 26 schools of sculpture and painting, with 85 of their works |
 | Pictures | works of art for 20 schools, 53 coins, 9 paintings of rulers and 12 old views of monuments, all openly licensed |
-| Stories | 8 guided tours, 11 travellers' journeys and 8 trade routes |
+| Stories | 9 guided tours, 11 travellers' journeys and 8 trade routes |
 | Sources | 34, each listed with what it is used for |
 
 **Four parts.** The menu has *India through time* (one map of the whole subcontinent with the year
@@ -57,7 +57,7 @@ credited and linked to its record.
 
 **Tours.** A tour fills the window. Each step zooms the map to its place and shows only what the
 step is about (a monument and its builders' territory, a battle and the powers that fought it, a
-journey with its places named), and lines draw themselves in. Nothing moves until the reader asks:
+journey with its places named, the states a reorganisation made), and lines draw themselves in. Nothing moves until the reader asks:
 Next, Back, the dots, or the arrow keys. Readers who ask for reduced motion get no animation.
 
 **Travellers and trade routes.** Each opens alone on the map with its places named. A line is a
