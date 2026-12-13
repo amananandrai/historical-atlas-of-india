@@ -696,7 +696,7 @@ export const DYNASTIES = [
     id: 'nizam', name: 'Nizams of Hyderabad', lane: 'deccan', start: 1724, end: 1948,
     capitals: [['Aurangabad', 19.88, 75.34, 1724, 1763], ['Hyderabad', 17.36, 78.47, 1763, 1948]],
     summary: 'The Mughal governors of the Deccan who founded the largest princely state.',
-    built: ['falaknuma-palace'],
+    built: ['falaknuma-palace', 'telangana-assembly'],
     rulers: [
       { id: 'asaf-jah-i', name: 'Asaf Jah I', start: 1724, end: 1748, note: 'Founder of the dynasty.' },
       { id: 'mir-osman-ali-khan', name: 'Mir Osman Ali Khan', start: 1911, end: 1948, note: 'The last Nizam, in his time one of the richest men in the world; built the High Court on the Musi.', built: ['telangana-high-court'] },
@@ -1082,7 +1082,7 @@ export const DYNASTIES = [
     id: 'french-india', name: 'French India', lane: 'south', start: 1674, end: 1954,
     capitals: [['Pondicherry', 11.93, 79.83]],
     summary: 'The French company’s and then France’s towns on the coasts: Pondicherry, Karaikal, Mahé, Yanam and Chandernagore, handed to India in 1950 and 1954.',
-    built: ['aayi-mandapam'],
+    built: ['aayi-mandapam', 'puducherry-assembly'],
     rulers: [
       { id: 'francois-martin', name: 'François Martin', start: 1674, end: 1706, note: 'Founded Pondicherry in 1674; the Dutch took it in 1693 and handed it back in 1699.' },
       { id: 'dupleix', name: 'Joseph-François Dupleix', start: 1742, end: 1754, note: 'Made the French a power in the Carnatic and the Deccan by setting his own candidates on their thrones, until he was recalled.' },
@@ -1105,7 +1105,7 @@ export const DYNASTIES = [
     builtAs: 'British Empire',
     capitals: [['Calcutta', 22.57, 88.36, 1858, 1911], ['New Delhi', 28.61, 77.21, 1911, 1947]],
     summary: 'India ruled by the Crown through a Viceroy, beside some 565 princely states.',
-    built: ['kolkata-gpo', 'calcutta-high-court', 'bombay-high-court', 'csmt', 'madras-high-court', 'cellular-jail', 'mumbai-gpo', 'allahabad-high-court', 'gateway-of-india', 'old-parliament-house', 'secretariat-new-delhi', 'rashtrapati-bhavan', 'forest-research-institute', 'india-gate', 'karnataka-high-court', 'chennai-central', 'rajabai-clock-tower', 'senate-house-chennai', 'knesseth-eliyahoo-synagogue', 'bmc-building', 'soniji-ki-nasiyan', 'san-thome-basilica', 'howrah-station', 'ripon-building', 'charbagh-station', 'eros-cinema', 'st-stephens-college', 'howrah-bridge', 'kohima-war-cemetery', 'takht-sri-keshgarh-sahib'],
+    built: ['kolkata-gpo', 'calcutta-high-court', 'bombay-high-court', 'csmt', 'madras-high-court', 'cellular-jail', 'mumbai-gpo', 'allahabad-high-court', 'gateway-of-india', 'old-parliament-house', 'secretariat-new-delhi', 'rashtrapati-bhavan', 'forest-research-institute', 'india-gate', 'karnataka-high-court', 'chennai-central', 'rajabai-clock-tower', 'senate-house-chennai', 'knesseth-eliyahoo-synagogue', 'bmc-building', 'soniji-ki-nasiyan', 'san-thome-basilica', 'howrah-station', 'ripon-building', 'charbagh-station', 'eros-cinema', 'st-stephens-college', 'howrah-bridge', 'kohima-war-cemetery', 'takht-sri-keshgarh-sahib', 'delhi-vidhan-sabha', 'vidhan-bhavan-nagpur', 'bihar-vidhan-sabha', 'himachal-vidhan-sabha', 'vidhan-bhavan-lucknow', 'west-bengal-assembly'],
     rulers: [
       { id: 'canning', name: 'Lord Canning', start: 1858, end: 1862, note: 'The first Viceroy, after the revolt of 1857.' },
       { id: 'dufferin', name: 'Lord Dufferin', start: 1884, end: 1888, note: 'Viceroy when the Indian National Congress first met, in 1885; the Viceregal Lodge at Shimla was built for him.', built: ['viceregal-lodge-shimla'] },
@@ -1119,7 +1119,7 @@ export const DYNASTIES = [
     builtAs: 'Government of India',
     capitals: [['New Delhi', 28.61, 77.21]],
     summary: 'India since independence, a republic from 26 January 1950; its rulers here are its Prime Ministers.',
-    built: ['vidhana-soudha', 'supreme-court-of-india', 'capitol-complex', 'satish-dhawan-space-centre', 'kargil-war-memorial', 'national-war-memorial', 'statue-of-unity', 'chenab-rail-bridge', 'new-parliament-house', 'new-pamban-bridge', 'kirti-mandir', 'somnath-temple', 'takht-sri-patna-sahib', 'jallianwala-bagh', 'hemkund-sahib', 'vivekananda-rock-memorial', 'iim-ahmedabad', 'hazratbal-shrine', 'lotus-temple', 'nageshwar-temple', 'iskcon-temple-bangalore', 'namdroling-monastery', 'akshardham', 'matrimandir', 'bandra-worli-sea-link', 'prem-mandir', 'mumbai-airport-t2', 'adiyogi', 'solomons-temple-aizawl', 'bengaluru-airport-t2', 'statue-of-equality', 'ram-mandir'],
+    built: ['vidhana-soudha', 'supreme-court-of-india', 'capitol-complex', 'satish-dhawan-space-centre', 'kargil-war-memorial', 'national-war-memorial', 'statue-of-unity', 'chenab-rail-bridge', 'new-parliament-house', 'new-pamban-bridge', 'kirti-mandir', 'somnath-temple', 'takht-sri-patna-sahib', 'jallianwala-bagh', 'hemkund-sahib', 'vivekananda-rock-memorial', 'iim-ahmedabad', 'hazratbal-shrine', 'lotus-temple', 'nageshwar-temple', 'iskcon-temple-bangalore', 'namdroling-monastery', 'akshardham', 'matrimandir', 'bandra-worli-sea-link', 'prem-mandir', 'mumbai-airport-t2', 'adiyogi', 'solomons-temple-aizawl', 'bengaluru-airport-t2', 'statue-of-equality', 'ram-mandir', 'odisha-vidhan-sabha', 'vidhan-bhavan-mumbai', 'gujarat-vidhan-sabha', 'sikkim-assembly', 'vidhan-bhavan-bhopal', 'kerala-niyamasabha', 'goa-assembly', 'vidhan-bhavan-jaipur', 'tapovan-vidhan-sabha', 'nagaland-assembly', 'manipur-assembly', 'tripura-assembly', 'suvarna-vidhana-soudha', 'arunachal-assembly', 'jharkhand-vidhan-sabha', 'assam-assembly', 'chhattisgarh-vidhan-sabha'],
     rulers: [],
   },
 ];

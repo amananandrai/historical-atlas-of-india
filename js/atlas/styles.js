@@ -268,8 +268,8 @@ export const STYLES = [
     summary: 'Greek and Roman columns, porticoes and pediments, Palladian wings and domes: the face of European government in India, copied by nawabs and nizams.',
     terms: ['portico', 'classical-order'],
     monuments: ['writers-building', 'la-martiniere-lucknow', 'raj-bhavan-kolkata', 'asiatic-society-town-hall', 'hazarduari-palace', 'aayi-mandapam',
-      'iit-roorkee', 'kolkata-gpo', 'karnataka-high-court', 'falaknuma-palace', 'ripon-building', 'patna-high-court', 'allahabad-high-court',
-      'iisc-bangalore', 'forest-research-institute'],
+      'iit-roorkee', 'puducherry-assembly', 'kolkata-gpo', 'karnataka-high-court', 'falaknuma-palace', 'ripon-building', 'patna-high-court',
+      'allahabad-high-court', 'iisc-bangalore', 'himachal-vidhan-sabha', 'forest-research-institute', 'west-bengal-assembly'],
   },
   {
     id: 'gothic-revival', family: 'european', name: 'Gothic Revival', start: 1840, end: 1910,
@@ -285,8 +285,8 @@ export const STYLES = [
     summary: 'The other building of British India: the Company’s first fort, revivals of every age from Egypt and Persia to Romanesque and Tudor, and Lutyens’ and Baker’s New Delhi, where classical order met the chhatri and the jali.',
     terms: ['bastion', 'chhatri', 'jali'],
     monuments: ['fort-st-george', 'shaheed-minar', 'wadiaji-atash-behram', 'knesseth-eliyahoo-synagogue', 'cooch-behar-palace',
-      'viceregal-lodge-shimla', 'howrah-station', 'cellular-jail', 'old-parliament-house', 'secretariat-new-delhi', 'rashtrapati-bhavan',
-      'india-gate', 'st-stephens-college'],
+      'viceregal-lodge-shimla', 'howrah-station', 'cellular-jail', 'delhi-vidhan-sabha', 'vidhan-bhavan-nagpur', 'bihar-vidhan-sabha',
+      'old-parliament-house', 'secretariat-new-delhi', 'rashtrapati-bhavan', 'india-gate', 'st-stephens-college'],
   },
   {
     id: 'indo-saracenic', family: 'european', name: 'Indo-Saracenic', start: 1870, end: 1930,
@@ -294,7 +294,7 @@ export const STYLES = [
     summary: 'European plans dressed in Indian domes, arches, kiosks and balconies.',
     terms: ['onion-dome', 'chhatri', 'jharokha', 'arch'],
     monuments: ['senate-house-chennai', 'laxmi-vilas-palace', 'madras-high-court', 'ujjayanta-palace', 'mysore-palace', 'mumbai-gpo',
-      'victoria-memorial', 'telangana-high-court', 'gateway-of-india', 'charbagh-station'],
+      'telangana-assembly', 'victoria-memorial', 'telangana-high-court', 'gateway-of-india', 'charbagh-station', 'vidhan-bhavan-lucknow'],
   },
   {
     id: 'art-deco', family: 'european', name: 'Art Deco', start: 1930, end: 1950,
@@ -311,7 +311,11 @@ export const STYLES = [
     monuments: ['howrah-bridge', 'kohima-war-cemetery', 'kirti-mandir', 'jallianwala-bagh', 'capitol-complex', 'vidhana-soudha', 'supreme-court-of-india',
       'vivekananda-rock-memorial', 'iim-ahmedabad', 'lotus-temple', 'iskcon-temple-bangalore', 'kargil-war-memorial', 'satish-dhawan-space-centre',
       'matrimandir', 'bandra-worli-sea-link', 'mumbai-airport-t2', 'adiyogi', 'solomons-temple-aizawl', 'statue-of-unity', 'national-war-memorial',
-      'bengaluru-airport-t2', 'chenab-rail-bridge', 'statue-of-equality', 'new-parliament-house', 'new-pamban-bridge'],
+      'bengaluru-airport-t2', 'chenab-rail-bridge', 'statue-of-equality', 'new-parliament-house', 'new-pamban-bridge',
+      // the houses of the state assemblies
+      'odisha-vidhan-sabha', 'vidhan-bhavan-mumbai', 'gujarat-vidhan-sabha', 'sikkim-assembly', 'vidhan-bhavan-bhopal', 'kerala-niyamasabha',
+      'goa-assembly', 'vidhan-bhavan-jaipur', 'tapovan-vidhan-sabha', 'nagaland-assembly', 'manipur-assembly', 'tripura-assembly',
+      'suvarna-vidhana-soudha', 'arunachal-assembly', 'jharkhand-vidhan-sabha', 'assam-assembly', 'chhattisgarh-vidhan-sabha'],
   },
 ];
 
