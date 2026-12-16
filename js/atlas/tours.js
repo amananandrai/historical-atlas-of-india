@@ -3,10 +3,20 @@
 // The map then shows that item and what belongs with it, and nothing else: see tourScene in
 // js/timeline.js. `layers` adds what else of that kind is tied to the step's dynasties (['trade'] adds
 // their roads). A step may also give `show: { dynasties, monuments, battles, art, routes, travellers }`,
-// lists of ids to add; `show.borders` ('focus', 'all' or 'none'); and `view`: 'india' for the whole
-// subcontinent, or [[south, west], [north, east]] in degrees, where the map should not find its own frame.
+// lists of ids to add; `show.borders` ('focus', 'all' or 'none'; 'all' draws every territory of the year
+// with its name); `show.units`, the provinces or states the step is about, by their names on the year's
+// map (data/units/), which alone are then lit and named; `show.names: 'open'`, to write the name of the
+// opened monument only, where the step pins many; and `view`: 'india' for the whole subcontinent,
+// or [[south, west], [north, east]] in degrees, where the map should not find its own frame.
 // Each tour opens at #tour/<id> and each step at #tour/<id>/<n> (from 1).
 // `node tools/check-atlas.mjs` checks that every link goes somewhere real.
+
+// The houses of the state and territory assemblies, all shown at the end of the tour of the states.
+const ASSEMBLIES = ['puducherry-assembly', 'delhi-vidhan-sabha', 'vidhan-bhavan-nagpur', 'telangana-assembly', 'bihar-vidhan-sabha',
+  'himachal-vidhan-sabha', 'vidhan-bhavan-lucknow', 'west-bengal-assembly', 'vidhana-soudha', 'capitol-complex', 'odisha-vidhan-sabha',
+  'vidhan-bhavan-mumbai', 'gujarat-vidhan-sabha', 'sikkim-assembly', 'vidhan-bhavan-bhopal', 'kerala-niyamasabha', 'goa-assembly',
+  'vidhan-bhavan-jaipur', 'tapovan-vidhan-sabha', 'nagaland-assembly', 'manipur-assembly', 'tripura-assembly', 'suvarna-vidhana-soudha',
+  'arunachal-assembly', 'jharkhand-vidhan-sabha', 'assam-assembly'];
 
 export const TOURS = [
   {
@@ -114,6 +124,25 @@ export const TOURS = [
       { year: 1892, title: 'An Indian dress', text: 'In Madras, Chisholm, Brassington and Irwin give British courts and colleges domes, arches and kiosks drawn from Indian building: the Indo-Saracenic.', open: 'style/indo-saracenic' },
       { year: 1931, title: 'A new capital', text: 'George V announced at the Delhi Durbar of 1911 that the capital would move from Calcutta to Delhi. Lutyens and Baker built New Delhi round Raisina Hill, and it is opened in 1931.', open: 'monument/rashtrapati-bhavan' },
       { year: 1947, title: 'A tryst with destiny', text: 'At midnight on 14 August 1947, in the Central Hall of the Parliament House, Nehru tells the Constituent Assembly that India awakes to life and freedom.', open: 'monument/old-parliament-house' },
+    ],
+  },
+  {
+    id: 'making-of-the-states', name: 'The making of the states',
+    summary: 'How the provinces and princely states of 1950 became today’s 28 states, and the houses their assemblies meet in.',
+    steps: [
+      { year: 1950, title: 'States of four kinds', text: 'On Republic Day the provinces of British India and the unions of princely states become states of Parts A, B, C and D. Their assemblies meet where the councils of the Raj met: at Lucknow behind a front of Chunar sandstone, and at Patna, Calcutta and Nagpur.', open: 'monument/vidhan-bhavan-lucknow', show: { monuments: ['bihar-vidhan-sabha', 'west-bengal-assembly', 'vidhan-bhavan-nagpur'] }, view: 'india' },
+      { year: 1953, title: 'A state for a language', text: 'Potti Sriramulu fasts for a Telugu state and dies on the fifty-eighth day, in December 1952. On 1 October 1953 the Telugu districts of Madras become Andhra State, the first drawn round a language, with its capital at Kurnool.', show: { units: ['Andhra'] } },
+      { year: 1956, title: 'The map redrawn', text: 'The States Reorganisation Act of 1 November 1956 ends Parts A, B and C: there are now 14 states and 6 union territories, most of them drawn round a language. Mysore takes in Coorg and the Kannada districts of Bombay, Hyderabad and Madras, and finishes its Vidhana Soudha in Bangalore the same year.', open: 'monument/vidhana-soudha', show: { borders: 'all' }, view: 'india' },
+      { year: 1956, title: 'Hyderabad divided', text: 'The Nizam’s old state is shared out by language among three neighbours. Its Telugu districts join Andhra as Andhra Pradesh, and the new Assembly sits in Hyderabad’s white Town Hall of 1913.', open: 'monument/telangana-assembly', show: { units: ['Andhra Pradesh'] } },
+      { year: 1960, title: 'Bombay divided', text: 'After years of marches for a Marathi and a Gujarati state, bilingual Bombay becomes Maharashtra and Gujarat on 1 May 1960. Nagpur, a state capital until 1956, has the legislature for a session every winter, as the Nagpur Pact of 1953 promised.', open: 'monument/vidhan-bhavan-nagpur', show: { units: ['Gujarat', 'Maharashtra'] }, view: [[15.5, 68.5], [24.5, 84]] },
+      { year: 1966, title: 'The Punjab divided', text: 'The Punjabi Suba movement wins a Punjabi-speaking state on 1 November 1966. Haryana becomes a state, the hill districts go to Himachal Pradesh, and Chandigarh is a union territory and the capital of both: two assemblies share Le Corbusier’s Assembly building.', open: 'monument/capitol-complex', show: { units: ['Punjab', 'Haryana', 'Chandigarh'] } },
+      { year: 1971, title: 'A state in the hills', text: 'Himachal Pradesh, made in 1948 of thirty hill states, becomes the eighteenth state of the Union on 25 January 1971. Its Vidhan Sabha sits in Shimla’s Council Chamber of 1925, built for the summer sessions of the Central Legislative Assembly.', open: 'monument/himachal-vidhan-sabha', show: { units: ['Himachal Pradesh'] } },
+      { year: 1972, title: 'The North-East', text: 'Nagaland has been a state since 1963. In January 1972 Manipur and Tripura become states too, Meghalaya is made of Assam’s Khasi, Jaintia and Garo hills, and Mizoram and Arunachal Pradesh become union territories. Tripura’s Assembly will sit in the Ujjayanta Palace until 2011.', open: 'monument/ujjayanta-palace', show: { units: ['Nagaland', 'Manipur', 'Tripura', 'Meghalaya', 'Mizoram', 'Arunachal Pradesh'] } },
+      { year: 1993, title: 'Sikkim’s house', text: 'Sikkim, a kingdom under India’s protection, voted in 1975 to end its monarchy and became the twenty-second state. Its Assembly house in Gangtok opens in 1993, with the stepped window surrounds and painted door of Sikkimese building.', open: 'monument/sikkim-assembly', show: { units: ['Sikkim'] } },
+      { year: 2000, title: 'Goa on the plateau', text: 'Goa, taken from Portugal in December 1961, was a union territory until it became the twenty-fifth state on 30 May 1987. In 2000 its Assembly leaves Adil Shah’s old palace in Panaji for tiled roofs on the Porvorim plateau.', open: 'monument/goa-assembly', show: { units: ['Goa'] } },
+      { year: 2000, title: 'Three new states', text: 'In November 2000 three states are cut from three of the largest: Chhattisgarh from Madhya Pradesh, Uttaranchal (Uttarakhand from 2007) from Uttar Pradesh, and Jharkhand from Bihar. Each begins in a borrowed hall.', show: { units: ['Chhattisgarh', 'Uttaranchal', 'Jharkhand'] } },
+      { year: 2014, title: 'Telangana', text: 'After decades of agitation the Telugu districts of the old Hyderabad State leave Andhra Pradesh on 2 June 2014 as Telangana, the twenty-ninth state. Its legislature keeps the Public Gardens of Hyderabad, and Andhra Pradesh sets out to build a new capital at Amaravati.', open: 'monument/telangana-assembly', show: { units: ['Telangana', 'Andhra Pradesh'] } },
+      { year: 2025, title: 'Twenty-eight states', text: 'Jammu and Kashmir became two union territories in 2019, and since 2020 India has 28 states and 8 union territories. The youngest states now have houses of their own: Jharkhand’s opened in 2019, and Chhattisgarh’s at Nava Raipur on 1 November 2025, the state’s twenty-fifth birthday.', open: 'monument/chhattisgarh-vidhan-sabha', show: { borders: 'all', monuments: ASSEMBLIES, names: 'open' }, view: 'india' },
     ],
   },
 ];
